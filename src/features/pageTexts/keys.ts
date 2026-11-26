@@ -1,0 +1,143 @@
+/**
+ * Every editable block of page copy. The admin panel uses the labels and `fields` to show
+ * only the inputs a block actually uses.
+ */
+type Field = 'eyebrow' | 'title' | 'body' | 'image';
+
+export const PAGE_TEXT_BLOCKS = {
+  'home.partners': { page: 'Home', label: 'Partner strip label', fields: ['eyebrow'] },
+  'home.about': {
+    page: 'Home',
+    label: 'About the forum',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'home.figures': { page: 'Home', label: 'Key numbers heading', fields: ['eyebrow', 'title'] },
+  'home.speakers': {
+    page: 'Home',
+    label: 'Speakers preview heading',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'home.agenda': {
+    page: 'Home',
+    label: 'Agenda preview heading',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'home.hackathon': {
+    page: 'Home',
+    label: 'Hackathon teaser',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'home.practical': {
+    page: 'Home',
+    label: 'Practical information',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'home.gallery': { page: 'Home', label: 'Gallery heading', fields: ['eyebrow', 'title'] },
+  'home.faq': { page: 'Home', label: 'FAQ heading', fields: ['eyebrow', 'title'] },
+  'home.cta': { page: 'Home', label: 'Closing banner', fields: ['title', 'body'] },
+  'speakers.hero': {
+    page: 'Speakers',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'speakers.cta': { page: 'Speakers', label: 'Closing banner', fields: ['title', 'body'] },
+  'agenda.hero': {
+    page: 'Agenda',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'agenda.cta': { page: 'Agenda', label: 'Closing banner', fields: ['title', 'body'] },
+  'partners.hero': {
+    page: 'Partners',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'partners.why_join': {
+    page: 'Partners',
+    label: 'Why partners join',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'partners.cta': { page: 'Partners', label: 'Closing banner', fields: ['title', 'body'] },
+  'hackathon.hero': {
+    page: 'Hackathon',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'hackathon.challenge': {
+    page: 'Hackathon',
+    label: 'The challenge',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'hackathon.timeline': {
+    page: 'Hackathon',
+    label: 'Timeline heading',
+    fields: ['eyebrow', 'title'],
+  },
+  'hackathon.prizes': { page: 'Hackathon', label: 'Prizes heading', fields: ['eyebrow', 'title'] },
+  'hackathon.rules': { page: 'Hackathon', label: 'Rules heading', fields: ['eyebrow', 'title'] },
+  'hackathon.jury': { page: 'Hackathon', label: 'Jury heading', fields: ['eyebrow', 'title'] },
+  'hackathon.eligibility': {
+    page: 'Hackathon',
+    label: 'Teams and eligibility',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'hackathon.faq': { page: 'Hackathon', label: 'FAQ heading', fields: ['eyebrow', 'title'] },
+  'hackathon.cta': { page: 'Hackathon', label: 'Closing banner', fields: ['title', 'body'] },
+  'partner_with_us.hero': {
+    page: 'Partner with us',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'partner_with_us.value': {
+    page: 'Partner with us',
+    label: 'Why partner',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'partner_with_us.audience': {
+    page: 'Partner with us',
+    label: 'Audience',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'partner_with_us.packages': {
+    page: 'Partner with us',
+    label: 'Packages heading',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'partner_with_us.testimonials': {
+    page: 'Partner with us',
+    label: 'Testimonials heading',
+    fields: ['eyebrow', 'title'],
+  },
+  'partner_with_us.form': {
+    page: 'Partner with us',
+    label: 'Inquiry form intro',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'partner_with_us.success': {
+    page: 'Partner with us',
+    label: 'Inquiry sent message',
+    fields: ['title', 'body'],
+  },
+  'register.hero': {
+    page: 'Register',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'register.success': {
+    page: 'Register',
+    label: 'Registration success message',
+    fields: ['title', 'body'],
+  },
+  'hackathon_apply.hero': {
+    page: 'Hackathon application',
+    label: 'Page header',
+    fields: ['eyebrow', 'title', 'body', 'image'],
+  },
+  'hackathon_apply.success': {
+    page: 'Hackathon application',
+    label: 'Application success message',
+    fields: ['title', 'body'],
+  },
+} as const satisfies Record<string, { page: string; label: string; fields: readonly Field[] }>;
+
+export type PageTextKey = keyof typeof PAGE_TEXT_BLOCKS;

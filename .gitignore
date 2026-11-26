@@ -1,0 +1,35 @@
+# Dependencies
+node_modules
+
+# Build output
+dist
+dist-ssr
+*.tsbuildinfo
+
+# Local environment — never commit real keys or passwords
+.env
+.env.*
+!.env.example
+*.local
+
+# Supabase CLI local state
+supabase/.temp
+supabase/.branches
+
+# Seed-image working files
+.seed-cache
+
+# Claude Code: personal settings and this machine's preview launcher
+.claude/settings.local.json
+.claude/launch.json
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json
+.idea
+
+# Logs
+*.log
+npm-debug.log*

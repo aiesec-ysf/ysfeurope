@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './fonts.css';
+
+@layer base {
+  html {
+    scroll-padding-top: var(--spacing-header);
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-surface);
+    color: var(--color-ink);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  :where(h1, h2, h3, h4) {
+    text-wrap: balance;
+  }
+
+  :where(p, li, dd) {
+    text-wrap: pretty;
+  }
+
+  /* Visible focus everywhere; dark surfaces switch the ring to white (see .on-dark). */
+  :focus-visible {
+    outline: 3px solid var(--focus-ring, var(--color-primary));
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background-color: var(--color-primary-tint);
+    color: var(--color-ink);
+  }
+
+  dialog::backdrop {
+    background-color: rgb(10 14 20 / 0.72);
+  }
+
+  body:has(dialog[open]) {
+    overflow: hidden;
+  }
+}
+
+@layer components {
+  /* Scroll reveal (see components/Reveal.tsx): only elements below the fold get hidden. */
+  .reveal {
+    transition:
+      opacity 300ms var(--ease-soft),
+      transform 300ms var(--ease-soft);
+  }
+  .reveal-pending {
+    opacity: 0;
+    transform: translateY(1rem);
+  }
+}
+
+@utility on-dark {
+  --focus-ring: var(--color-white);
+}
+
+@utility bg-hero-overlay {
+  background-image: var(--hero-overlay);
+}
+
+@utility bg-hero-overlay-bottom {
+  background-image: var(--hero-overlay-bottom);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
