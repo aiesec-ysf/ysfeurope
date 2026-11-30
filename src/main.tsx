@@ -21,10 +21,13 @@ window.addEventListener('vite:preloadError', () => {
 const container = document.getElementById('root');
 if (!container) throw new Error('Missing #root element');
 
+// The site can live in a sub-folder (GitHub Pages serves it under /ysfeurope/).
+const basename = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 const app = (
   <StrictMode>
     <AppProviders>
-      <BrowserRouter>
+      <BrowserRouter basename={basename}>
         <App />
       </BrowserRouter>
     </AppProviders>

@@ -27,7 +27,10 @@ team name and motivation.
    content from Supabase. Fast first paint/LCP, and link previews work for crawlers without JS.
 5. **Hero image at a fixed Storage path** (`site/hero/landscape-*.webp`, `site/hero/portrait-*.webp`)
    so the static HTML can preload it; admins replace it in place (short cache on those files).
-6. **Form routes** `/register` and `/hackathon/apply`; the partner inquiry form is inline on
+6. **One registration for the forum and the hackathon** (feedback 2026-11-30): every participant
+   is in the hackathon, in teams of five. `/hackathon/apply` redirects to `/register`. Phase 4
+   adds "alone / group of 2–4 / full team of 5" and a team name to the registration form and
+   removes the `hackathon_applications` table. The partner inquiry form is inline on
    `/partner-with-us`.
 7. **Extra tables** so no content is hard-coded: `session_speakers`, `page_texts`, `key_figures`,
    `testimonials`, `hackathon_items`; `faqs.category`.
@@ -36,6 +39,24 @@ team name and motivation.
 9. **`.htaccess`** serves each prerendered file directly, the app shell for `/admin/*`, and a real
    404 for unknown URLs.
 10. **New logins have no role** until an admin assigns one.
+11. **Parallel tracks** (feedback 2026-11-30): a `tracks` table (any number of tracks). A session
+    without a track is for everyone; sessions in different tracks that start at the same time run
+    in parallel. Deleting a track that still has sessions is refused.
+12. **Co-organisers**: `event_settings.organisers`, a list of names with websites (footer and the
+    Event structured data).
+13. **Look and motion** (feedback 2026-11-30): glass cards with a slowly moving border (on agenda
+    cards only on hover); subtle brand-purple graphics behind white sections; partner logos
+    scroll in a marquee that pauses on hover and keyboard focus; key figures count up each time
+    they come back into view. All motion stops for people who prefer reduced motion.
+14. **Highlights in admin text**: `**words**` are shown in brand purple (hero, About, headings).
+    `event_settings.registration_note` is the line under the hero's Register button.
+15. **Hosting on GitHub Pages** (2026-11-30, instead of cPanel/FTPS for now): repository
+    `aiesec-ysf/ysfeurope`, site at https://aiesec-ysf.github.io/ysfeurope/.
+    `.github/workflows/pages.yml` deploys every push to `main` after lint, type check and build
+    pass. The build gets `BASE_PATH=/ysfeurope/` and the Supabase URL and anon key from
+    repository secrets. Pages has no URL rewrites, so deep links are served by `404.html` (a copy
+    of the app): they work for visitors but answer with status 404 until Phase 6 prerenders a
+    real file per page.
 
 ## Phases (★ = checkpoint for feedback)
 

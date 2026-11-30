@@ -1,8 +1,9 @@
 import { cn } from '@/lib/cn';
 
 /** Web copies of public/brand/youthspeak-logo.png, made by `npm run brand:assets`. */
-const SRC = '/brand/youthspeak-logo-96.webp';
-const SRC_SET = '/brand/youthspeak-logo-96.webp 2x, /brand/youthspeak-logo-144.webp 3x';
+const BRAND = `${import.meta.env.BASE_URL}brand/`;
+const SRC = `${BRAND}youthspeak-logo-96.webp`;
+const SRC_SET = `${BRAND}youthspeak-logo-96.webp 2x, ${BRAND}youthspeak-logo-144.webp 3x`;
 
 interface LogoProps {
   /** Purple on light backgrounds, white on dark ones. The brief allows no other colours. */

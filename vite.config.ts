@@ -9,9 +9,13 @@ import { defineConfig, type Plugin } from 'vite';
  */
 function preloadCriticalFonts(): Plugin {
   const critical = /poppins-latin-(400|700)-normal-[\w-]+\.woff2$/;
+  let base = '/';
   return {
     name: 'ysf:preload-critical-fonts',
     apply: 'build',
+    configResolved(config) {
+      base = config.base;
+    },
     transformIndexHtml: {
       order: 'post',
       handler(html, ctx) {
@@ -22,7 +26,7 @@ function preloadCriticalFonts(): Plugin {
             tag: 'link',
             attrs: {
               rel: 'preload',
-              href: `/${file}`,
+              href: `${base}${file}`,
               as: 'font',
               type: 'font/woff2',
               crossorigin: '',
@@ -36,6 +40,9 @@ function preloadCriticalFonts(): Plugin {
 }
 
 export default defineConfig({
+  // Folder the site is served from. "/" for a domain of its own; the GitHub Pages workflow
+  // sets BASE_PATH=/ysfeurope/ because Pages serves the site under the repository name.
+  base: process.env.BASE_PATH || '/',
   plugins: [react(), tailwindcss(), preloadCriticalFonts()],
   resolve: {
     alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },

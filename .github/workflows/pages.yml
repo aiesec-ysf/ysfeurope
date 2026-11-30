@@ -1,0 +1,72 @@
+# Builds the site and publishes it to GitHub Pages on every push to main.
+# If lint, the type check or the build fails, nothing is deployed and the live site stays as it was.
+#
+# One-time setup in the repository settings:
+#   - Pages → Build and deployment → Source: "GitHub Actions"
+#   - Secrets and variables → Actions → New repository secret (values are in .env.local):
+#       VITE_SUPABASE_URL        the Supabase project URL
+#       VITE_SUPABASE_ANON_KEY   the publishable (anon) key — never the service-role key
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deploy at a time; a newer push waits instead of cancelling a deploy halfway.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      # Pages serves the site at https://<owner>.github.io/<repository>/
+      BASE_PATH: /${{ github.event.repository.name }}/
+      VITE_SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the Supabase secrets
+        run: |
+          if [ -z "$VITE_SUPABASE_URL" ] || [ -z "$VITE_SUPABASE_ANON_KEY" ]; then
+            echo "::error::Add the VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY repository secrets (Settings → Secrets and variables → Actions), then re-run this workflow."
+            exit 1
+          fi
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build
+
+      # Pages has no URL rewrites: an unknown path gets 404.html. As a copy of the app, it
+      # lets the router show the right page when someone opens or refreshes /speakers.
+      - name: Serve the app for deep links
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
