@@ -1,4 +1,5 @@
 import { cn } from '@/lib/cn';
+import { Highlighted } from './RichText';
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -44,7 +45,12 @@ export function SectionHeading({
         )}
       />
       {description ? (
-        <p className={cn('mt-6 text-lead', dark ? 'text-white/85' : 'text-muted')}>{description}</p>
+        <p className={cn('mt-6 text-lead', dark ? 'text-white/85' : 'text-muted')}>
+          <Highlighted
+            text={description}
+            className={cn('font-semibold', dark ? 'text-primary-light' : 'text-primary')}
+          />
+        </p>
       ) : null}
     </div>
   );

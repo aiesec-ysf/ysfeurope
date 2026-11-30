@@ -53,6 +53,7 @@ export function MobileMenu({ open, onClose, registrationOpen }: MobileMenuProps)
             <li key={link.to}>
               <NavLink
                 to={link.to}
+                end={link.to === '/'}
                 onClick={onClose}
                 className={({ isActive }) =>
                   cn(

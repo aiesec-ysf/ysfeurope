@@ -2,8 +2,10 @@ import { ArrowRight, CalendarDays, ExternalLink, MapPin, Users } from 'lucide-re
 import { useState } from 'react';
 import { Button } from '@/components/Button';
 import { HighlightCard } from '@/components/Card';
+import { CountUp } from '@/components/CountUp';
 import { CTABanner } from '@/components/CTABanner';
 import { EmptyState } from '@/components/EmptyState';
+import { Img } from '@/components/Img';
 import { InlineError } from '@/components/InlineError';
 import { LogoStrip } from '@/components/LogoStrip';
 import { Reveal } from '@/components/Reveal';
@@ -14,19 +16,22 @@ import { SplitLayout } from '@/components/SplitLayout';
 import { TabList, TabPanel } from '@/components/Tabs';
 import { TextHeading } from '@/components/TextHeading';
 import { CTA, UI } from '@/content/ui';
-import { SessionList } from '@/features/agenda/SessionList';
+import { AgendaTimeline } from '@/features/agenda/AgendaTimeline';
 import { useAgenda } from '@/features/agenda/useAgenda';
 import { FaqList } from '@/features/faqs/FaqList';
 import { useFaqs } from '@/features/faqs/useFaqs';
 import { GalleryGrid } from '@/features/gallery/GalleryGrid';
 import { useGallery } from '@/features/gallery/useGallery';
+import { useHackathonItems } from '@/features/hackathon/useHackathonItems';
 import { useKeyFigures } from '@/features/keyFigures/useKeyFigures';
 import { usePageText } from '@/features/pageTexts/usePageText';
 import { usePartners } from '@/features/partners/usePartners';
 import { useEventSettings } from '@/features/settings/useEventSettings';
 import { SpeakerCard } from '@/features/speakers/SpeakerCard';
 import { useSpeakers } from '@/features/speakers/useSpeakers';
+import { cn } from '@/lib/cn';
 import { formatClock, formatDateRange, formatDay } from '@/lib/format';
+import type { PageText } from '@/lib/types';
 
 const arrow = <ArrowRight aria-hidden="true" className="size-4" />;
 
@@ -35,9 +40,7 @@ export function PartnerStrip() {
   const partners = usePartners();
   const text = usePageText('home.partners');
   if (partners.isError) return null;
-  const featured = (partners.data ?? [])
-    .filter((partner) => partner.tier !== 'community')
-    .slice(0, 10);
+  const featured = (partners.data ?? []).filter((partner) => partner.tier !== 'community');
   return (
     <LogoStrip
       label={text.data?.eyebrow ?? ''}
@@ -62,6 +65,51 @@ export function AboutSection() {
   );
 }
 
+/** The forum's two themes as two large glass cards: everything else is built around them. */
+export function ThemesSection() {
+  const intro = usePageText('home.themes');
+  const fairness = usePageText('home.theme_fairness');
+  const employment = usePageText('home.theme_employment');
+  const themes = [fairness.data, employment.data].filter((theme): theme is PageText =>
+    Boolean(theme?.title),
+  );
+  if (!intro.isPending && !intro.data && themes.length === 0) return null;
+
+  return (
+    <Section decor="waves">
+      <TextHeading text={intro.data} isLoading={intro.isPending} />
+      <ul className="mt-12 grid gap-6 md:grid-cols-2">
+        {intro.isPending
+          ? Array.from({ length: 2 }, (_, i) => (
+              <li key={i}>
+                <Skeleton className="h-72 rounded-card" />
+              </li>
+            ))
+          : themes.map((theme, index) => (
+              <li key={theme.key}>
+                <Reveal delay={index * 80} className="h-full">
+                  <div
+                    className={cn(
+                      'glass flex h-full moving-border flex-col rounded-card p-8 text-white on-dark sm:p-10',
+                      index % 2 === 0 ? 'glass-purple' : 'glass-ink',
+                    )}
+                  >
+                    {theme.eyebrow ? (
+                      <p className="text-eyebrow text-white/90 uppercase">{theme.eyebrow}</p>
+                    ) : null}
+                    <h3 className="mt-3 text-2xl leading-tight font-semibold sm:text-3xl">
+                      {theme.title}
+                    </h3>
+                    {theme.body ? <p className="mt-4 text-white/90">{theme.body}</p> : null}
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+      </ul>
+    </Section>
+  );
+}
+
 const figureGrid = 'mt-12 grid grid-cols-2 gap-x-6 gap-y-10 lg:mt-16 lg:grid-cols-4';
 
 export function FiguresSection() {
@@ -69,7 +117,7 @@ export function FiguresSection() {
   const figures = useKeyFigures('home');
   if (figures.isError || (figures.isSuccess && figures.data.length === 0)) return null;
   return (
-    <Section>
+    <Section tone="alt">
       <TextHeading text={text.data} isLoading={text.isPending} align="center" />
       {figures.isPending ? (
         <div className={figureGrid}>
@@ -81,22 +129,166 @@ export function FiguresSection() {
           ))}
         </div>
       ) : (
-        <Reveal>
-          <dl className={figureGrid}>
-            {figures.data.map((figure) => (
-              <div
-                key={figure.id}
-                className="flex flex-col-reverse border-l-[3px] border-primary pl-5"
-              >
-                <dt className="mt-2 text-muted">{figure.label}</dt>
-                <dd className="text-[2.5rem] leading-none font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
-                  {figure.value}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        </Reveal>
+        <dl className={figureGrid}>
+          {figures.data.map((figure) => (
+            <div
+              key={figure.id}
+              className="flex flex-col-reverse border-l-[3px] border-primary pl-5"
+            >
+              <dt className="mt-2 text-muted">{figure.label}</dt>
+              <dd className="text-[2.5rem] leading-none font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
+                <CountUp value={figure.value} />
+              </dd>
+            </div>
+          ))}
+        </dl>
       )}
+    </Section>
+  );
+}
+
+/**
+ * The heart of the forum: everyone takes part. Explains how teams of five are formed and
+ * what teams can win, with registration as the next step.
+ */
+export function HackathonTeaser() {
+  const text = usePageText('home.hackathon');
+  const steps = useHackathonItems('step');
+  const prizes = useHackathonItems('prize');
+  if (!text.isPending && !text.data) return null;
+  const image = text.data?.image;
+
+  return (
+    <Section tone="dark">
+      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <TextHeading text={text.data} isLoading={text.isPending} tone="dark" />
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <Button to={CTA.register.to} size="lg" icon={arrow}>
+              {CTA.register.label}
+            </Button>
+            <Button to="/hackathon" variant="outline-light" size="lg">
+              {UI.howHackathonWorks}
+            </Button>
+          </div>
+        </div>
+        {image ? (
+          <div className="hidden overflow-hidden rounded-card lg:block">
+            <Img
+              image={image}
+              sizes="(min-width: 1280px) 568px, 45vw"
+              className="aspect-[4/3] size-full object-cover"
+            />
+          </div>
+        ) : null}
+      </div>
+
+      {steps.data && steps.data.length > 0 ? (
+        <ol className="mt-14 grid gap-4 md:grid-cols-3 lg:mt-20">
+          {steps.data.map((step, index) => (
+            <li key={step.id}>
+              <Reveal delay={index * 80} className="h-full">
+                <div className="glass h-full moving-border rounded-card p-6 glass-dark sm:p-7">
+                  <span
+                    aria-hidden="true"
+                    className="text-4xl leading-none font-bold text-primary-light tabular-nums"
+                  >
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3 className="mt-5 text-h3 text-white">{step.title}</h3>
+                  {step.description ? (
+                    <p className="mt-2 text-white/80">{step.description}</p>
+                  ) : null}
+                </div>
+              </Reveal>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+
+      {prizes.data && prizes.data.length > 0 ? (
+        <div className="mt-14 lg:mt-16">
+          <h3 className="text-eyebrow text-primary-tint uppercase">{UI.whatYouCanWin}</h3>
+          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {prizes.data.map((prize) => (
+              <li key={prize.id} className="glass moving-border rounded-card p-5 glass-violet">
+                <p className="text-lg font-semibold text-white">{prize.title}</p>
+                {prize.subtitle ? (
+                  <p className="mt-1 text-sm text-white/85">{prize.subtitle}</p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ) : null}
+    </Section>
+  );
+}
+
+export function AgendaPreview() {
+  const text = usePageText('home.agenda');
+  const agenda = useAgenda();
+  const [selectedDay, setSelectedDay] = useState<string | null>(null);
+  const days = agenda.data?.days ?? [];
+  const activeId = selectedDay ?? days[0]?.id ?? '';
+  const activeDay = days.find((day) => day.id === activeId);
+
+  return (
+    <Section decor="ripples">
+      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div>
+          <TextHeading text={text.data} isLoading={text.isPending} />
+          <Button to="/agenda" variant="secondary" icon={arrow} className="mt-8">
+            {UI.seeFullAgenda}
+          </Button>
+        </div>
+        <div>
+          {agenda.isError ? (
+            <InlineError onRetry={() => void agenda.refetch()} />
+          ) : agenda.isPending ? (
+            <div className="space-y-4">
+              <Skeleton className="h-14 w-72" />
+              <Skeleton className="h-24 rounded-card" />
+              <div className="grid gap-2.5 md:grid-cols-3">
+                {Array.from({ length: 3 }, (_, i) => (
+                  <Skeleton key={i} className="h-36 rounded-card" />
+                ))}
+              </div>
+            </div>
+          ) : days.length === 0 ? (
+            <EmptyState>{UI.empty.agenda}</EmptyState>
+          ) : (
+            <>
+              <TabList
+                label={UI.agendaDays}
+                idPrefix="home-agenda"
+                value={activeId}
+                onChange={setSelectedDay}
+                items={days.map((day) => ({
+                  id: day.id,
+                  label: (
+                    <>
+                      <span className="block">{day.label || formatDay(day.day_date)}</span>
+                      <span className="block text-xs font-medium opacity-80">
+                        {formatDay(day.day_date)}
+                      </span>
+                    </>
+                  ),
+                }))}
+              />
+              {activeDay ? (
+                <TabPanel id={activeDay.id} idPrefix="home-agenda" className="mt-8">
+                  <AgendaTimeline
+                    compact
+                    sessions={activeDay.sessions}
+                    tracks={agenda.data.tracks}
+                  />
+                </TabPanel>
+              ) : null}
+            </>
+          )}
+        </div>
+      </div>
     </Section>
   );
 }
@@ -147,89 +339,6 @@ export function SpeakersPreview() {
   );
 }
 
-export function AgendaPreview() {
-  const text = usePageText('home.agenda');
-  const agenda = useAgenda();
-  const [selectedDay, setSelectedDay] = useState<string | null>(null);
-  const days = agenda.data ?? [];
-  const activeId = selectedDay ?? days[0]?.id ?? '';
-  const activeDay = days.find((day) => day.id === activeId);
-
-  return (
-    <Section>
-      <div className="grid gap-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-        <div>
-          <TextHeading text={text.data} isLoading={text.isPending} />
-          <Button to="/agenda" variant="secondary" icon={arrow} className="mt-8">
-            {UI.seeFullAgenda}
-          </Button>
-        </div>
-        <div>
-          {agenda.isError ? (
-            <InlineError onRetry={() => void agenda.refetch()} />
-          ) : agenda.isPending ? (
-            <div className="space-y-8">
-              <Skeleton className="h-14 w-72" />
-              <SkeletonText lines={4} />
-              <SkeletonText lines={4} />
-            </div>
-          ) : days.length === 0 ? (
-            <EmptyState>{UI.empty.agenda}</EmptyState>
-          ) : (
-            <>
-              <TabList
-                label={UI.agendaDays}
-                idPrefix="home-agenda"
-                value={activeId}
-                onChange={setSelectedDay}
-                items={days.map((day) => ({
-                  id: day.id,
-                  label: (
-                    <>
-                      <span className="block">{day.label || formatDay(day.day_date)}</span>
-                      <span className="block text-xs font-medium opacity-80">
-                        {formatDay(day.day_date)}
-                      </span>
-                    </>
-                  ),
-                }))}
-              />
-              {activeDay ? (
-                <TabPanel id={activeDay.id} idPrefix="home-agenda" className="mt-8">
-                  <SessionList
-                    compact
-                    sessions={activeDay.sessions
-                      .filter((session) => session.session_type !== 'break')
-                      .slice(0, 5)}
-                  />
-                </TabPanel>
-              ) : null}
-            </>
-          )}
-        </div>
-      </div>
-    </Section>
-  );
-}
-
-export function HackathonTeaser() {
-  const text = usePageText('home.hackathon');
-  if (!text.isPending && !text.data) return null;
-  return (
-    <Section tone="alt">
-      <SplitLayout image={text.data?.image} imageSide="right" isLoading={text.isPending}>
-        <Reveal>
-          <TextHeading text={text.data} isLoading={text.isPending} withBody={false} />
-          {text.data?.body ? <RichText text={text.data.body} className="mt-6 text-muted" /> : null}
-          <Button to="/hackathon" variant="secondary" icon={arrow} className="mt-8">
-            {UI.discoverHackathon}
-          </Button>
-        </Reveal>
-      </SplitLayout>
-    </Section>
-  );
-}
-
 export function PracticalInfo() {
   const text = usePageText('home.practical');
   const { data: settings, isPending } = useEventSettings();
@@ -240,7 +349,7 @@ export function PracticalInfo() {
   const icon = 'size-7';
 
   return (
-    <Section>
+    <Section decor="bubbles">
       <TextHeading text={text.data} isLoading={text.isPending} withBody={false} />
       <ul className="mt-12 grid gap-6 md:grid-cols-3">
         <li>
@@ -328,7 +437,7 @@ export function FaqSection() {
   const text = usePageText('home.faq');
   const faqs = useFaqs('general');
   return (
-    <Section>
+    <Section decor="waves">
       <div className="grid gap-12 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-16">
         <TextHeading text={text.data} isLoading={text.isPending} />
         <div>

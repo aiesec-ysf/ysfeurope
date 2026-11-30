@@ -1,13 +1,14 @@
 import { Helmet } from 'react-helmet-async';
 import { Link } from 'react-router';
 import { Logo } from '@/components/Logo';
+import { SITE_NAME } from '@/content/seo';
 
 /** TEMPORARY: the admin panel is built in Phase 5. This chunk is lazy-loaded and never part of the public bundle. */
 export default function AdminApp() {
   return (
     <>
       <Helmet>
-        <title>Admin · Regional YouthSpeak Forum</title>
+        <title>{`Admin · ${SITE_NAME}`}</title>
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <main className="grid min-h-svh place-items-center bg-surface-alt px-4">

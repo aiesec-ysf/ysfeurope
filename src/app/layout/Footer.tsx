@@ -1,18 +1,47 @@
 import { Mail } from 'lucide-react';
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { Container } from '@/components/Container';
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/icons';
 import { Logo } from '@/components/Logo';
+import { Highlighted } from '@/components/RichText';
 import { SITE_NAME } from '@/content/seo';
 import { CTA, NAV_LINKS, UI } from '@/content/ui';
 import { useEventSettings } from '@/features/settings/useEventSettings';
+import type { Organiser } from '@/lib/types';
 
 const YEAR = new Date().getFullYear();
 
-const TAKE_PART = [CTA.register, CTA.applyHackathon, CTA.becomePartner] as const;
+const TAKE_PART = [
+  CTA.register,
+  { label: UI.howHackathonWorks, to: '/hackathon' },
+  CTA.becomePartner,
+] as const;
+
+/** "A, B and C", with each organiser linked to its website when it has one. */
+function OrganiserList({ organisers }: { organisers: Organiser[] }) {
+  return organisers.map((organiser, index) => (
+    <Fragment key={organiser.name}>
+      {index === 0 ? null : index === organisers.length - 1 ? ' and ' : ', '}
+      {organiser.url ? (
+        <a
+          href={organiser.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-white underline decoration-white/30 underline-offset-4 hover:decoration-white"
+        >
+          {organiser.name}
+        </a>
+      ) : (
+        <span className="font-semibold text-white">{organiser.name}</span>
+      )}
+    </Fragment>
+  ));
+}
 
 export function Footer() {
   const { data: settings } = useEventSettings();
+  const organisers = settings?.organisers ?? [];
 
   const socials = [
     { label: 'Instagram', url: settings?.instagram_url, Icon: InstagramIcon },
@@ -30,7 +59,13 @@ export function Footer() {
           <Logo tone="white" />
           {settings?.hero_text ? (
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
-              {settings.hero_text}
+              <Highlighted text={settings.hero_text} className="font-semibold text-white" />
+            </p>
+          ) : null}
+          {organisers.length > 0 ? (
+            <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
+              {organisers.length > 1 ? UI.footer.coOrganisedBy : UI.footer.organisedBy}{' '}
+              <OrganiserList organisers={organisers} />.
             </p>
           ) : null}
         </div>
@@ -103,13 +138,9 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
+        <Container className="py-6 text-sm text-white/70">
           <p>
-            © {YEAR} {settings?.event_name || SITE_NAME}. {UI.footer.rights}
-          </p>
-          <p>
-            {UI.footer.organisedBy}{' '}
-            <span className="font-semibold text-white">{settings?.organiser_name || 'AIESEC'}</span>
+            © {YEAR} {SITE_NAME}. {UI.footer.rights}
           </p>
         </Container>
       </div>

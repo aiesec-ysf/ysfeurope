@@ -3,6 +3,7 @@ import { Seo } from '@/components/Seo';
 import { useEventSettings } from '@/features/settings/useEventSettings';
 import { env } from '@/lib/env';
 import { HERO_IMAGE, imageUrl } from '@/lib/images';
+import { plainText } from '@/lib/text';
 import type { EventSettings } from '@/lib/types';
 import { HomeHero } from './home/HomeHero';
 import {
@@ -16,6 +17,7 @@ import {
   PartnerStrip,
   PracticalInfo,
   SpeakersPreview,
+  ThemesSection,
 } from './home/HomeSections';
 
 /** schema.org Event data so search engines can show the forum as an event. */
@@ -25,7 +27,7 @@ function EventJsonLd({ settings }: { settings: EventSettings }) {
     '@context': 'https://schema.org',
     '@type': 'Event',
     name: settings.event_name,
-    description: settings.hero_text,
+    description: plainText(settings.hero_text),
     startDate: settings.starts_at,
     endDate: settings.ends_at ?? settings.starts_at,
     eventStatus: 'https://schema.org/EventScheduled',
@@ -40,11 +42,11 @@ function EventJsonLd({ settings }: { settings: EventSettings }) {
         addressLocality: settings.city,
       },
     },
-    organizer: {
+    organizer: settings.organisers.map((organiser) => ({
       '@type': 'Organization',
-      name: settings.organiser_name,
-      url: 'https://aiesec.org',
-    },
+      name: organiser.name,
+      url: organiser.url || undefined,
+    })),
     offers: {
       '@type': 'Offer',
       price: 0,
@@ -73,10 +75,11 @@ export default function Home() {
       <HomeHero />
       <PartnerStrip />
       <AboutSection />
+      <ThemesSection />
       <FiguresSection />
-      <SpeakersPreview />
-      <AgendaPreview />
       <HackathonTeaser />
+      <AgendaPreview />
+      <SpeakersPreview />
       <PracticalInfo />
       <GallerySection />
       <FaqSection />

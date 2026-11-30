@@ -59,6 +59,7 @@ export function Header() {
               <li key={link.to}>
                 <NavLink
                   to={link.to}
+                  end={link.to === '/'}
                   className={({ isActive }) =>
                     cn(
                       'relative inline-flex min-h-11 items-center px-3 text-[0.9375rem] font-medium transition-colors',

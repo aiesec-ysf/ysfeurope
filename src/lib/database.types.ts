@@ -63,9 +63,10 @@ export type Database = {
           id: number
           instagram_url: string
           linkedin_url: string
-          organiser_name: string
+          organisers: Json
           privacy_policy_url: string
           registration_closed_message: string
+          registration_note: string
           registration_open: boolean
           starts_at: string | null
           timezone: string
@@ -89,9 +90,10 @@ export type Database = {
           id?: number
           instagram_url?: string
           linkedin_url?: string
-          organiser_name?: string
+          organisers?: Json
           privacy_policy_url?: string
           registration_closed_message?: string
+          registration_note?: string
           registration_open?: boolean
           starts_at?: string | null
           timezone?: string
@@ -115,9 +117,10 @@ export type Database = {
           id?: number
           instagram_url?: string
           linkedin_url?: string
-          organiser_name?: string
+          organisers?: Json
           privacy_policy_url?: string
           registration_closed_message?: string
+          registration_note?: string
           registration_open?: boolean
           starts_at?: string | null
           timezone?: string
@@ -561,6 +564,7 @@ export type Database = {
           sort_order: number
           start_time: string
           title: string
+          track_id: string | null
           updated_at: string
         }
         Insert: {
@@ -575,6 +579,7 @@ export type Database = {
           sort_order?: number
           start_time: string
           title: string
+          track_id?: string | null
           updated_at?: string
         }
         Update: {
@@ -589,6 +594,7 @@ export type Database = {
           sort_order?: number
           start_time?: string
           title?: string
+          track_id?: string | null
           updated_at?: string
         }
         Relationships: [
@@ -597,6 +603,13 @@ export type Database = {
             columns: ["day_id"]
             isOneToOne: false
             referencedRelation: "agenda_days"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "sessions_track_id_fkey"
+            columns: ["track_id"]
+            isOneToOne: false
+            referencedRelation: "tracks"
             referencedColumns: ["id"]
           },
         ]
@@ -686,6 +699,36 @@ export type Database = {
           organisation?: string
           photo?: Json | null
           quote?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      tracks: {
+        Row: {
+          created_at: string
+          description: string
+          id: string
+          is_published: boolean
+          name: string
+          sort_order: number
+          updated_at: string
+        }
+        Insert: {
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          name: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          description?: string
+          id?: string
+          is_published?: boolean
+          name?: string
           sort_order?: number
           updated_at?: string
         }

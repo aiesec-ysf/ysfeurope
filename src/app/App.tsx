@@ -1,5 +1,5 @@
 import { lazy, Suspense } from 'react';
-import { Route, Routes } from 'react-router';
+import { Navigate, Route, Routes } from 'react-router';
 import { PublicLayout } from './layout/PublicLayout';
 
 // Every page is its own chunk; the admin panel is a separate bundle the public never downloads.
@@ -10,7 +10,6 @@ const Partners = lazy(() => import('@/pages/Partners'));
 const Hackathon = lazy(() => import('@/pages/Hackathon'));
 const PartnerWithUs = lazy(() => import('@/pages/PartnerWithUs'));
 const Register = lazy(() => import('@/pages/Register'));
-const HackathonApply = lazy(() => import('@/pages/HackathonApply'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const AdminApp = lazy(() => import('@/admin/AdminApp'));
 
@@ -23,7 +22,8 @@ export function App() {
         <Route path="agenda" element={<Agenda />} />
         <Route path="partners" element={<Partners />} />
         <Route path="hackathon" element={<Hackathon />} />
-        <Route path="hackathon/apply" element={<HackathonApply />} />
+        {/* Every participant is in the hackathon, so registering is how you join it. */}
+        <Route path="hackathon/apply" element={<Navigate to="/register" replace />} />
         <Route path="partner-with-us" element={<PartnerWithUs />} />
         <Route path="register" element={<Register />} />
         <Route path="*" element={<NotFound />} />

@@ -31,10 +31,18 @@ interface HighlightCardProps {
   className?: string;
 }
 
-/** Highlight card from the reference layout: image on top, short accent line, bold title, short text. */
+/**
+ * Highlight card from the reference layout: image on top, short accent line, bold title, short
+ * text. A glass card with a slowly moving border.
+ */
 export function HighlightCard({ image, icon, title, children, className }: HighlightCardProps) {
   return (
-    <Card className={cn('flex h-full flex-col overflow-hidden', className)}>
+    <div
+      className={cn(
+        'glass flex h-full moving-border flex-col overflow-hidden rounded-card glass-light',
+        className,
+      )}
+    >
       {image ? (
         <div className="aspect-[3/2] overflow-hidden bg-primary-tint">
           <Img
@@ -50,6 +58,6 @@ export function HighlightCard({ image, icon, title, children, className }: Highl
         <h3 className="mt-4 text-h3">{title}</h3>
         <div className="mt-2 text-muted">{children}</div>
       </div>
-    </Card>
+    </div>
   );
 }

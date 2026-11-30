@@ -8,7 +8,7 @@ export default function Hackathon() {
       heroKey="hackathon.hero"
       ctaKey="hackathon.cta"
       fallbackTitle="The Hackathon"
-      cta={CTA.applyHackathon}
+      cta={CTA.joinHackathon}
     />
   );
 }

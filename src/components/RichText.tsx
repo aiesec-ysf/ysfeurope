@@ -1,11 +1,41 @@
 import { Fragment } from 'react';
 import { cn } from '@/lib/cn';
 
+interface HighlightedProps {
+  text: string;
+  /** Style of the highlighted words; brand purple by default. */
+  className?: string;
+}
+
 /**
- * Renders text typed in the admin panel safely (no HTML):
- * blank lines start a new paragraph, lines starting with "- " become a bullet list.
+ * Text typed in the admin panel, where **words like these** are highlighted. Rendered as
+ * React text, never as HTML.
  */
-export function RichText({ text, className }: { text: string; className?: string }) {
+export function Highlighted({ text, className = 'font-semibold text-primary' }: HighlightedProps) {
+  // split() with a capture group alternates: plain, highlighted, plain, highlighted, …
+  return text.split(/\*\*(.+?)\*\*/g).map((part, index) =>
+    index % 2 === 1 ? (
+      <strong key={index} className={className}>
+        {part}
+      </strong>
+    ) : (
+      <Fragment key={index}>{part}</Fragment>
+    ),
+  );
+}
+
+interface RichTextProps {
+  text: string;
+  className?: string;
+  /** Style of **highlighted** words. */
+  highlightClassName?: string;
+}
+
+/**
+ * Renders text typed in the admin panel safely (no HTML): blank lines start a new paragraph,
+ * lines starting with "- " become a bullet list, and **words** are highlighted.
+ */
+export function RichText({ text, className, highlightClassName }: RichTextProps) {
   const blocks = text
     .split(/\n\s*\n/)
     .map((block) => block.trim())
@@ -24,7 +54,12 @@ export function RichText({ text, className }: { text: string; className?: string
                     aria-hidden="true"
                     className="mt-[0.65em] size-1.5 shrink-0 rounded-full bg-primary"
                   />
-                  <span>{line.replace(/^[-•]\s+/, '')}</span>
+                  <span>
+                    <Highlighted
+                      text={line.replace(/^[-•]\s+/, '')}
+                      className={highlightClassName}
+                    />
+                  </span>
                 </li>
               ))}
             </ul>
@@ -35,7 +70,7 @@ export function RichText({ text, className }: { text: string; className?: string
             {lines.map((line, lineIndex) => (
               <Fragment key={lineIndex}>
                 {lineIndex > 0 ? <br /> : null}
-                {line}
+                <Highlighted text={line} className={highlightClassName} />
               </Fragment>
             ))}
           </p>

@@ -11,6 +11,17 @@ export const PAGE_TEXT_BLOCKS = {
     label: 'About the forum',
     fields: ['eyebrow', 'title', 'body', 'image'],
   },
+  'home.themes': { page: 'Home', label: 'Themes heading', fields: ['eyebrow', 'title', 'body'] },
+  'home.theme_fairness': {
+    page: 'Home',
+    label: 'Theme 1: intergenerational fairness',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'home.theme_employment': {
+    page: 'Home',
+    label: 'Theme 2: youth employment',
+    fields: ['eyebrow', 'title', 'body'],
+  },
   'home.figures': { page: 'Home', label: 'Key numbers heading', fields: ['eyebrow', 'title'] },
   'home.speakers': {
     page: 'Home',
@@ -126,16 +137,6 @@ export const PAGE_TEXT_BLOCKS = {
   'register.success': {
     page: 'Register',
     label: 'Registration success message',
-    fields: ['title', 'body'],
-  },
-  'hackathon_apply.hero': {
-    page: 'Hackathon application',
-    label: 'Page header',
-    fields: ['eyebrow', 'title', 'body', 'image'],
-  },
-  'hackathon_apply.success': {
-    page: 'Hackathon application',
-    label: 'Application success message',
     fields: ['title', 'body'],
   },
 } as const satisfies Record<string, { page: string; label: string; fields: readonly Field[] }>;

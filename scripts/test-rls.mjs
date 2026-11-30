@@ -54,6 +54,9 @@ console.log('Content cannot be changed anonymously');
 await mustFail('anon cannot insert a speaker', () =>
   anon.from('speakers').insert({ slug: 'rls-test', name: 'RLS test' }).select(),
 );
+await mustFail('anon cannot insert a track', () =>
+  anon.from('tracks').insert({ name: 'RLS test' }).select(),
+);
 await mustFail('anon cannot update event settings', () =>
   anon.from('event_settings').update({ event_name: 'hacked' }).eq('id', 1).select(),
 );
@@ -65,7 +68,7 @@ await mustFail('anon cannot reorder content', () =>
 );
 
 console.log('Drafts stay hidden');
-for (const table of ['speakers', 'partners', 'sessions', 'page_texts']) {
+for (const table of ['speakers', 'partners', 'sessions', 'tracks', 'page_texts']) {
   const { data, error } = await anon.from(table).select('id').eq('is_published', false).limit(1);
   report(!error && (data ?? []).length === 0, `anon sees no unpublished ${table}`, error?.code);
 }

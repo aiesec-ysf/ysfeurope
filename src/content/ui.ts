@@ -4,6 +4,7 @@
  */
 
 export const NAV_LINKS = [
+  { to: '/', label: 'Home' },
   { to: '/speakers', label: 'Speakers' },
   { to: '/agenda', label: 'Agenda' },
   { to: '/hackathon', label: 'Hackathon' },
@@ -11,13 +12,13 @@ export const NAV_LINKS = [
   { to: '/partner-with-us', label: 'Partner with us' },
 ] as const;
 
-/** Primary call to action per page (from the brief). */
+/** Primary call to action per page (from the brief). Registration includes the hackathon. */
 export const CTA = {
   register: { label: 'Register now', to: '/register' },
   registerSpeakers: { label: 'Register to hear them live', to: '/register' },
   saveSpot: { label: 'Save your spot', to: '/register' },
   becomePartner: { label: 'Become a partner', to: '/partner-with-us' },
-  applyHackathon: { label: 'Apply for the hackathon', to: '/hackathon/apply' },
+  joinHackathon: { label: 'Join the hackathon', to: '/register' },
   sendInquiry: { label: 'Send partnership inquiry', to: '/partner-with-us#inquiry' },
 } as const;
 
@@ -31,13 +32,14 @@ export const UI = {
   close: 'Close',
   loadError: "We couldn't load this part of the page.",
   retry: 'Try again',
-  countdownLabel: 'Time until the forum starts',
+  countdownLabel: 'The forum starts in',
   countdownUnits: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' },
   happeningNow: 'Happening now',
   seeAllSpeakers: 'Meet all speakers',
   seeFullAgenda: 'See the full agenda',
-  discoverHackathon: 'Discover the hackathon',
-  allPartners: 'Meet our partners',
+  howHackathonWorks: 'How the hackathon works',
+  whatYouCanWin: 'What you can win',
+  partners: 'Partners',
   openInMaps: 'Open in maps',
   previousPhoto: 'Previous photo',
   nextPhoto: 'Next photo',
@@ -57,6 +59,11 @@ export const UI = {
     doorsOpen: (time: string) => `Doors open at ${time}`,
   },
   agendaDays: 'Agenda days',
+  agenda: {
+    everyone: 'Everyone',
+    tracks: 'Tracks',
+    parallel: (count: number) => `${count} sessions at the same time`,
+  },
   sessionTypes: {
     keynote: 'Keynote',
     panel: 'Panel',
@@ -73,6 +80,7 @@ export const UI = {
   },
   footer: {
     organisedBy: 'Organised by',
+    coOrganisedBy: 'Co-organised by',
     contact: 'Contact',
     follow: 'Follow us',
     explore: 'Explore',

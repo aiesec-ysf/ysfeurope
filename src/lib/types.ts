@@ -19,6 +19,12 @@ export interface ImageAsset {
   focal?: { x: number; y: number };
 }
 
+/** A co-organising entity, e.g. AIESEC in Belgium. */
+export interface Organiser {
+  name: string;
+  url?: string;
+}
+
 export interface EventSettings {
   event_name: string;
   hero_eyebrow: string;
@@ -32,10 +38,12 @@ export interface EventSettings {
   venue_address: string;
   venue_map_url: string;
   registration_open: boolean;
+  /** Short line under the main Register button. */
+  registration_note: string;
   registration_closed_message: string;
   hackathon_open: boolean;
   hackathon_closed_message: string;
-  organiser_name: string;
+  organisers: Organiser[];
   contact_email: string;
   instagram_url: string;
   linkedin_url: string;
@@ -71,8 +79,17 @@ export const SESSION_TYPES = [
 ] as const;
 export type SessionType = (typeof SESSION_TYPES)[number];
 
+/** A parallel track. Sessions without a track are for everyone. */
+export interface Track {
+  id: string;
+  name: string;
+  description: string;
+}
+
 export interface AgendaSession {
   id: string;
+  /** null: a session for everyone. */
+  track_id: string | null;
   start_time: string;
   end_time: string | null;
   title: string;
@@ -87,6 +104,12 @@ export interface AgendaDay {
   day_date: string;
   label: string;
   sessions: AgendaSession[];
+}
+
+export interface Agenda {
+  /** Published tracks in display order. */
+  tracks: Track[];
+  days: AgendaDay[];
 }
 
 export const PARTNER_TIERS = ['main', 'gold', 'silver', 'community'] as const;
@@ -151,7 +174,7 @@ export interface Testimonial {
   photo: ImageAsset | null;
 }
 
-export type HackathonItemKind = 'timeline' | 'prize' | 'rule' | 'jury';
+export type HackathonItemKind = 'step' | 'timeline' | 'prize' | 'rule' | 'jury';
 
 export interface HackathonItem {
   id: string;
