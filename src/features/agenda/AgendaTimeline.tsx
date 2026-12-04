@@ -6,10 +6,7 @@ import { cn } from '@/lib/cn';
 import { formatTime, formatTimeRange } from '@/lib/format';
 import type { AgendaSession, Track } from '@/lib/types';
 import { useMediaQuery } from '@/lib/useMediaQuery';
-import { toSlots, tracksIn } from './slots';
-
-/** Brand colours only: together with the track's name they tell tracks apart. */
-const TRACK_ACCENTS = ['bg-primary', 'bg-ink', 'bg-primary-light', 'bg-primary-dark'] as const;
+import { toSlots, trackAccent, tracksIn } from './slots';
 
 type Heading = 'h3' | 'h4';
 
@@ -18,8 +15,10 @@ interface AgendaTimelineProps {
   sessions: AgendaSession[];
   /** All published tracks; the timeline shows the ones these sessions use. */
   tracks: Track[];
-  /** Hide descriptions and speakers (Home preview). */
+  /** Hide descriptions and speakers. */
   compact?: boolean;
+  /** Show the list of tracks above the timeline (off when filters already show them). */
+  legend?: boolean;
   headingLevel?: Heading;
 }
 
@@ -32,6 +31,7 @@ export function AgendaTimeline({
   sessions,
   tracks,
   compact = false,
+  legend = true,
   headingLevel = 'h3',
 }: AgendaTimelineProps) {
   const idPrefix = useId();
@@ -40,13 +40,11 @@ export function AgendaTimeline({
   const dayTracks = tracksIn(sessions, tracks);
   const slots = toSlots(sessions, dayTracks);
   const hasTracks = dayTracks.length > 0;
-  // Accent by position in the full list, so a track keeps its colour on every day.
-  const accentOf = (track: Track) =>
-    TRACK_ACCENTS[tracks.indexOf(track) % TRACK_ACCENTS.length] ?? TRACK_ACCENTS[0];
+  const accentOf = (track: Track) => trackAccent(tracks, track);
 
   return (
     <div>
-      {hasTracks ? (
+      {legend && hasTracks ? (
         <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
           <p className="font-semibold text-muted">{UI.agenda.tracks}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
@@ -178,7 +176,7 @@ function SessionCard({
   return (
     <article
       className={cn(
-        'glass moving-border-hover overflow-hidden rounded-card p-4 glass-light',
+        'glass hover-lift moving-border-hover overflow-hidden rounded-card p-4 glass-light',
         className,
       )}
       style={style}
@@ -195,12 +193,15 @@ function SessionCard({
         <Badge tone={session.session_type}>{UI.sessionTypes[session.session_type]}</Badge>
       </div>
       <Heading
-        className={cn('mt-2 leading-snug font-semibold', compact ? 'text-[0.9375rem]' : 'text-lg')}
+        className={cn(
+          'mt-2 leading-snug font-semibold',
+          compact ? 'text-[0.9375rem]' : 'text-base sm:text-[1.0625rem]',
+        )}
       >
         {session.title}
       </Heading>
       {!compact && session.description ? (
-        <p className="mt-1.5 text-muted">{session.description}</p>
+        <p className="mt-1.5 text-sm leading-relaxed text-muted">{session.description}</p>
       ) : null}
       <p className="mt-1.5 text-xs text-muted tabular-nums sm:text-sm">{meta}</p>
       {!compact && session.speakers.length > 0 ? (

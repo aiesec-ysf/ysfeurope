@@ -386,8 +386,10 @@ export type Database = {
           description: string
           id: string
           is_published: boolean
+          linkedin_url: string
           logo: Json | null
           name: string
+          slug: string
           sort_order: number
           tier: string
           updated_at: string
@@ -398,8 +400,10 @@ export type Database = {
           description?: string
           id?: string
           is_published?: boolean
+          linkedin_url?: string
           logo?: Json | null
           name: string
+          slug: string
           sort_order?: number
           tier?: string
           updated_at?: string
@@ -410,8 +414,10 @@ export type Database = {
           description?: string
           id?: string
           is_published?: boolean
+          linkedin_url?: string
           logo?: Json | null
           name?: string
+          slug?: string
           sort_order?: number
           tier?: string
           updated_at?: string
@@ -624,6 +630,7 @@ export type Database = {
           linkedin_url: string
           name: string
           organisation: string
+          organisation_logo: Json | null
           photo: Json | null
           role: string
           slug: string
@@ -640,6 +647,7 @@ export type Database = {
           linkedin_url?: string
           name: string
           organisation?: string
+          organisation_logo?: Json | null
           photo?: Json | null
           role?: string
           slug: string
@@ -656,6 +664,7 @@ export type Database = {
           linkedin_url?: string
           name?: string
           organisation?: string
+          organisation_logo?: Json | null
           photo?: Json | null
           role?: string
           slug?: string

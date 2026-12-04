@@ -5,7 +5,8 @@
  *   npm run seed:images                      # uses the anon key (needs the temporary seed upload policy)
  *   npm run seed:images -- --admin you@x.org # signs in as an admin (asks for the password)
  *
- * Photos come from Unsplash (free licence); partner logos are generated for fictional companies.
+ * Photos come from Unsplash (free licence); partner logos and the square logos of the speakers'
+ * organisations are generated for fictional companies.
  * Every image is converted to the same WebP sizes the admin uploader produces.
  * Files that already exist are skipped, so the script is safe to re-run.
  *
@@ -52,6 +53,10 @@ const SIZES = {
   logo: [
     [300, 100],
     [600, 200],
+  ],
+  mark: [
+    [64, 64],
+    [128, 128],
   ],
   heroLandscape: [
     [960, 600],
@@ -104,6 +109,22 @@ const LOGOS = [
   ['open-harbour', 'Open Harbour Foundation', '#2a6f97', 'arch'],
   ['student-union-network', 'Student Union Network', '#c8364f', 'dots'],
   ['greenline', 'Greenline Collective', '#4c8a22', 'stripes'],
+];
+
+/**
+ * Square logos of the speakers' organisations (shown next to the organisation's name). An
+ * organisation that is also a partner gets the same mark as its partner logo.
+ */
+const ORGANISATION_MARKS = [
+  ['generations-policy-lab', '#8b3f96', 'rings'],
+  ['brightpath-labs', '#e0701f', 'chevron'],
+  ['northfield-institute', '#24507a', 'columns'],
+  ...['open-harbour', 'kestrel-analytics', 'meridian-health', 'lumen-lark', 'fieldnote-studio'].map(
+    (key) => {
+      const [, , color, shape] = LOGOS.find(([name]) => name === key);
+      return [key, color, shape];
+    },
+  ),
 ];
 
 // ---------------------------------------------------------------------------
@@ -162,6 +183,10 @@ function mark(shape, color) {
       return `<circle cx="28" cy="80" r="20" fill="${color}"/><circle cx="60" cy="40" r="20" fill="${color}" opacity="0.75"/><circle cx="92" cy="80" r="20" fill="${color}" opacity="0.5"/>`;
     case 'stripes':
       return `<rect x="8" y="8" width="104" height="104" rx="52" fill="${color}"/><path d="M30 78 L78 30 M44 92 L92 44" stroke="#fff" stroke-width="9" stroke-linecap="round"/>`;
+    case 'chevron':
+      return `<rect x="8" y="8" width="104" height="104" rx="28" fill="${color}"/><path d="M34 78 L60 48 L86 78" stroke="#fff" stroke-width="11" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+    case 'columns':
+      return `<path d="M60 6 L114 36 H6 Z" fill="${color}"/><path d="M16 44h16v50H16zM52 44h16v50H52zM88 44h16v50H88z" fill="${color}"/><rect x="6" y="100" width="108" height="14" rx="3" fill="${color}"/>`;
     default:
       return `<circle cx="60" cy="60" r="56" fill="${color}"/>`;
   }
@@ -185,6 +210,13 @@ function logoSvg(name, color, shape) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="600" height="200" viewBox="0 0 600 200">
   <g transform="translate(8 25) scale(1.25)">${mark(shape, color)}</g>
   <text font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="${size}" font-weight="700" fill="#1b1f27" letter-spacing="-1">${tspans}</text>
+</svg>`;
+}
+
+/** A 128×128 square logo: just the mark, on a transparent background. */
+function markSvg(color, shape) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <g transform="translate(4 4)">${mark(shape, color)}</g>
 </svg>`;
 }
 
@@ -291,6 +323,18 @@ for (const [name, label, color, shape] of LOGOS) {
       .webp({ quality: 90, alphaQuality: 100 })
       .toBuffer();
     await upload('partners', `seed/${name}-${width}.webp`, buffer, YEAR);
+  }
+}
+
+console.log('Speaker organisation logos (generated)');
+for (const [name, color, shape] of ORGANISATION_MARKS) {
+  const svg = Buffer.from(markSvg(color, shape));
+  for (const [width, height] of SIZES.mark) {
+    const buffer = await sharp(svg, { density: 288 })
+      .resize(width, height)
+      .webp({ quality: 90, alphaQuality: 100 })
+      .toBuffer();
+    await upload('speakers', `seed/org-${name}-${width}.webp`, buffer, YEAR);
   }
 }
 

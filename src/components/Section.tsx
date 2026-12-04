@@ -31,7 +31,9 @@ export function Section({
       className={cn(
         'py-16 lg:py-24',
         tones[tone],
-        decor && 'relative isolate overflow-hidden',
+        // No overflow clipping here (the decor layer clips itself): it would break position:
+        // sticky inside the section, such as the filters on the Agenda page.
+        decor && 'relative isolate',
         className,
       )}
       {...rest}

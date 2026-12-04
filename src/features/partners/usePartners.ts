@@ -10,7 +10,7 @@ export const partnersQuery = queryOptions({
     return fetchRows<Partner>(
       supabase
         .from('partners')
-        .select('id, name, tier, website_url, logo, description')
+        .select('id, slug, name, tier, website_url, linkedin_url, logo, description')
         .eq('is_published', true)
         .order('sort_order')
         .order('created_at'),

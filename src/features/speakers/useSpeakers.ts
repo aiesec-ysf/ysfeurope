@@ -11,7 +11,7 @@ export const speakersQuery = queryOptions({
       supabase
         .from('speakers')
         .select(
-          'id, slug, name, role, organisation, bio, photo, linkedin_url, instagram_url, website_url',
+          'id, slug, name, role, organisation, organisation_logo, bio, photo, linkedin_url, instagram_url, website_url',
         )
         .eq('is_published', true)
         .order('sort_order')

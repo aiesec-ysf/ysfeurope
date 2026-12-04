@@ -68,11 +68,16 @@ export function MobileMenu({ open, onClose, registrationOpen }: MobileMenuProps)
             </li>
           ))}
         </ul>
-        {registrationOpen ? (
-          <Button to={CTA.register.to} size="lg" className="mt-8 w-full" onClick={onClose}>
-            {CTA.register.label}
+        <div className="mt-8 grid gap-3">
+          {registrationOpen ? (
+            <Button to={CTA.register.to} size="lg" onClick={onClose}>
+              {CTA.register.label}
+            </Button>
+          ) : null}
+          <Button to={CTA.partnerWithUs.to} variant="dark" size="lg" onClick={onClose}>
+            {CTA.partnerWithUs.label}
           </Button>
-        ) : null}
+        </div>
       </nav>
     </dialog>
   );

@@ -8,14 +8,12 @@ import type { EventSettings } from '@/lib/types';
 import { HomeHero } from './home/HomeHero';
 import {
   AboutSection,
-  AgendaPreview,
   ClosingCta,
   FaqSection,
   FiguresSection,
   GallerySection,
   HackathonTeaser,
   PartnerStrip,
-  PracticalInfo,
   SpeakersPreview,
   ThemesSection,
 } from './home/HomeSections';
@@ -78,9 +76,7 @@ export default function Home() {
       <ThemesSection />
       <FiguresSection />
       <HackathonTeaser />
-      <AgendaPreview />
       <SpeakersPreview />
-      <PracticalInfo />
       <GallerySection />
       <FaqSection />
       <ClosingCta />

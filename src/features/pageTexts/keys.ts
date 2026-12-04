@@ -28,20 +28,10 @@ export const PAGE_TEXT_BLOCKS = {
     label: 'Speakers preview heading',
     fields: ['eyebrow', 'title', 'body'],
   },
-  'home.agenda': {
-    page: 'Home',
-    label: 'Agenda preview heading',
-    fields: ['eyebrow', 'title', 'body'],
-  },
   'home.hackathon': {
     page: 'Home',
     label: 'Hackathon teaser',
     fields: ['eyebrow', 'title', 'body', 'image'],
-  },
-  'home.practical': {
-    page: 'Home',
-    label: 'Practical information',
-    fields: ['eyebrow', 'title', 'body'],
   },
   'home.gallery': { page: 'Home', label: 'Gallery heading', fields: ['eyebrow', 'title'] },
   'home.faq': { page: 'Home', label: 'FAQ heading', fields: ['eyebrow', 'title'] },
@@ -74,17 +64,28 @@ export const PAGE_TEXT_BLOCKS = {
     label: 'Page header',
     fields: ['eyebrow', 'title', 'body', 'image'],
   },
-  'hackathon.challenge': {
+  'hackathon.concept': {
     page: 'Hackathon',
-    label: 'The challenge',
+    label: 'The concept',
     fields: ['eyebrow', 'title', 'body', 'image'],
   },
+  'hackathon.steps': {
+    page: 'Hackathon',
+    label: 'Steps heading',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'hackathon.prizes': { page: 'Hackathon', label: 'Prizes heading', fields: ['eyebrow', 'title'] },
+  'hackathon.partners': {
+    page: 'Hackathon',
+    label: 'Main partners heading',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  // Not on the page at the moment (feedback 2026-12-02); the content is kept.
   'hackathon.timeline': {
     page: 'Hackathon',
     label: 'Timeline heading',
     fields: ['eyebrow', 'title'],
   },
-  'hackathon.prizes': { page: 'Hackathon', label: 'Prizes heading', fields: ['eyebrow', 'title'] },
   'hackathon.rules': { page: 'Hackathon', label: 'Rules heading', fields: ['eyebrow', 'title'] },
   'hackathon.jury': { page: 'Hackathon', label: 'Jury heading', fields: ['eyebrow', 'title'] },
   'hackathon.eligibility': {

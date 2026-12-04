@@ -46,10 +46,7 @@ export function SectionHeading({
       />
       {description ? (
         <p className={cn('mt-6 text-lead', dark ? 'text-white/85' : 'text-muted')}>
-          <Highlighted
-            text={description}
-            className={cn('font-semibold', dark ? 'text-primary-light' : 'text-primary')}
-          />
+          <Highlighted text={description} />
         </p>
       ) : null}
     </div>

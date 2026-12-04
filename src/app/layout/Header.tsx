@@ -5,7 +5,7 @@ import { Button } from '@/components/Button';
 import { Container } from '@/components/Container';
 import { Logo } from '@/components/Logo';
 import { SITE_NAME } from '@/content/seo';
-import { NAV_LINKS, UI } from '@/content/ui';
+import { CTA, NAV_LINKS, UI } from '@/content/ui';
 import { useEventSettings } from '@/features/settings/useEventSettings';
 import { cn } from '@/lib/cn';
 import { MobileMenu } from './MobileMenu';
@@ -80,13 +80,17 @@ export function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          {registrationOpen ? (
-            // Wrapper controls visibility: a `hidden` class on the button itself would clash
-            // with the button's own `inline-flex`.
-            <div className="hidden sm:block">
-              <Button to="/register">{UI.registerShort}</Button>
-            </div>
-          ) : null}
+          {/*
+            The wrapper controls visibility: a `hidden` class on a button itself would clash
+            with the button's own `inline-flex`. Phones get both buttons in the menu.
+          */}
+          <div className="hidden items-center gap-2 sm:flex">
+            {/* For companies. It contrasts with Register: white over the hero, ink once solid. */}
+            <Button to={CTA.partnerWithUs.to} variant={solid ? 'dark' : 'inverse'}>
+              {CTA.partnerWithUs.label}
+            </Button>
+            {registrationOpen ? <Button to="/register">{UI.registerShort}</Button> : null}
+          </div>
           <button
             type="button"
             onClick={() => setMenuOpen(true)}

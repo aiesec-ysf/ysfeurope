@@ -59,7 +59,10 @@ export function Footer() {
           <Logo tone="white" />
           {settings?.hero_text ? (
             <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/75">
-              <Highlighted text={settings.hero_text} className="font-semibold text-white" />
+              <Highlighted
+                text={settings.hero_text}
+                className="bg-transparent font-semibold text-white"
+              />
             </p>
           ) : null}
           {organisers.length > 0 ? (

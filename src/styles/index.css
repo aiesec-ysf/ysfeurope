@@ -98,6 +98,31 @@
       animation-play-state: paused;
     }
   }
+  /* Text ticker (components/Ticker.tsx): phrases separated by small dots. */
+  .marquee-ticker {
+    --marquee-gap: 1.25rem;
+    mask-image: linear-gradient(
+      90deg,
+      transparent,
+      #000 1.5rem,
+      #000 calc(100% - 1.5rem),
+      transparent
+    );
+  }
+  .ticker-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--marquee-gap);
+    white-space: nowrap;
+  }
+  .ticker-item::after {
+    content: '';
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 9999px;
+    background-color: currentColor;
+    opacity: 0.6;
+  }
   /* Reduced motion: a still row that wraps instead of scrolling. */
   @media (prefers-reduced-motion: reduce) {
     .marquee,
@@ -217,6 +242,205 @@
 @keyframes border-travel {
   to {
     --border-angle: 360deg;
+  }
+}
+
+/*
+ * Highlighted words in admin text (<mark>, see components/RichText.tsx): white bold text on a
+ * solid brand-purple block as tall as the text, with square corners, also across line breaks
+ * (feedback 2026-12-02). White on brand purple is 5.5:1, on white and on ink sections alike.
+ */
+@utility mark-brand {
+  background-color: var(--color-primary);
+  color: var(--color-white);
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  padding-inline: 0.2em;
+}
+
+/*
+ * Card hover: lifts a little and gives one short jiggle. Only for a real mouse (no sticky
+ * hover after a tap) and never for people who prefer reduced motion.
+ * Set --lift-shadow to change or remove the shadow.
+ */
+@utility hover-lift {
+  transition:
+    translate 350ms var(--ease-soft),
+    box-shadow 350ms var(--ease-soft);
+
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    &:hover {
+      translate: 0 -6px;
+      box-shadow: var(
+        --lift-shadow,
+        inset 0 1px 0 rgb(255 255 255 / 0.2),
+        0 26px 50px -24px rgb(10 14 20 / 0.5)
+      );
+      animation: card-jiggle 600ms var(--ease-soft);
+    }
+  }
+}
+
+/*
+ * Speaker and partner cards (feedback 2026-12-02): on hover or keyboard focus the card lifts a
+ * little, its border lights up in neon purple with two bright arcs racing round it, and it
+ * glows. No jiggle. Use on a `glass` card (it needs `position: relative`). The ring is the
+ * card's ::after; its animation stays paused until the card is active, so idle cards cost
+ * nothing and the ring fades out where it stopped.
+ */
+@utility hover-neon {
+  transition:
+    translate 350ms var(--ease-soft),
+    box-shadow 350ms var(--ease-soft);
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 2px;
+    border-radius: inherit;
+    background: conic-gradient(
+      from var(--border-angle),
+      var(--color-neon) 0deg,
+      var(--color-neon-light) 45deg,
+      var(--color-neon) 90deg,
+      var(--color-primary) 135deg,
+      var(--color-neon) 180deg,
+      var(--color-neon-light) 225deg,
+      var(--color-neon) 270deg,
+      var(--color-primary) 315deg,
+      var(--color-neon) 360deg
+    );
+    mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 350ms var(--ease-soft);
+    animation: border-travel 3s linear infinite paused;
+    pointer-events: none;
+  }
+
+  @media (hover: hover) {
+    &:hover {
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-neon) 40%, transparent),
+        0 0 14px color-mix(in srgb, var(--color-neon) 60%, transparent),
+        0 0 36px -4px color-mix(in srgb, var(--color-neon) 55%, transparent),
+        0 26px 50px -24px rgb(10 14 20 / 0.45);
+    }
+    &:hover::after {
+      opacity: 1;
+      animation-play-state: running;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      &:hover {
+        translate: 0 -6px;
+      }
+    }
+  }
+
+  &:has([data-card-action]:focus-visible) {
+    box-shadow:
+      0 0 0 1px color-mix(in srgb, var(--color-neon) 40%, transparent),
+      0 0 14px color-mix(in srgb, var(--color-neon) 60%, transparent),
+      0 0 36px -4px color-mix(in srgb, var(--color-neon) 55%, transparent);
+  }
+  &:has([data-card-action]:focus-visible)::after {
+    opacity: 1;
+    animation-play-state: running;
+  }
+}
+
+/* Hackathon prizes: gold ring on dark glass, shining gold text and a light sweep. */
+@utility glass-gold {
+  --glass-fill: rgb(242 193 78 / 0.07);
+  --glass-ring: rgb(242 193 78 / 0.3);
+  --glass-glow: rgb(255 224 138 / 1);
+}
+
+@utility gold-text {
+  background-image: linear-gradient(
+    100deg,
+    var(--color-gold-dark) 0%,
+    var(--color-gold) 30%,
+    #fff3c4 50%,
+    var(--color-gold) 70%,
+    var(--color-gold-dark) 100%
+  );
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  @media (prefers-reduced-motion: no-preference) {
+    animation: gold-shine 6s linear infinite;
+  }
+}
+
+/* A diagonal light sweep across the card; --shimmer-delay staggers a row of cards. */
+@utility shimmer {
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background-image: linear-gradient(
+      105deg,
+      transparent 35%,
+      rgb(255 236 170 / 0.22) 50%,
+      transparent 65%
+    );
+    background-size: 250% 100%;
+    background-position: 150% 0;
+    pointer-events: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    &::after {
+      animation: shimmer 5s ease-in-out infinite;
+      animation-delay: var(--shimmer-delay, 0s);
+    }
+  }
+}
+
+@keyframes gold-shine {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  55% {
+    background-position: 150% 0;
+  }
+  100% {
+    background-position: -50% 0;
+  }
+}
+
+@keyframes card-jiggle {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  20% {
+    rotate: -1.2deg;
+  }
+  40% {
+    rotate: 1deg;
+  }
+  60% {
+    rotate: -0.6deg;
+  }
+  80% {
+    rotate: 0.3deg;
   }
 }
 

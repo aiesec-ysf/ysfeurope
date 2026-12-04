@@ -55,8 +55,11 @@ export interface Speaker {
   id: string;
   slug: string;
   name: string;
+  /** Job title. */
   role: string;
   organisation: string;
+  /** Square logo of the organisation. */
+  organisation_logo: ImageAsset | null;
   bio: string;
   photo: ImageAsset | null;
   linkedin_url: string;
@@ -117,10 +120,14 @@ export type PartnerTier = (typeof PARTNER_TIERS)[number];
 
 export interface Partner {
   id: string;
+  /** URL key: /partners?partner=<slug>. */
+  slug: string;
   name: string;
   tier: PartnerTier;
   website_url: string;
+  linkedin_url: string;
   logo: ImageAsset | null;
+  /** Plain text; the first paragraph is the short version on cards. */
   description: string;
 }
 

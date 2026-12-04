@@ -3,21 +3,21 @@ import { cn } from '@/lib/cn';
 
 interface HighlightedProps {
   text: string;
-  /** Style of the highlighted words; brand purple by default. */
+  /** Style of the <mark>: white bold text on solid brand purple by default (`mark-brand`). */
   className?: string;
 }
 
 /**
- * Text typed in the admin panel, where **words like these** are highlighted. Rendered as
- * React text, never as HTML.
+ * Text typed in the admin panel, where **words like these** are highlighted with <mark>.
+ * Rendered as React text, never as HTML.
  */
-export function Highlighted({ text, className = 'font-semibold text-primary' }: HighlightedProps) {
+export function Highlighted({ text, className = 'mark-brand' }: HighlightedProps) {
   // split() with a capture group alternates: plain, highlighted, plain, highlighted, …
   return text.split(/\*\*(.+?)\*\*/g).map((part, index) =>
     index % 2 === 1 ? (
-      <strong key={index} className={className}>
+      <mark key={index} className={className}>
         {part}
-      </strong>
+      </mark>
     ) : (
       <Fragment key={index}>{part}</Fragment>
     ),

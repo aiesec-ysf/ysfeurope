@@ -5,3 +5,8 @@
 export function plainText(text: string): string {
   return text.replace(/\*\*(.+?)\*\*/g, '$1');
 }
+
+/** The first paragraph of an admin text, without highlight markers: the short version on cards. */
+export function firstParagraph(text: string): string {
+  return plainText(text.split(/\n\s*\n/)[0]?.trim() ?? '');
+}

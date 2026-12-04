@@ -9,12 +9,13 @@ export const NAV_LINKS = [
   { to: '/agenda', label: 'Agenda' },
   { to: '/hackathon', label: 'Hackathon' },
   { to: '/partners', label: 'Partners' },
-  { to: '/partner-with-us', label: 'Partner with us' },
 ] as const;
 
 /** Primary call to action per page (from the brief). Registration includes the hackathon. */
 export const CTA = {
   register: { label: 'Register now', to: '/register' },
+  /** Header button for companies, next to Register. */
+  partnerWithUs: { label: 'Partner with us', to: '/partner-with-us' },
   registerSpeakers: { label: 'Register to hear them live', to: '/register' },
   saveSpot: { label: 'Save your spot', to: '/register' },
   becomePartner: { label: 'Become a partner', to: '/partner-with-us' },
@@ -36,7 +37,27 @@ export const UI = {
   countdownUnits: { days: 'Days', hours: 'Hours', minutes: 'Minutes', seconds: 'Seconds' },
   happeningNow: 'Happening now',
   seeAllSpeakers: 'Meet all speakers',
-  seeFullAgenda: 'See the full agenda',
+  speakers: {
+    all: 'All speakers',
+    viewProfile: 'View full profile',
+    onLinkedin: (name: string) => `${name} on LinkedIn`,
+    onInstagram: (name: string) => `${name} on Instagram`,
+    website: (name: string) => `Website of ${name}`,
+    speakingAt: 'Speaking at',
+    fullAgenda: 'See the full agenda',
+  },
+  partner: {
+    viewDetails: 'View details',
+    onLinkedin: (name: string) => `${name} on LinkedIn`,
+    website: (name: string) => `Website of ${name}`,
+    /** One partner's tier, above its name in the profile. */
+    tier: {
+      main: 'Main partner',
+      gold: 'Gold partner',
+      silver: 'Silver partner',
+      community: 'Community partner',
+    },
+  },
   howHackathonWorks: 'How the hackathon works',
   whatYouCanWin: 'What you can win',
   partners: 'Partners',
@@ -52,17 +73,18 @@ export const UI = {
     gallery: 'Photos will follow after the event.',
     faq: 'Questions and answers will be added soon.',
   },
-  practical: {
-    when: 'When',
-    where: 'Where',
-    who: 'Who can join',
-    doorsOpen: (time: string) => `Doors open at ${time}`,
-  },
   agendaDays: 'Agenda days',
   agenda: {
     everyone: 'Everyone',
     tracks: 'Tracks',
     parallel: (count: number) => `${count} sessions at the same time`,
+    day: 'Day',
+    allTracks: 'All tracks',
+    types: 'Session type',
+    allTypes: 'All types',
+    noMatch: 'No sessions match these filters on this day.',
+    showAll: 'Show all sessions',
+    programmeFor: (day: string) => `Programme for ${day}`,
   },
   sessionTypes: {
     keynote: 'Keynote',

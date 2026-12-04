@@ -10,6 +10,15 @@ export interface AgendaSlot {
   byTrack: AgendaSession[][];
 }
 
+/** Brand colours only: together with the track's name they tell tracks apart. */
+const TRACK_ACCENTS = ['bg-primary', 'bg-ink', 'bg-primary-light', 'bg-primary-dark'] as const;
+
+/** A track's colour, by its position among all tracks, so it is the same on every day. */
+export function trackAccent(tracks: Track[], track: Track): string {
+  const index = tracks.findIndex((item) => item.id === track.id);
+  return TRACK_ACCENTS[Math.max(index, 0) % TRACK_ACCENTS.length] ?? TRACK_ACCENTS[0];
+}
+
 /** The tracks that have at least one session in `sessions`, in track order. */
 export function tracksIn(sessions: AgendaSession[], tracks: Track[]): Track[] {
   return tracks.filter((track) => sessions.some((session) => session.track_id === track.id));

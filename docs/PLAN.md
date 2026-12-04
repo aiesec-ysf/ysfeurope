@@ -4,6 +4,10 @@ Agreed on 2026-11-23, refining [BRIEF.md](BRIEF.md). Open questions were answere
 English only · works on the Supabase Free plan (daily keep-alive ping) · hackathon form adds optional
 team name and motivation.
 
+Reference: [EVENT.md](EVENT.md) (the event itself), [ARCHITECTURE.md](ARCHITECTURE.md) (pages,
+folders, design), [DATABASE.md](DATABASE.md) (tables, access rules, migrations),
+[DEPLOYMENT.md](DEPLOYMENT.md) (GitHub Pages pipeline).
+
 ## Environment
 
 - Supabase project in region **eu-west-1 (Ireland)**, Free plan. Its URL and anon key live only in
@@ -47,16 +51,45 @@ team name and motivation.
 13. **Look and motion** (feedback 2026-11-30): glass cards with a slowly moving border (on agenda
     cards only on hover); subtle brand-purple graphics behind white sections; partner logos
     scroll in a marquee that pauses on hover and keyboard focus; key figures count up each time
-    they come back into view. All motion stops for people who prefer reduced motion.
-14. **Highlights in admin text**: `**words**` are shown in brand purple (hero, About, headings).
-    `event_settings.registration_note` is the line under the hero's Register button.
-15. **Hosting on GitHub Pages** (2026-11-30, instead of cPanel/FTPS for now): repository
+    they come back into view. Cards lift and jiggle slightly on hover (mouse only). Hackathon
+    prizes use gold (the only colour outside the brand palette). All motion stops for people
+    who prefer reduced motion.
+14. **Highlights in admin text**: `**words**` become a <mark>: white bold text on a solid
+    brand-purple block as tall as the text, square corners (feedback 2026-12-02, replacing the
+    earlier marker stroke). `event_settings.registration_note` ("A · B · C") scrolls as a
+    ticker above the hero's action card.
+15. **Home vs Agenda** (feedback 2026-12-02): the agenda lives only on `/agenda` (day tabs,
+    track and session-type filters, full timeline); Home has no agenda or practical-info block.
+16. **Hosting on GitHub Pages** (2026-11-30, instead of cPanel/FTPS for now): repository
     `aiesec-ysf/ysfeurope`, site at https://aiesec-ysf.github.io/ysfeurope/.
     `.github/workflows/pages.yml` deploys every push to `main` after lint, type check and build
     pass. The build gets `BASE_PATH=/ysfeurope/` and the Supabase URL and anon key from
     repository secrets. Pages has no URL rewrites, so deep links are served by `404.html` (a copy
     of the app): they work for visitors but answer with status 404 until Phase 6 prerenders a
     real file per page.
+17. **Partner with us in the header** (feedback 2026-12-02): no longer in the navigation; a button
+    left of Register, styled the same but contrasting (white over the hero, ink on the white
+    header). Both buttons are in the phone menu.
+18. **Speakers page** (feedback 2026-12-02): each card shows the name with a LinkedIn icon, the
+    job title, and the organisation with its square logo (`speakers.organisation_logo`). On hover
+    a small card with the start of the bio slides up over the photo; a click opens the full
+    profile (bio, links, the speaker's sessions), whose URL `?speaker=<slug>` the back button
+    closes.
+19. **Hackathon page** (feedback 2026-12-02): the concept, four steps with when they happen,
+    the gold prizes and the main partners (tier `main`). The brief's timeline, rules, jury and
+    FAQ are not shown; their content stays in the database. Each step number sits at the middle
+    of its card: above it on desktop, beside it on phones.
+20. **Speaker and partner cards** (feedback 2026-12-02): glass cards that, on hover or keyboard
+    focus, lift and light up with a vibrant neon-purple border that races round (`hover-neon`,
+    neon colours used nowhere else); no jiggle on these cards. LinkedIn links use Font Awesome's
+    square LinkedIn icon (CC BY 4.0); Instagram and website links use matching square icons.
+21. **Partners page** (feedback 2026-12-02): every published partner, grouped by tier (main
+    partners larger). A card shows the logo, the name and, under it, the LinkedIn and website
+    icons; on hover the start of the description slides up over the logo; a click opens the
+    full profile at `?partner=<slug>` (new columns `partners.slug` and
+    `partners.linkedin_url`). The main partners on the Hackathon page use the same cards and
+    profile. The brief's "why partners join" text (`partners.why_join`) is not shown; it stays
+    in the database.
 
 ## Phases (★ = checkpoint for feedback)
 
@@ -64,7 +97,8 @@ team name and motivation.
 1. Foundation — tooling, tokens, fonts, routing, layout, 404, env validation.
 2. Database — migrations, RLS, buckets, `reorder_items`, types, seed data and images, RLS test.
 3. Design system + Home ★ design sign-off at 360/768/1024/1440 px.
-4. Remaining public pages and forms ★
+4. Remaining public pages and forms ★ (Agenda, Speakers, Hackathon and Partners done; Partner
+   with us and Register to go)
 5. Admin panel ★ add a partner, edit a session, upload photos — live without a rebuild.
 6. SEO, accessibility and performance pass — prerender, meta, JSON-LD, sitemap/robots, `.htaccess`,
    Lighthouse + axe.

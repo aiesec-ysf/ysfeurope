@@ -50,4 +50,6 @@ export const IMAGE_PRESETS = {
   photo: [480, 960, 1600],
   portrait: [480, 960],
   logo: [300, 600],
+  /** Square logos, e.g. a speaker's organisation. */
+  mark: [64, 128],
 } as const;

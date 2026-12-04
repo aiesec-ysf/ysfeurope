@@ -19,6 +19,13 @@
   --color-success: #067647; /* confirmations (5.7:1 on white) */
   --color-white: #ffffff;
   --color-black: #000000;
+  /* Gold: the hackathon prizes only (feedback 2026-12-02). All shades ≥ 6:1 on ink. */
+  --color-gold: #f2c14e;
+  --color-gold-light: #ffe08a;
+  --color-gold-dark: #c08a2a;
+  /* Neon purple: the hover border of speaker and partner cards only (feedback 2026-12-02). */
+  --color-neon: #b14cff;
+  --color-neon-light: #f1e2ff; /* the bright core of the arcs that race round the border */
 
   /* Typography: self-hosted Poppins with a metric-matched fallback (see fonts.css). */
   --font-sans: 'Poppins', 'Poppins Fallback', ui-sans-serif, system-ui, sans-serif;
