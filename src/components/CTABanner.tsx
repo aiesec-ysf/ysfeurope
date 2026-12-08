@@ -1,11 +1,13 @@
 import { ArrowRight } from 'lucide-react';
+import { linkProps } from '@/lib/links';
 import { Button } from './Button';
 import { Container } from './Container';
 
 interface CTABannerProps {
   title: string;
   body?: string;
-  cta: { label: string; to: string };
+  /** Label and target (a page of the site or a full address). */
+  cta: { label: string; href: string };
 }
 
 /** Purple closing band that repeats the page's primary call to action. */
@@ -22,7 +24,7 @@ export function CTABanner({ title, body, cta }: CTABannerProps) {
           {body ? <p className="mt-4 text-lead text-white">{body}</p> : null}
         </div>
         <Button
-          to={cta.to}
+          {...linkProps(cta.href)}
           variant="inverse"
           size="lg"
           icon={<ArrowRight aria-hidden="true" className="size-4" />}

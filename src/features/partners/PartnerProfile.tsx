@@ -2,7 +2,7 @@ import { useId } from 'react';
 import { Img } from '@/components/Img';
 import { Modal } from '@/components/Modal';
 import { RichText } from '@/components/RichText';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import type { Partner } from '@/lib/types';
 import { PartnerLinks } from './PartnerCard';
 
@@ -14,6 +14,7 @@ interface PartnerProfileProps {
 
 /** A partner's full profile in a modal: logo, tier, name, links and the whole description. */
 export function PartnerProfile({ partner, onClose }: PartnerProfileProps) {
+  const t = useT();
   const titleId = useId();
 
   return (
@@ -37,7 +38,9 @@ export function PartnerProfile({ partner, onClose }: PartnerProfileProps) {
               )}
             </div>
             <div className="min-w-0 sm:pr-10">
-              <p className="text-eyebrow text-primary uppercase">{UI.partner.tier[partner.tier]}</p>
+              <p className="text-eyebrow text-primary uppercase">
+                {t(`partner.tier.${partner.tier}`)}
+              </p>
               <h2
                 id={titleId}
                 className="mt-2 text-xl leading-tight font-semibold sm:text-[1.75rem]"

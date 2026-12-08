@@ -1,0 +1,135 @@
+# Builds the site for cPanel and uploads it over FTPS on every push to main, once switched on.
+# If lint, the type check or the build fails, nothing is uploaded and the live site stays as it
+# was. After the upload, the live site is checked (pages, the 404, the security headers).
+#
+# One-time setup (step by step in docs/SETUP.md), in Settings → Secrets and variables → Actions:
+#   Secrets:    FTP_SERVER, FTP_USERNAME, FTP_PASSWORD (an FTP account limited to the site's
+#               folder) and VITE_SUPABASE_URL, VITE_SUPABASE_ANON_KEY (already set for Pages)
+#   Variables:  SITE_URL        the site's address, e.g. https://forum.example.org
+#               CPANEL_DEPLOY   true (switches this workflow on)
+#               FTP_SERVER_DIR  optional: the site's folder, if the FTP account does not start in it
+name: Deploy to cPanel
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One deploy at a time; a newer push waits instead of cancelling an upload halfway.
+concurrency:
+  group: cpanel
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: vars.CPANEL_DEPLOY == 'true'
+    runs-on: ubuntu-latest
+    environment:
+      name: cpanel
+      url: ${{ vars.SITE_URL }}
+    env:
+      DEPLOY_TARGET: cpanel
+      VITE_SITE_URL: ${{ vars.SITE_URL }}
+      VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
+      VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the settings
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          missing=""
+          for name in VITE_SITE_URL VITE_SUPABASE_URL VITE_SUPABASE_ANON_KEY FTP_SERVER FTP_USERNAME FTP_PASSWORD; do
+            [ -n "${!name}" ] || missing="$missing $name"
+          done
+          if [ -n "$missing" ]; then
+            echo "::error::Missing:$missing (VITE_SITE_URL comes from the SITE_URL variable). See docs/SETUP.md."
+            exit 1
+          fi
+          case "$VITE_SITE_URL" in
+            https://*/) echo "::error::SITE_URL must not end with a slash."; exit 1 ;;
+            https://*) ;;
+            *) echo "::error::SITE_URL must start with https://"; exit 1 ;;
+          esac
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      # Also writes a file per page, 404.html, admin.html, robots.txt, sitemap.xml and the
+      # .htaccess (scripts/prerender.mjs).
+      - run: npm run build
+
+      # The build itself fails if a secret key ended up in it (scripts/prerender.mjs).
+      - name: Check the build
+        run: |
+          for file in index.html speakers.html 404.html admin.html .htaccess robots.txt sitemap.xml; do
+            [ -f "dist/$file" ] || { echo "::error::dist/$file is missing."; exit 1; }
+          done
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      # FTPS (FTP over TLS) with the server's certificate checked. New hashed files go up
+      # first, then the pages that use them; files that are no longer in the build are removed
+      # last, so a visitor never gets a page whose files are not there yet.
+      - name: Upload over FTPS
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_SERVER_DIR: ${{ vars.FTP_SERVER_DIR || '.' }}
+        run: |
+          # The password goes into a file only this job can read, not onto the command line.
+          umask 077
+          printf 'machine %s\nlogin %s\npassword %s\n' "$FTP_SERVER" "$FTP_USERNAME" "$FTP_PASSWORD" > ~/.netrc
+          lftp <<EOF
+          set ftp:ssl-force true
+          set ftp:ssl-protect-data true
+          set ssl:verify-certificate true
+          set net:max-retries 3
+          set net:timeout 30
+          set net:reconnect-interval-base 5
+          open ftp://$FTP_SERVER
+          cd "$FTP_SERVER_DIR"
+          mirror --reverse --parallel=4 --ignore-time --no-perms --verbose=1 dist/assets assets
+          mirror --reverse --parallel=4 --no-perms --verbose=1 --delete --exclude-glob assets/ --exclude-glob .well-known/ --exclude-glob cgi-bin/ --exclude-glob .ftpquota --exclude-glob error_log dist/ ./
+          mirror --reverse --parallel=4 --ignore-time --no-perms --verbose=1 --delete dist/assets assets
+          bye
+          EOF
+          rm -f ~/.netrc
+
+      - name: Check the live site
+        run: |
+          failed=0
+          check() {
+            status=$(curl -s -o /dev/null -w '%{http_code}' "$VITE_SITE_URL$1")
+            echo "$1 → $status (expected $2)"
+            [ "$status" = "$2" ] || failed=1
+          }
+          sleep 5
+          check / 200
+          check /speakers 200
+          check /agenda 200
+          check /register 200
+          check /admin 200
+          check /admin/registrations 200
+          check /this-page-does-not-exist 404
+          check /speakers/ 301
+          headers=$(curl -sI "$VITE_SITE_URL/")
+          echo "$headers" | grep -qi '^content-security-policy:' || { echo "::error::No Content-Security-Policy header: is mod_headers on?"; failed=1; }
+          echo "$headers" | grep -qi '^strict-transport-security:' || echo "::warning::No HSTS header yet (it needs HTTPS)."
+          if [ "$failed" != 0 ]; then
+            echo "::error::The site does not answer as expected. See docs/SETUP.md, Troubleshooting."
+            exit 1
+          fi

@@ -1,6 +1,6 @@
 import { X } from 'lucide-react';
 import { useEffect, useId, useRef, type ReactNode } from 'react';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { cn } from '@/lib/cn';
 
 const widths = {
@@ -37,6 +37,7 @@ export function Modal({
   children,
   className,
 }: ModalProps) {
+  const t = useT();
   const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   const ownTitle = !labelledBy && title !== undefined;
@@ -52,7 +53,7 @@ export function Modal({
     <button
       type="button"
       onClick={onClose}
-      aria-label={UI.close}
+      aria-label={t('common.close')}
       className={cn(
         'inline-flex size-11 shrink-0 items-center justify-center rounded-full bg-white/90 text-ink transition-colors hover:bg-surface-alt',
         className,

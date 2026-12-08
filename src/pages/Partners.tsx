@@ -9,12 +9,13 @@ import { Reveal } from '@/components/Reveal';
 import { Section } from '@/components/Section';
 import { Seo } from '@/components/Seo';
 import { Skeleton } from '@/components/Skeleton';
-import { CTA, UI } from '@/content/ui';
+import { useCta, useT } from '@/features/content/useT';
 import { usePageText } from '@/features/pageTexts/usePageText';
 import { PartnerCard } from '@/features/partners/PartnerCard';
 import { PartnerProfile } from '@/features/partners/PartnerProfile';
 import { usePartners } from '@/features/partners/usePartners';
 import { cn } from '@/lib/cn';
+import { linkProps } from '@/lib/links';
 import type { Partner, PartnerTier } from '@/lib/types';
 import { useProfileParam } from '@/lib/useProfileParam';
 
@@ -43,6 +44,7 @@ function TierGroup({
   partners: Partner[];
   onSelect: (partner: Partner) => void;
 }) {
+  const t = useT();
   const headingId = useId();
   return (
     <section aria-labelledby={headingId} className="mt-16 first:mt-0 lg:mt-20">
@@ -50,7 +52,7 @@ function TierGroup({
         id={headingId}
         className="flex items-center gap-4 text-eyebrow text-primary uppercase before:h-px before:flex-1 before:bg-line after:h-px after:flex-1 after:bg-line"
       >
-        {UI.partnerTiers[tier]}
+        {t(`partner_tiers.${tier}`)}
       </h2>
       <ul className="mt-8 flex flex-wrap justify-center gap-3 sm:gap-6">
         {partners.map((partner, index) => (
@@ -74,6 +76,8 @@ function TierGroup({
  * `/partners?partner=<slug>`, which the back button closes.
  */
 export default function Partners() {
+  const t = useT();
+  const partnerCta = useCta('become_partner');
   const hero = usePageText('partners.hero');
   const closing = usePageText('partners.cta');
   const partners = usePartners();
@@ -90,11 +94,11 @@ export default function Partners() {
         fallbackTitle="Partners"
         cta={
           <Button
-            to={CTA.becomePartner.to}
+            {...linkProps(partnerCta.href)}
             size="lg"
             icon={<ArrowRight aria-hidden="true" className="size-4" />}
           >
-            {CTA.becomePartner.label}
+            {partnerCta.label}
           </Button>
         }
       />
@@ -109,7 +113,7 @@ export default function Partners() {
             ))}
           </div>
         ) : partners.data.length === 0 ? (
-          <EmptyState>{UI.empty.partners}</EmptyState>
+          <EmptyState>{t('empty.partners')}</EmptyState>
         ) : (
           TIERS.map((tier) => {
             const inTier = partners.data.filter((partner) => partner.tier === tier);
@@ -128,9 +132,9 @@ export default function Partners() {
       <PartnerProfile partner={selected} onClose={profile.close} />
 
       <CTABanner
-        title={closing.data?.title || CTA.becomePartner.label}
+        title={closing.data?.title || partnerCta.label}
         body={closing.data?.body || undefined}
-        cta={CTA.becomePartner}
+        cta={partnerCta}
       />
     </>
   );

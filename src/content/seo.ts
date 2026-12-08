@@ -46,6 +46,17 @@ export const PAGE_SEO = {
     description:
       'Register for free for YouthSpeak Forum Europe, hackathon included. Sign up alone, as a group or as a full team of five.',
   },
+  privacy: {
+    path: '/privacy',
+    title: 'Privacy policy',
+    description: 'How YouthSpeak Forum Europe collects, uses and protects your personal data.',
+  },
+  cookies: {
+    path: '/cookies',
+    title: 'Cookie policy',
+    description:
+      'What YouthSpeak Forum Europe stores in your browser, why, and how to change your choice.',
+  },
   notFound: {
     path: '/404',
     title: 'Page not found',

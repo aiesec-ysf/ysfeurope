@@ -7,3 +7,4 @@ src/lib/database.types.ts
 src/assets/fonts
 public
 docs/BRIEF.md
+src/content/snapshot.json
