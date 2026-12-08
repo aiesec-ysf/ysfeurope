@@ -1,6 +1,5 @@
 import { ArrowRight } from 'lucide-react';
 import { Button } from '@/components/Button';
-import { CountUp } from '@/components/CountUp';
 import { CTABanner } from '@/components/CTABanner';
 import { EmptyState } from '@/components/EmptyState';
 import { Img } from '@/components/Img';
@@ -12,19 +11,21 @@ import { Section } from '@/components/Section';
 import { Skeleton } from '@/components/Skeleton';
 import { SplitLayout } from '@/components/SplitLayout';
 import { TextHeading } from '@/components/TextHeading';
-import { CTA, UI } from '@/content/ui';
+import { useCta, useT } from '@/features/content/useT';
 import { FaqList } from '@/features/faqs/FaqList';
 import { useFaqs } from '@/features/faqs/useFaqs';
 import { GalleryGrid } from '@/features/gallery/GalleryGrid';
 import { useGallery } from '@/features/gallery/useGallery';
 import { PrizeCards } from '@/features/hackathon/PrizeCards';
 import { useHackathonItems } from '@/features/hackathon/useHackathonItems';
+import { FiguresList } from '@/features/keyFigures/FiguresList';
 import { useKeyFigures } from '@/features/keyFigures/useKeyFigures';
 import { usePageText } from '@/features/pageTexts/usePageText';
 import { usePartners } from '@/features/partners/usePartners';
 import { SpeakerCard, SpeakerCardSkeleton } from '@/features/speakers/SpeakerCard';
 import { useSpeakers } from '@/features/speakers/useSpeakers';
 import { cn } from '@/lib/cn';
+import { linkProps } from '@/lib/links';
 import type { PageText } from '@/lib/types';
 
 const arrow = <ArrowRight aria-hidden="true" className="size-4" />;
@@ -123,19 +124,7 @@ export function FiguresSection() {
           ))}
         </div>
       ) : (
-        <dl className={figureGrid}>
-          {figures.data.map((figure) => (
-            <div
-              key={figure.id}
-              className="flex flex-col-reverse border-l-[3px] border-primary pl-5"
-            >
-              <dt className="mt-2 text-muted">{figure.label}</dt>
-              <dd className="text-[2.5rem] leading-none font-bold tracking-tight text-primary sm:text-5xl lg:text-6xl">
-                <CountUp value={figure.value} />
-              </dd>
-            </div>
-          ))}
-        </dl>
+        <FiguresList figures={figures.data} className="mt-12 lg:mt-16" />
       )}
     </Section>
   );
@@ -143,6 +132,8 @@ export function FiguresSection() {
 
 /** The heart of the forum: everyone takes part. The gold prize cards are the eye-catcher. */
 export function HackathonTeaser() {
+  const t = useT();
+  const registerCta = useCta('register');
   const text = usePageText('home.hackathon');
   const prizes = useHackathonItems('prize');
   if (!text.isPending && !text.data) return null;
@@ -154,11 +145,11 @@ export function HackathonTeaser() {
         <div>
           <TextHeading text={text.data} isLoading={text.isPending} tone="dark" />
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Button to={CTA.register.to} size="lg" icon={arrow}>
-              {CTA.register.label}
+            <Button {...linkProps(registerCta.href)} size="lg" icon={arrow}>
+              {registerCta.label}
             </Button>
             <Button to="/hackathon" variant="outline-light" size="lg">
-              {UI.howHackathonWorks}
+              {t('home.how_hackathon_works')}
             </Button>
           </div>
         </div>
@@ -175,7 +166,9 @@ export function HackathonTeaser() {
 
       {prizes.data && prizes.data.length > 0 ? (
         <div className="mt-14 lg:mt-20">
-          <h3 className="gold-text text-2xl font-bold sm:text-3xl">{UI.whatYouCanWin}</h3>
+          <h3 className="gold-text text-2xl font-bold sm:text-3xl">
+            {t('hackathon.prizes_heading')}
+          </h3>
           <PrizeCards prizes={prizes.data} headingLevel="h4" className="mt-6" />
         </div>
       ) : null}
@@ -186,6 +179,7 @@ export function HackathonTeaser() {
 const speakerGrid = 'grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-4';
 
 export function SpeakersPreview() {
+  const t = useT();
   const text = usePageText('home.speakers');
   const speakers = useSpeakers();
   return (
@@ -193,7 +187,7 @@ export function SpeakersPreview() {
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <TextHeading text={text.data} isLoading={text.isPending} />
         <Button to="/speakers" variant="ghost" icon={arrow} className="self-start lg:self-auto">
-          {UI.seeAllSpeakers}
+          {t('home.see_all_speakers')}
         </Button>
       </div>
       <div className="mt-12">
@@ -206,7 +200,7 @@ export function SpeakersPreview() {
             ))}
           </div>
         ) : speakers.data.length === 0 ? (
-          <EmptyState>{UI.empty.speakers}</EmptyState>
+          <EmptyState>{t('empty.speakers')}</EmptyState>
         ) : (
           <ul className={speakerGrid}>
             {speakers.data.slice(0, 4).map((speaker, index) => (
@@ -227,6 +221,7 @@ export function SpeakersPreview() {
 }
 
 export function GallerySection() {
+  const t = useT();
   const text = usePageText('home.gallery');
   const gallery = useGallery();
   return (
@@ -242,7 +237,7 @@ export function GallerySection() {
             ))}
           </div>
         ) : gallery.data.length === 0 ? (
-          <EmptyState>{UI.empty.gallery}</EmptyState>
+          <EmptyState>{t('empty.gallery')}</EmptyState>
         ) : (
           <Reveal>
             <GalleryGrid photos={gallery.data.slice(0, 6)} />
@@ -254,6 +249,7 @@ export function GallerySection() {
 }
 
 export function FaqSection() {
+  const t = useT();
   const text = usePageText('home.faq');
   const faqs = useFaqs('general');
   return (
@@ -270,7 +266,7 @@ export function FaqSection() {
               ))}
             </div>
           ) : faqs.data.length === 0 ? (
-            <EmptyState>{UI.empty.faq}</EmptyState>
+            <EmptyState>{t('empty.faq')}</EmptyState>
           ) : (
             <FaqList faqs={faqs.data} />
           )}
@@ -281,12 +277,13 @@ export function FaqSection() {
 }
 
 export function ClosingCta() {
+  const registerCta = useCta('register');
   const text = usePageText('home.cta');
   return (
     <CTABanner
-      title={text.data?.title || CTA.register.label}
+      title={text.data?.title || registerCta.label}
       body={text.data?.body || undefined}
-      cta={CTA.register}
+      cta={registerCta}
     />
   );
 }

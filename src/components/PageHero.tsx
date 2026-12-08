@@ -27,7 +27,7 @@ export function PageHero({ text, isLoading, fallbackTitle, cta }: PageHeroProps)
         />
       ) : null}
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-hero-overlay" />
-      <Container className="flex min-h-[26rem] flex-col justify-end pt-[calc(var(--spacing-header)+3rem)] pb-12 sm:min-h-[30rem] lg:min-h-[34rem] lg:pb-20">
+      <Container className="flex min-h-[26rem] flex-col justify-end pt-[calc(var(--spacing-header)+var(--announcement-height,0px)+3rem)] pb-12 sm:min-h-[30rem] lg:min-h-[34rem] lg:pb-20">
         <div className="max-w-3xl">
           {isLoading ? (
             <>

@@ -2,11 +2,12 @@ import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Img } from '@/components/Img';
 import { Modal } from '@/components/Modal';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import type { GalleryPhoto } from '@/lib/types';
 
 /** Photo grid; clicking a photo opens it larger in a keyboard-accessible lightbox. */
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
+  const t = useT();
   const [index, setIndex] = useState<number | null>(null);
   const current = index === null ? undefined : photos[index];
   const total = photos.length;
@@ -44,7 +45,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
       <Modal
         open={current !== undefined}
         onClose={() => setIndex(null)}
-        title={current?.caption || UI.photoOf((index ?? 0) + 1, total)}
+        title={current?.caption || t('gallery.photo_of', { current: (index ?? 0) + 1, total })}
         size="xl"
       >
         {current && index !== null ? (
@@ -59,12 +60,14 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
               />
             </div>
             <figcaption className="mt-4 flex items-center justify-between gap-4">
-              <span className="text-sm text-muted">{UI.photoOf(index + 1, total)}</span>
+              <span className="text-sm text-muted">
+                {t('gallery.photo_of', { current: index + 1, total })}
+              </span>
               <span className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setIndex((index - 1 + total) % total)}
-                  aria-label={UI.previousPhoto}
+                  aria-label={t('gallery.previous')}
                   className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-primary hover:text-primary-dark"
                 >
                   <ChevronLeft aria-hidden="true" className="size-5" />
@@ -72,7 +75,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
                 <button
                   type="button"
                   onClick={() => setIndex((index + 1) % total)}
-                  aria-label={UI.nextPhoto}
+                  aria-label={t('gallery.next')}
                   className="inline-flex size-11 items-center justify-center rounded-full border border-line hover:border-primary hover:text-primary-dark"
                 >
                   <ChevronRight aria-hidden="true" className="size-5" />

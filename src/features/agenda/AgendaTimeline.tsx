@@ -1,7 +1,7 @@
 import { useId, type CSSProperties, type ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Badge } from '@/components/Badge';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { cn } from '@/lib/cn';
 import { formatTime, formatTimeRange } from '@/lib/format';
 import type { AgendaSession, Track } from '@/lib/types';
@@ -34,6 +34,7 @@ export function AgendaTimeline({
   legend = true,
   headingLevel = 'h3',
 }: AgendaTimelineProps) {
+  const t = useT();
   const idPrefix = useId();
   // Below md the parallel sessions are a horizontal scroller: keyboard users need to focus it.
   const swipeable = useMediaQuery('(max-width: 47.99rem)');
@@ -46,7 +47,7 @@ export function AgendaTimeline({
     <div>
       {legend && hasTracks ? (
         <div className="mb-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm">
-          <p className="font-semibold text-muted">{UI.agenda.tracks}</p>
+          <p className="font-semibold text-muted">{t('agenda.tracks')}</p>
           <ul className="flex flex-wrap gap-x-5 gap-y-2">
             {dayTracks.map((track) => (
               <li key={track.id} className="inline-flex items-center gap-2 font-semibold">
@@ -69,7 +70,7 @@ export function AgendaTimeline({
                 {parallelCount > 1 ? (
                   <span className="font-medium text-muted">
                     {' · '}
-                    {UI.agenda.parallel(parallelCount)}
+                    {t('agenda.parallel', { count: parallelCount })}
                   </span>
                 ) : null}
               </p>
@@ -78,7 +79,7 @@ export function AgendaTimeline({
                   <SessionCard
                     key={session.id}
                     session={session}
-                    label={hasTracks ? UI.agenda.everyone : null}
+                    label={hasTracks ? t('agenda.everyone') : null}
                     compact={compact}
                     heading={headingLevel}
                   />
@@ -152,6 +153,7 @@ function SessionCard({
   className,
   style,
 }: SessionCardProps) {
+  const t = useT();
   const meta = [formatTimeRange(session.start_time, session.end_time), session.room]
     .filter(Boolean)
     .join(' · ');
@@ -190,7 +192,7 @@ function SessionCard({
             {label}
           </p>
         ) : null}
-        <Badge tone={session.session_type}>{UI.sessionTypes[session.session_type]}</Badge>
+        <Badge tone={session.session_type}>{t(`session_type.${session.session_type}`)}</Badge>
       </div>
       <Heading
         className={cn(

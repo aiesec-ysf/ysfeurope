@@ -2,6 +2,15 @@
 @import './tokens.css';
 @import './fonts.css';
 
+/* The admin panel has its own stylesheet (src/admin/admin.css), loaded with its code. */
+@source not '../admin';
+
+/*
+ * Short phones and tablets (below lg, up to 760px tall): the home hero tightens, so its
+ * Register button stays above the cookie banner.
+ */
+@custom-variant short (@media (max-width: 1023.98px) and (max-height: 760px));
+
 @layer base {
   html {
     scroll-padding-top: var(--spacing-header);
@@ -134,6 +143,14 @@
     .marquee-group[aria-hidden='true'] {
       display: none;
     }
+  }
+}
+
+/* The cookie banner rises into view (motion-safe only). */
+@keyframes consent-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
   }
 }
 

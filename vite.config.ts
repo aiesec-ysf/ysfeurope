@@ -39,19 +39,32 @@ function preloadCriticalFonts(): Plugin {
   };
 }
 
-export default defineConfig({
-  // Folder the site is served from. "/" for a domain of its own; the GitHub Pages workflow
-  // sets BASE_PATH=/ysfeurope/ because Pages serves the site under the repository name.
-  base: process.env.BASE_PATH || '/',
-  plugins: [react(), tailwindcss(), preloadCriticalFonts()],
-  resolve: {
-    alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
-  },
-  build: {
-    target: 'es2022',
-    // Fonts and images must stay separate files (cacheable, preloadable), never inlined.
-    assetsInlineLimit: 0,
-  },
-  server: { port: 5173 },
-  preview: { port: 4173 },
+export default defineConfig(() => {
+  // Each page's title, description and link-preview tags are written into its own HTML file
+  // after the build (scripts/prerender.mjs).
+  return {
+    // Folder the site is served from. "/" for a domain of its own; the GitHub Pages workflow
+    // sets BASE_PATH=/ysfeurope/ because Pages serves the site under the repository name.
+    base: process.env.BASE_PATH || '/',
+    plugins: [react(), tailwindcss(), preloadCriticalFonts()],
+    resolve: {
+      alias: { '@': fileURLToPath(new URL('./src', import.meta.url)) },
+    },
+    build: {
+      target: 'es2022',
+      // Fonts and images must stay separate files (cacheable, preloadable), never inlined.
+      assetsInlineLimit: 0,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            // The content snapshot gets its own file: it changes with the content, the app
+            // code with deploys, and each keeps its browser cache when only the other changes.
+            groups: [{ name: 'content', test: /src[\\/]content[\\/]snapshot\.json/ }],
+          },
+        },
+      },
+    },
+    server: { port: 5173 },
+    preview: { port: 4173 },
+  };
 });

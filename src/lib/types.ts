@@ -48,7 +48,56 @@ export interface EventSettings {
   instagram_url: string;
   linkedin_url: string;
   facebook_url: string;
+  /** Empty: the site's own /privacy page. */
   privacy_policy_url: string;
+  /** Short name used in page titles ("Speakers · <site name>"). */
+  site_name: string;
+  /** Default search and link-preview description. */
+  seo_description: string;
+  /** Default link-preview image; null = the bundled /brand/og-image.jpg. */
+  og_image: ImageAsset | null;
+  /** Most active registrations; null = no limit. */
+  capacity: number | null;
+  /** At capacity: true = new registrations join the waitlist, false = the form closes. */
+  waitlist_enabled: boolean;
+  /** Allowed ages on the first day of the event. */
+  min_age: number;
+  max_age: number;
+  announcement_enabled: boolean;
+  announcement_text: string;
+  announcement_link: string;
+  consent_policy_version: number;
+  consent_reprompt_months: number;
+}
+
+/** Whether the public registration form is open, full, and offers a waitlist. */
+export interface RegistrationState {
+  open: boolean;
+  full: boolean;
+  waitlist: boolean;
+}
+
+export type NavMenu = 'main' | 'footer';
+
+/** A menu link: a page of the site ("/agenda") or a full address. */
+export interface NavLinkItem {
+  id: string;
+  menu: NavMenu;
+  label: string;
+  href: string;
+}
+
+export type CookieCategory = 'necessary' | 'analytics' | 'external';
+
+/** Something the site stores in the browser, as listed in the cookie banner. */
+export interface CookieItem {
+  id: string;
+  category: CookieCategory;
+  name: string;
+  provider: string;
+  storage: 'cookie' | 'local_storage' | 'session_storage' | 'other';
+  purpose: string;
+  duration: string;
 }
 
 export interface Speaker {
@@ -161,6 +210,10 @@ export interface PageText {
   title: string;
   body: string;
   image: ImageAsset | null;
+  /** Section-specific extra fields. */
+  data: Record<string, unknown>;
+  /** Last change, e.g. for "Last updated on …". */
+  updated_at?: string;
 }
 
 export type KeyFigureContext = 'home' | 'partners';
@@ -190,4 +243,40 @@ export interface HackathonItem {
   subtitle: string;
   description: string;
   image: ImageAsset | null;
+}
+
+/** A session as `site_content()` returns it: speakers by id, in order. */
+export interface ContentSession extends Omit<AgendaSession, 'speakers'> {
+  speaker_ids: string[];
+}
+
+export interface ContentAgendaDay extends Omit<AgendaDay, 'sessions'> {
+  sessions: ContentSession[];
+}
+
+/**
+ * Everything the public site shows, as returned in one request by the Supabase function
+ * `site_content()`. Only published content; drafts are never included.
+ */
+export interface SiteContent {
+  /** Goes up with every content change. */
+  version: number;
+  settings: EventSettings;
+  registration: RegistrationState;
+  /** Interface copy by key; a missing key uses the default in src/content/strings.ts. */
+  strings: Record<string, string>;
+  /** Page sections by key (`page.block`). */
+  texts: Record<string, Omit<PageText, 'key'>>;
+  nav: NavLinkItem[];
+  speakers: Speaker[];
+  tracks: Track[];
+  agenda: ContentAgendaDay[];
+  partners: Partner[];
+  packages: PartnershipPackage[];
+  gallery: GalleryPhoto[];
+  faqs: Faq[];
+  figures: KeyFigure[];
+  testimonials: Testimonial[];
+  hackathon: HackathonItem[];
+  cookies: CookieItem[];
 }
