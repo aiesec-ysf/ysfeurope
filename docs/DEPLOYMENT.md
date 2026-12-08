@@ -18,6 +18,10 @@ workflow) by `.github/workflows/pages.yml` to GitHub Pages and, once the reposit
 same way; every build also writes one HTML file per page, `404.html`, `admin.html`,
 `robots.txt` and `sitemap.xml`, plus the `.htaccess` for cPanel (`scripts/prerender.mjs`).
 
+**Pull requests** are checked by `.github/workflows/checks.yml`: formatting, lint, the type
+check and the build, without secrets and without deploying anything. Merge only when it is
+green.
+
 | Job      | Steps                                                                                                                                             |
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `build`  | Check that both Supabase secrets are set → Node from `.nvmrc` → `npm ci` → `npm run lint` → `npm run typecheck` → `npm run build` → upload `dist` |
