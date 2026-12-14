@@ -25,6 +25,8 @@ import { FieldInput } from './fields';
 import { HistoryDialog } from './HistoryDialog';
 import { PreviewPane } from './PreviewPane';
 import type { CollectionDef, FieldDef, Row } from './types';
+import { imagesIn } from './storage';
+import { UploadsContext, useUploadCleanup } from './uploads';
 import { focusFirstError, sameValues, validate } from './validate';
 
 const PAGES = [
@@ -221,6 +223,7 @@ export default function PagesEditor() {
   const [state, setState] = useState<SaveState>('idle');
   const [conflicts, setConflicts] = useState<string[]>([]);
   const [history, setHistory] = useState<string | null>(null);
+  const uploads = useUploadCleanup();
   const [focus, setFocus] = useState<{ id: string } | null>(null);
 
   const rows = useMemo(
@@ -310,6 +313,16 @@ export default function PagesEditor() {
         else failures.push(`${labelOf(key)}: ${describeSaveError(error)}`);
       }
     }
+    // Images the saved sections replaced or removed, and uploads none of them kept, are
+    // deleted; the images of sections that were not saved stay with their drafts.
+    const savedKeys = Object.keys(saved);
+    uploads.settle(
+      imagesIn(...savedKeys.map((key) => origins[key] ?? base(key))),
+      imagesIn(
+        ...Object.values(saved),
+        ...dirtyKeys.filter((key) => !saved[key]).map((key) => drafts[key]),
+      ),
+    );
     setDrafts((previous) => {
       const next = { ...previous };
       for (const key of Object.keys(saved)) delete next[key];
@@ -370,290 +383,292 @@ export default function PagesEditor() {
   }
 
   return (
-    <div className="space-y-5">
-      <PageHeader
-        title="Pages"
-        description="The text of each page, section by section. Click a part of the preview to edit it."
-        actions={
-          <>
-            {wide ? (
-              <Button variant="ghost" onClick={() => setPrefs({ preview: !previewOn })}>
-                {previewOn ? 'Hide preview' : 'Show preview'}
-              </Button>
-            ) : null}
-            <SaveStatus state={dirty ? 'dirty' : state} />
-            <Button
-              variant="primary"
-              icon={<Save aria-hidden="true" />}
-              disabled={!dirty || state === 'saving'}
-              onClick={() => void save()}
-            >
-              {state === 'saving'
-                ? 'Saving…'
-                : dirtyKeys.length > 1
-                  ? `Save ${dirtyKeys.length} sections`
-                  : 'Save'}
-            </Button>
-          </>
-        }
-      />
-      <nav aria-label="Pages" className="flex flex-wrap gap-1.5">
-        {PAGES.map((item) => {
-          const changed = dirtyKeys.some((key) =>
-            key === HERO ? item.id === 'home' : key.startsWith(`${item.id}.`),
-          );
-          return (
-            <button
-              key={item.id}
-              type="button"
-              aria-current={item.id === page.id ? 'page' : undefined}
-              onClick={() => setParams({ page: item.id })}
-              className={cn(
-                'rounded-full border px-3 py-1 text-[0.8125rem]',
-                item.id === page.id
-                  ? 'border-a-accent bg-a-accent-soft text-a-accent-text'
-                  : 'border-a-border text-a-muted hover:bg-a-hover',
-              )}
-            >
-              {item.label}
-              {changed ? (
-                <span
-                  className="bg-a-warning ml-1.5 inline-block size-1.5 rounded-full align-middle"
-                  aria-label="(unsaved changes)"
-                />
+    <UploadsContext.Provider value={uploads.remember}>
+      <div className="space-y-5">
+        <PageHeader
+          title="Pages"
+          description="The text of each page, section by section. Click a part of the preview to edit it."
+          actions={
+            <>
+              {wide ? (
+                <Button variant="ghost" onClick={() => setPrefs({ preview: !previewOn })}>
+                  {previewOn ? 'Hide preview' : 'Show preview'}
+                </Button>
               ) : null}
-            </button>
-          );
-        })}
-      </nav>
+              <SaveStatus state={dirty ? 'dirty' : state} />
+              <Button
+                variant="primary"
+                icon={<Save aria-hidden="true" />}
+                disabled={!dirty || state === 'saving'}
+                onClick={() => void save()}
+              >
+                {state === 'saving'
+                  ? 'Saving…'
+                  : dirtyKeys.length > 1
+                    ? `Save ${dirtyKeys.length} sections`
+                    : 'Save'}
+              </Button>
+            </>
+          }
+        />
+        <nav aria-label="Pages" className="flex flex-wrap gap-1.5">
+          {PAGES.map((item) => {
+            const changed = dirtyKeys.some((key) =>
+              key === HERO ? item.id === 'home' : key.startsWith(`${item.id}.`),
+            );
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-current={item.id === page.id ? 'page' : undefined}
+                onClick={() => setParams({ page: item.id })}
+                className={cn(
+                  'rounded-full border px-3 py-1 text-[0.8125rem]',
+                  item.id === page.id
+                    ? 'border-a-accent bg-a-accent-soft text-a-accent-text'
+                    : 'border-a-border text-a-muted hover:bg-a-hover',
+                )}
+              >
+                {item.label}
+                {changed ? (
+                  <span
+                    className="bg-a-warning ml-1.5 inline-block size-1.5 rounded-full align-middle"
+                    aria-label="(unsaved changes)"
+                  />
+                ) : null}
+              </button>
+            );
+          })}
+        </nav>
 
-      <div
-        className={cn(
-          showPreview && 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]',
-        )}
-      >
-        <div className="min-w-0 space-y-3">
-          <div className="flex justify-end">
-            <Button
-              size="sm"
-              variant="ghost"
-              icon={<ChevronsUpDown aria-hidden="true" />}
-              onClick={() =>
-                setOpen((current) =>
-                  keys.every((key) => current.has(key)) ? new Set() : new Set(keys),
-                )
-              }
-            >
-              {keys.every((key) => open.has(key)) ? 'Collapse all' : 'Expand all'}
-            </Button>
-          </div>
-          {loading ? (
-            <div className="space-y-2">
-              <Skeleton className="h-14" />
-              <Skeleton className="h-14" />
-              <Skeleton className="h-14" />
+        <div
+          className={cn(
+            showPreview && 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]',
+          )}
+        >
+          <div className="min-w-0 space-y-3">
+            <div className="flex justify-end">
+              <Button
+                size="sm"
+                variant="ghost"
+                icon={<ChevronsUpDown aria-hidden="true" />}
+                onClick={() =>
+                  setOpen((current) =>
+                    keys.every((key) => current.has(key)) ? new Set() : new Set(keys),
+                  )
+                }
+              >
+                {keys.every((key) => open.has(key)) ? 'Collapse all' : 'Expand all'}
+              </Button>
             </div>
-          ) : texts.isError || settings.isError ? (
-            <StateMessage
-              tone="error"
-              title="The pages could not be loaded"
-              onRetry={() => void Promise.all([texts.refetch(), settings.refetch()])}
-            />
-          ) : (
-            keys.map((key) => {
-              const row = value(key);
-              const isOpen = open.has(key);
-              const isDirty = dirtyKeys.includes(key);
-              const locked = key === HERO && !isAdmin;
-              const manage = MANAGE[key];
-              const summary =
-                key === HERO
-                  ? preview(row.hero_text)
-                  : preview(row.title || row.eyebrow || row.body);
-              return (
-                <section
-                  key={key}
-                  id={`section-${key}`}
-                  aria-label={labelOf(key)}
-                  onFocusCapture={() => focus?.id !== key && setFocus({ id: key })}
-                  className={cn(
-                    'border-a-border bg-a-surface scroll-mt-20 rounded-xl border',
-                    isDirty && 'border-a-warning/60',
-                  )}
-                >
-                  <div className="flex items-center gap-1 px-2 py-1.5">
-                    <button
-                      type="button"
-                      aria-expanded={isOpen}
-                      aria-controls={`panel-${key}`}
-                      onClick={() =>
-                        setOpen((current) => {
-                          const next = new Set(current);
-                          if (next.has(key)) next.delete(key);
-                          else next.add(key);
-                          return next;
-                        })
-                      }
-                      className="hover:bg-a-hover flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
-                    >
-                      <ChevronRight
-                        aria-hidden="true"
-                        className={cn(
-                          'text-a-faint size-4 shrink-0 transition-transform',
-                          isOpen && 'rotate-90',
-                        )}
-                      />
-                      <span className="shrink-0 font-medium">{labelOf(key)}</span>
-                      <span className="text-a-muted min-w-0 truncate text-[0.8125rem]">
-                        {summary}
-                      </span>
-                      {isDirty ? (
-                        <span className="text-a-warning ml-auto shrink-0 text-[0.75rem]">
-                          Unsaved
+            {loading ? (
+              <div className="space-y-2">
+                <Skeleton className="h-14" />
+                <Skeleton className="h-14" />
+                <Skeleton className="h-14" />
+              </div>
+            ) : texts.isError || settings.isError ? (
+              <StateMessage
+                tone="error"
+                title="The pages could not be loaded"
+                onRetry={() => void Promise.all([texts.refetch(), settings.refetch()])}
+              />
+            ) : (
+              keys.map((key) => {
+                const row = value(key);
+                const isOpen = open.has(key);
+                const isDirty = dirtyKeys.includes(key);
+                const locked = key === HERO && !isAdmin;
+                const manage = MANAGE[key];
+                const summary =
+                  key === HERO
+                    ? preview(row.hero_text)
+                    : preview(row.title || row.eyebrow || row.body);
+                return (
+                  <section
+                    key={key}
+                    id={`section-${key}`}
+                    aria-label={labelOf(key)}
+                    onFocusCapture={() => focus?.id !== key && setFocus({ id: key })}
+                    className={cn(
+                      'border-a-border bg-a-surface scroll-mt-20 rounded-xl border',
+                      isDirty && 'border-a-warning/60',
+                    )}
+                  >
+                    <div className="flex items-center gap-1 px-2 py-1.5">
+                      <button
+                        type="button"
+                        aria-expanded={isOpen}
+                        aria-controls={`panel-${key}`}
+                        onClick={() =>
+                          setOpen((current) => {
+                            const next = new Set(current);
+                            if (next.has(key)) next.delete(key);
+                            else next.add(key);
+                            return next;
+                          })
+                        }
+                        className="hover:bg-a-hover flex min-w-0 flex-1 items-center gap-2 rounded-md px-2 py-1.5 text-left"
+                      >
+                        <ChevronRight
+                          aria-hidden="true"
+                          className={cn(
+                            'text-a-faint size-4 shrink-0 transition-transform',
+                            isOpen && 'rotate-90',
+                          )}
+                        />
+                        <span className="shrink-0 font-medium">{labelOf(key)}</span>
+                        <span className="text-a-muted min-w-0 truncate text-[0.8125rem]">
+                          {summary}
+                        </span>
+                        {isDirty ? (
+                          <span className="text-a-warning ml-auto shrink-0 text-[0.75rem]">
+                            Unsaved
+                          </span>
+                        ) : null}
+                      </button>
+                      {key !== HERO && row.is_published === false ? (
+                        <span className="bg-a-hover text-a-muted rounded px-1.5 py-0.5 text-[0.75rem]">
+                          Hidden
                         </span>
                       ) : null}
-                    </button>
-                    {key !== HERO && row.is_published === false ? (
-                      <span className="bg-a-hover text-a-muted rounded px-1.5 py-0.5 text-[0.75rem]">
-                        Hidden
-                      </span>
-                    ) : null}
-                    {row.id ? (
-                      <IconButton
-                        label={`Version history of ${labelOf(key)}`}
-                        size="sm"
-                        onClick={() => setHistory(key)}
-                      >
-                        <History aria-hidden="true" />
-                      </IconButton>
-                    ) : null}
-                  </div>
-                  {isOpen ? (
-                    <div
-                      id={`panel-${key}`}
-                      className="border-a-border grid gap-x-4 gap-y-5 border-t p-4 sm:grid-cols-2"
-                    >
-                      {locked ? (
-                        <p className="text-a-muted sm:col-span-2">
-                          Only admins can change the hero.
-                        </p>
-                      ) : null}
-                      {key !== HERO ? (
-                        <div className="sm:col-span-2">
-                          <Switch
-                            checked={row.is_published !== false}
-                            onChange={(next) => change(key, 'is_published', next)}
-                            label="Show on the site"
-                            description="When hidden, the page shows its built-in text."
-                          />
-                        </div>
-                      ) : null}
-                      {fieldsOf(key).map((field) => (
-                        <FieldInput
-                          key={field.name}
-                          field={field}
-                          value={row[field.name]}
-                          disabled={locked}
-                          error={errors[key]?.[field.name]}
-                          onChange={(next) => change(key, field.name, next)}
-                        />
-                      ))}
-                      {key.startsWith('seo.') ? (
-                        <SearchPreview
-                          title={String(row.title ?? '')}
-                          body={String(row.body ?? '')}
-                          image={(row.image as ImageAsset | null) ?? null}
-                          siteName={siteName}
-                        />
-                      ) : null}
-                      {manage ? (
-                        <div className="sm:col-span-2">
-                          <ButtonLink
-                            to={manage.to}
-                            size="sm"
-                            icon={<ArrowRight aria-hidden="true" />}
-                          >
-                            Edit the {manage.label}
-                          </ButtonLink>
-                        </div>
+                      {row.id ? (
+                        <IconButton
+                          label={`Version history of ${labelOf(key)}`}
+                          size="sm"
+                          onClick={() => setHistory(key)}
+                        >
+                          <History aria-hidden="true" />
+                        </IconButton>
                       ) : null}
                     </div>
-                  ) : null}
-                </section>
-              );
-            })
-          )}
+                    {isOpen ? (
+                      <div
+                        id={`panel-${key}`}
+                        className="border-a-border grid gap-x-4 gap-y-5 border-t p-4 sm:grid-cols-2"
+                      >
+                        {locked ? (
+                          <p className="text-a-muted sm:col-span-2">
+                            Only admins can change the hero.
+                          </p>
+                        ) : null}
+                        {key !== HERO ? (
+                          <div className="sm:col-span-2">
+                            <Switch
+                              checked={row.is_published !== false}
+                              onChange={(next) => change(key, 'is_published', next)}
+                              label="Show on the site"
+                              description="When hidden, the page shows its built-in text."
+                            />
+                          </div>
+                        ) : null}
+                        {fieldsOf(key).map((field) => (
+                          <FieldInput
+                            key={field.name}
+                            field={field}
+                            value={row[field.name]}
+                            disabled={locked}
+                            error={errors[key]?.[field.name]}
+                            onChange={(next) => change(key, field.name, next)}
+                          />
+                        ))}
+                        {key.startsWith('seo.') ? (
+                          <SearchPreview
+                            title={String(row.title ?? '')}
+                            body={String(row.body ?? '')}
+                            image={(row.image as ImageAsset | null) ?? null}
+                            siteName={siteName}
+                          />
+                        ) : null}
+                        {manage ? (
+                          <div className="sm:col-span-2">
+                            <ButtonLink
+                              to={manage.to}
+                              size="sm"
+                              icon={<ArrowRight aria-hidden="true" />}
+                            >
+                              Edit the {manage.label}
+                            </ButtonLink>
+                          </div>
+                        ) : null}
+                      </div>
+                    ) : null}
+                  </section>
+                );
+              })
+            )}
+          </div>
+          {showPreview && page.path ? (
+            <PreviewPane
+              className="sticky top-20 h-[calc(100svh-6.5rem)]"
+              path={page.path}
+              drafts={drafted}
+              targets={targets}
+              focus={focus}
+              onPick={reveal}
+            />
+          ) : null}
         </div>
-        {showPreview && page.path ? (
-          <PreviewPane
-            className="sticky top-20 h-[calc(100svh-6.5rem)]"
-            path={page.path}
-            drafts={drafted}
-            targets={targets}
-            focus={focus}
-            onPick={reveal}
-          />
-        ) : null}
-      </div>
 
-      <HistoryDialog
-        open={history !== null}
-        onClose={() => setHistory(null)}
-        table={history === HERO ? 'event_settings' : 'page_texts'}
-        rowId={history ? String(base(history).id) : null}
-        fields={history ? fieldsOf(history) : []}
-        onRestore={(values) => {
-          if (!history) return;
-          const key = history;
-          for (const field of fieldsOf(key))
-            if (field.name in values) change(key, field.name, values[field.name]);
-          if (key !== HERO && 'is_published' in values)
-            change(key, 'is_published', values.is_published);
-          setOpen((current) => new Set(current).add(key));
-          toast.info('Version restored in the editor', {
-            description: 'Check the preview, then save to publish it.',
-          });
-        }}
-      />
-      <Dialog
-        open={conflicts.length > 0}
-        onClose={() => setConflicts([])}
-        title="Changed by someone else"
-        description={`Someone saved ${conflicts.map(labelOf).join(', ')} after you opened this page. Saving yours replaces their changes.`}
-        size="sm"
-        footer={
-          <>
-            <Button
-              onClick={() => {
-                setDrafts((previous) => {
-                  const next = { ...previous };
-                  for (const key of conflicts) delete next[key];
-                  return next;
-                });
-                setOrigins((previous) => {
-                  const next = { ...previous };
-                  for (const key of conflicts) delete next[key];
-                  return next;
-                });
-                setConflicts([]);
-                void queryClient.invalidateQueries({ queryKey: contentKey('page_texts') });
-                void queryClient.invalidateQueries({ queryKey: ['admin', 'settings'] });
-              }}
-            >
-              Load their versions
-            </Button>
-            <Button
-              variant="primary"
-              onClick={() => {
-                setConflicts([]);
-                void save(true);
-              }}
-            >
-              Save mine anyway
-            </Button>
-          </>
-        }
-      />
-    </div>
+        <HistoryDialog
+          open={history !== null}
+          onClose={() => setHistory(null)}
+          table={history === HERO ? 'event_settings' : 'page_texts'}
+          rowId={history ? String(base(history).id) : null}
+          fields={history ? fieldsOf(history) : []}
+          onRestore={(values) => {
+            if (!history) return;
+            const key = history;
+            for (const field of fieldsOf(key))
+              if (field.name in values) change(key, field.name, values[field.name]);
+            if (key !== HERO && 'is_published' in values)
+              change(key, 'is_published', values.is_published);
+            setOpen((current) => new Set(current).add(key));
+            toast.info('Version restored in the editor', {
+              description: 'Check the preview, then save to publish it.',
+            });
+          }}
+        />
+        <Dialog
+          open={conflicts.length > 0}
+          onClose={() => setConflicts([])}
+          title="Changed by someone else"
+          description={`Someone saved ${conflicts.map(labelOf).join(', ')} after you opened this page. Saving yours replaces their changes.`}
+          size="sm"
+          footer={
+            <>
+              <Button
+                onClick={() => {
+                  setDrafts((previous) => {
+                    const next = { ...previous };
+                    for (const key of conflicts) delete next[key];
+                    return next;
+                  });
+                  setOrigins((previous) => {
+                    const next = { ...previous };
+                    for (const key of conflicts) delete next[key];
+                    return next;
+                  });
+                  setConflicts([]);
+                  void queryClient.invalidateQueries({ queryKey: contentKey('page_texts') });
+                  void queryClient.invalidateQueries({ queryKey: ['admin', 'settings'] });
+                }}
+              >
+                Load their versions
+              </Button>
+              <Button
+                variant="primary"
+                onClick={() => {
+                  setConflicts([]);
+                  void save(true);
+                }}
+              >
+                Save mine anyway
+              </Button>
+            </>
+          }
+        />
+      </div>
+    </UploadsContext.Provider>
   );
 }

@@ -10,6 +10,7 @@ import { inputClass } from '../ui/Field';
 import { toast } from '../ui/toast';
 import type { FieldDef } from './types';
 import { ACCEPTED_IMAGES, readImage, uploadImage, type Crop } from './upload';
+import { useUploadNotice } from './uploads';
 
 type Corner = 'nw' | 'ne' | 'sw' | 'se';
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
@@ -252,6 +253,7 @@ export function ImageInput({
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
   const [version, setVersion] = useState(0);
+  const notice = useUploadNotice();
   if (!config) return null;
   const widths = IMAGE_PRESETS[config.preset];
 
@@ -303,17 +305,18 @@ export function ImageInput({
           },
         });
       } else {
-        onChange(
-          await uploadImage({
-            image,
-            crop,
-            bucket: config.bucket,
-            widths,
-            alt,
-            folder: config.folder,
-            name,
-          }),
-        );
+        const uploaded = await uploadImage({
+          image,
+          crop,
+          bucket: config.bucket,
+          widths,
+          alt,
+          folder: config.folder,
+          name,
+        });
+        // The editor deletes it again if it is never saved.
+        notice?.(uploaded);
+        onChange(uploaded);
       }
       setVersion((v) => v + 1);
       toast.success('Image uploaded', {

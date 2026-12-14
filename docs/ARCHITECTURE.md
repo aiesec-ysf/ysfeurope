@@ -246,7 +246,13 @@ log), all done.
   Excel.
 - **Media library:** every uploaded image with its sizes and where it is used. Upload, replace
   (the new image gets a new address and every place that used the old one switches to it),
-  copy the address, delete (a warning, and typing "delete", when it is still in use).
+  copy the address, delete (a warning, and typing "delete", when it is still in use), and
+  "Delete unused" for every image nothing shows.
+- **Image files follow their content** (`src/admin/content/storage.ts`, `uploads.ts`): a
+  deleted item's images are deleted once its Undo is no longer offered; a save deletes the
+  images it replaced or removed; uploads that are never saved are deleted when the editor
+  closes. Only images nothing else shows go (a duplicate shares its photo), and never the hero,
+  whose file names are fixed. Old versions in the history can point to deleted images.
 - **Settings:** every event setting (the event, registration, hackathon, announcement bar,
   contact and social media, organisers, search and sharing, cookie consent with "bump the policy
   version"); the team (roles, removing access) and invitations; personal data requests (find

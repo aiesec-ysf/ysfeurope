@@ -8,6 +8,7 @@ import { supabase } from '@/lib/supabase';
 import type { Bucket, ImageAsset } from '@/lib/types';
 import { useStaff } from '../auth/context';
 import { db } from '../content/api';
+import { fetchImageUsage, imageKey, isFixedImage, removeFiles } from '../content/storage';
 import { ACCEPTED_IMAGES, readImage, uploadImage } from '../content/upload';
 import { describeError } from '../lib/errors';
 import { formatNumber, timeAgo } from '../lib/format';
@@ -34,14 +35,6 @@ interface Asset {
   files: string[];
   bytes: number;
   updated: string;
-}
-
-interface Usage {
-  label: string;
-  to: string;
-  table: string;
-  id: string;
-  column: string;
 }
 
 async function listAll(
@@ -95,88 +88,6 @@ async function fetchAssets(): Promise<Asset[]> {
   return [...assets.values()].sort((a, b) => b.updated.localeCompare(a.updated));
 }
 
-const SOURCES = [
-  {
-    table: 'speakers',
-    columns: ['photo', 'organisation_logo'],
-    name: 'name',
-    label: 'Speaker',
-    to: '/admin/speakers',
-  },
-  { table: 'partners', columns: ['logo'], name: 'name', label: 'Partner', to: '/admin/partners' },
-  {
-    table: 'gallery_photos',
-    columns: ['image'],
-    name: 'caption',
-    label: 'Gallery',
-    to: '/admin/gallery',
-  },
-  {
-    table: 'testimonials',
-    columns: ['photo'],
-    name: 'author_name',
-    label: 'Testimonial',
-    to: '/admin/testimonials',
-  },
-  {
-    table: 'hackathon_items',
-    columns: ['image'],
-    name: 'title',
-    label: 'Hackathon',
-    to: '/admin/hackathon',
-  },
-  {
-    table: 'page_texts',
-    columns: ['image'],
-    name: 'key',
-    label: 'Page section',
-    to: '/admin/content',
-  },
-  {
-    table: 'event_settings',
-    columns: ['hero_image', 'og_image'],
-    name: 'site_name',
-    label: 'Settings',
-    to: '/admin/settings',
-  },
-] as const;
-
-/** Where each image is used: "bucket/path" → the items that show it. */
-async function fetchUsage(): Promise<Map<string, Usage[]>> {
-  const usage = new Map<string, Usage[]>();
-  await Promise.all(
-    SOURCES.map(async (source) => {
-      const { data, error } = await db
-        .from(source.table)
-        .select(['id', source.name, ...source.columns].join(', '));
-      if (error) throw error;
-      for (const row of data as unknown as Record<string, unknown>[]) {
-        for (const column of source.columns) {
-          const image = row[column] as (ImageAsset & { portrait?: { path: string } }) | null;
-          if (!image?.path) continue;
-          const name = String(row[source.name] ?? '');
-          const to =
-            source.table === 'event_settings' || source.table === 'page_texts'
-              ? source.to
-              : `${source.to}?edit=${String(row.id)}`;
-          const entry = {
-            label: `${source.label}${name ? `: ${name}` : ''}`,
-            to,
-            table: source.table,
-            id: String(row.id),
-            column,
-          };
-          for (const path of [image.path, image.portrait?.path].filter(Boolean) as string[]) {
-            const key = `${image.bucket}/${path}`;
-            usage.set(key, [...(usage.get(key) ?? []), entry]);
-          }
-        }
-      }
-    }),
-  );
-  return usage;
-}
-
 /** Uploaded images: preview, sizes, where each is used; upload, replace everywhere, copy the address, delete. */
 export default function MediaPage() {
   const queryClient = useQueryClient();
@@ -188,7 +99,7 @@ export default function MediaPage() {
   });
   const usage = useQuery({
     queryKey: ['admin', 'media', 'usage'],
-    queryFn: fetchUsage,
+    queryFn: fetchImageUsage,
     staleTime: 30_000,
   });
   const [bucket, setBucket] = useState<Bucket | 'all'>('all');
@@ -211,7 +122,7 @@ export default function MediaPage() {
     [assets.data, bucket, needle, unusedOnly, usage.data],
   );
   const refresh = () => void queryClient.invalidateQueries({ queryKey: ['admin', 'media'] });
-  const isFixed = (asset: Asset) => asset.bucket === 'site' && asset.path.startsWith('hero/');
+  const isFixed = isFixedImage;
   const canWrite = (asset: Asset) =>
     isAdmin || asset.bucket !== 'site' || asset.path.startsWith('pages/');
   const largest = (asset: Asset) =>
@@ -310,6 +221,41 @@ export default function MediaPage() {
   };
 
   const totalBytes = (assets.data ?? []).reduce((sum, asset) => sum + asset.bytes, 0);
+  const unused = usage.data
+    ? (assets.data ?? []).filter(
+        (asset) => !isFixed(asset) && canWrite(asset) && !usedBy(asset).length,
+      )
+    : [];
+
+  const removeUnused = async () => {
+    const bytes = unused.reduce((sum, asset) => sum + asset.bytes, 0);
+    const ok = await confirmAction({
+      title: `Delete ${unused.length} unused ${unused.length === 1 ? 'image' : 'images'}?`,
+      description: `Nothing on the site shows ${unused.length === 1 ? 'it' : 'them'} (${(bytes / 1024 / 1024).toFixed(1)} MB, every size included). This cannot be undone.`,
+      confirmLabel: 'Delete',
+      typeToConfirm: 'delete',
+    });
+    if (!ok) return;
+    setBusy('cleanup');
+    try {
+      // Checked again just before: someone may have started using one meanwhile.
+      const fresh = await fetchImageUsage();
+      const files = new Map<string, string[]>();
+      let count = 0;
+      for (const asset of unused) {
+        if (fresh.has(imageKey(asset.bucket, asset.path))) continue;
+        files.set(asset.bucket, [...(files.get(asset.bucket) ?? []), ...asset.files]);
+        count += 1;
+      }
+      for (const [name, list] of files) await removeFiles(name, list);
+      toast.success(count === 1 ? '1 unused image deleted' : `${count} unused images deleted`);
+    } catch (error) {
+      toast.error('Not every image was deleted', { description: describeError(error) });
+    } finally {
+      setBusy(null);
+      refresh();
+    }
+  };
 
   return (
     <div className="space-y-4">
@@ -322,6 +268,17 @@ export default function MediaPage() {
         }
         actions={
           <>
+            {unused.length ? (
+              <Button
+                variant="ghost"
+                className="text-a-danger"
+                icon={<Trash2 aria-hidden="true" />}
+                disabled={busy !== null}
+                onClick={() => void removeUnused()}
+              >
+                {busy === 'cleanup' ? 'Deleting…' : `Delete unused (${unused.length})`}
+              </Button>
+            ) : null}
             <IconButton label="Refresh" onClick={refresh}>
               <RefreshCw aria-hidden="true" />
             </IconButton>
