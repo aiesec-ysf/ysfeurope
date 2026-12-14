@@ -1,7 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { Img } from '@/components/Img';
 import { ProfileLink } from '@/components/ProfileLink';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { cn } from '@/lib/cn';
 import { firstParagraph } from '@/lib/text';
 import type { Partner } from '@/lib/types';
@@ -16,6 +16,7 @@ export function PartnerLinks({
   size?: 'sm' | 'md';
   className?: string;
 }) {
+  const t = useT();
   if (!partner.linkedin_url && !partner.website_url) return null;
   return (
     <div className={cn('flex items-center', className)}>
@@ -23,7 +24,7 @@ export function PartnerLinks({
         <ProfileLink
           kind="linkedin"
           href={partner.linkedin_url}
-          label={UI.partner.onLinkedin(partner.name)}
+          label={t('partner.on_linkedin', { name: partner.name })}
           size={size}
         />
       ) : null}
@@ -31,7 +32,7 @@ export function PartnerLinks({
         <ProfileLink
           kind="website"
           href={partner.website_url}
-          label={UI.partner.website(partner.name)}
+          label={t('partner.website', { name: partner.name })}
           size={size}
         />
       ) : null}
@@ -60,6 +61,7 @@ export function PartnerCard({
   size = 'md',
   headingLevel: Heading = 'h3',
 }: PartnerCardProps) {
+  const t = useT();
   const large = size === 'lg';
   const teaser = firstParagraph(partner.description);
 
@@ -107,7 +109,7 @@ export function PartnerCard({
                 teaser && 'mt-3',
               )}
             >
-              {UI.partner.viewDetails}
+              {t('partner.view_details')}
               <ArrowRight className="size-3.5" />
             </p>
           </div>

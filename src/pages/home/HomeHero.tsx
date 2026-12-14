@@ -5,11 +5,11 @@ import { Countdown } from '@/components/Countdown';
 import { Highlighted } from '@/components/RichText';
 import { Ticker } from '@/components/Ticker';
 import { SkeletonText } from '@/components/Skeleton';
-import { SITE_NAME } from '@/content/seo';
-import { CTA } from '@/content/ui';
+import { useCta, useSiteName } from '@/features/content/useT';
 import { useEventSettings } from '@/features/settings/useEventSettings';
 import { formatDateRange } from '@/lib/format';
 import { HERO_IMAGE, imageUrl, srcSetFor } from '@/lib/images';
+import { linkProps } from '@/lib/links';
 
 /**
  * The hero photo is read from fixed Storage paths, so it renders (and is preloaded) before
@@ -43,6 +43,8 @@ function HeroPicture({ alt, objectPosition }: { alt: string; objectPosition: str
 }
 
 export function HomeHero() {
+  const registerCta = useCta('register');
+  const siteName = useSiteName();
   const { data: settings, isPending } = useEventSettings();
   const focal = settings?.hero_image?.focal;
   const objectPosition = focal
@@ -68,7 +70,11 @@ export function HomeHero() {
 
       {/* Plain block wrapper: the Container keeps its own width rules inside a flex column. */}
       <div>
-        <Container className="grid grid-cols-1 gap-6 pt-[calc(var(--spacing-header)+1.5rem)] pb-10 sm:gap-8 sm:pt-[calc(var(--spacing-header)+3rem)] sm:pb-14 lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-end lg:gap-16 lg:pb-20">
+        {/*
+          The bottom padding keeps the cookie banner's room free (--consent-height), and short
+          screens tighten the spacing, so the Register button is never under the banner.
+        */}
+        <Container className="grid grid-cols-1 gap-6 pt-[calc(var(--spacing-header)+var(--announcement-height,0px)+1.5rem)] pb-[calc(2.5rem+var(--consent-height,0px))] sm:gap-8 sm:pt-[calc(var(--spacing-header)+var(--announcement-height,0px)+3rem)] sm:pb-[calc(3.5rem+var(--consent-height,0px))] lg:grid-cols-[minmax(0,1fr)_minmax(0,25rem)] lg:items-end lg:gap-16 lg:pb-20 short:gap-3 short:pt-[calc(var(--spacing-header)+var(--announcement-height,0px)+0.5rem)]">
           <div className="max-w-3xl">
             {isPending ? (
               <SkeletonText lines={1} tone="dark" className="w-40 text-eyebrow" />
@@ -76,14 +82,18 @@ export function HomeHero() {
               <p className="text-eyebrow text-primary-tint uppercase">{settings.hero_eyebrow}</p>
             ) : null}
 
-            <h1 id="hero-title" className="mt-4 text-display">
-              {settings?.event_name || SITE_NAME}
+            <h1 id="hero-title" className="mt-4 text-display short:mt-2">
+              {settings?.event_name || siteName}
             </h1>
 
             {isPending ? (
-              <SkeletonText lines={2} tone="dark" className="mt-6 max-w-2xl text-lead" />
+              <SkeletonText
+                lines={2}
+                tone="dark"
+                className="mt-6 max-w-2xl text-lead short:mt-3 short:text-base"
+              />
             ) : settings?.hero_text ? (
-              <p className="mt-6 max-w-2xl text-lead text-white/90">
+              <p className="mt-6 max-w-2xl text-lead text-white/90 short:mt-3 short:text-base">
                 <Highlighted
                   text={settings.hero_text}
                   className="bg-transparent font-semibold text-primary-light"
@@ -92,7 +102,7 @@ export function HomeHero() {
             ) : null}
 
             {date || settings?.city ? (
-              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+              <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium short:mt-3">
                 {date ? (
                   <li className="inline-flex items-center gap-2">
                     <CalendarDays aria-hidden="true" className="size-5 text-primary-tint" />
@@ -116,17 +126,20 @@ export function HomeHero() {
           */}
           <div className="w-full max-w-[25rem]">
             {registrationOpen && noteItems.length > 0 ? (
-              <Ticker items={noteItems} className="mb-3 text-eyebrow text-white/90 uppercase" />
+              <Ticker
+                items={noteItems}
+                className="mb-3 text-eyebrow text-white/90 uppercase short:mb-2"
+              />
             ) : null}
             <div className="sm:glass sm:moving-border sm:rounded-card sm:p-7 sm:glass-smoke">
               {registrationOpen ? (
                 <Button
-                  to={CTA.register.to}
+                  {...linkProps(registerCta.href)}
                   size="lg"
                   className="w-full"
                   icon={<ArrowRight aria-hidden="true" className="size-4" />}
                 >
-                  {CTA.register.label}
+                  {registerCta.label}
                 </Button>
               ) : (
                 <p className="rounded-card bg-white/10 px-5 py-4 text-white">

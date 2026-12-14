@@ -10,7 +10,7 @@ import { Seo } from '@/components/Seo';
 import { Skeleton } from '@/components/Skeleton';
 import { SplitLayout } from '@/components/SplitLayout';
 import { TextHeading } from '@/components/TextHeading';
-import { CTA, UI } from '@/content/ui';
+import { useCta, useT } from '@/features/content/useT';
 import { PrizeCards } from '@/features/hackathon/PrizeCards';
 import { useHackathonItems } from '@/features/hackathon/useHackathonItems';
 import { usePageText } from '@/features/pageTexts/usePageText';
@@ -18,6 +18,7 @@ import { PartnerCard } from '@/features/partners/PartnerCard';
 import { PartnerProfile } from '@/features/partners/PartnerProfile';
 import { usePartners } from '@/features/partners/usePartners';
 import { cn } from '@/lib/cn';
+import { linkProps } from '@/lib/links';
 import { useProfileParam } from '@/lib/useProfileParam';
 
 const arrow = <ArrowRight aria-hidden="true" className="size-4" />;
@@ -117,6 +118,7 @@ function StepsSection() {
 
 /** The prizes in gold on ink, like on Home. */
 function PrizesSection() {
+  const t = useT();
   const text = usePageText('hackathon.prizes');
   const prizes = useHackathonItems('prize');
   if (prizes.isError || (prizes.isSuccess && prizes.data.length === 0)) return null;
@@ -127,7 +129,9 @@ function PrizesSection() {
         {text.data?.eyebrow ? (
           <p className="text-eyebrow text-gold-light uppercase">{text.data.eyebrow}</p>
         ) : null}
-        <h2 className="mt-3 gold-text text-h2 font-bold">{text.data?.title || UI.whatYouCanWin}</h2>
+        <h2 className="mt-3 gold-text text-h2 font-bold">
+          {text.data?.title || t('hackathon.prizes_heading')}
+        </h2>
         <span aria-hidden="true" className="mt-5 block h-[3px] w-12 rounded-full bg-gold" />
       </div>
       {prizes.isPending ? (
@@ -190,6 +194,7 @@ function MainPartnersSection() {
 
 /** Everything about the hackathon, which every participant takes part in. */
 export default function Hackathon() {
+  const joinCta = useCta('join_hackathon');
   const hero = usePageText('hackathon.hero');
   const closing = usePageText('hackathon.cta');
   return (
@@ -200,8 +205,8 @@ export default function Hackathon() {
         isLoading={hero.isPending}
         fallbackTitle="The hackathon"
         cta={
-          <Button to={CTA.joinHackathon.to} size="lg" icon={arrow}>
-            {CTA.joinHackathon.label}
+          <Button {...linkProps(joinCta.href)} size="lg" icon={arrow}>
+            {joinCta.label}
           </Button>
         }
       />
@@ -210,9 +215,9 @@ export default function Hackathon() {
       <PrizesSection />
       <MainPartnersSection />
       <CTABanner
-        title={closing.data?.title || CTA.joinHackathon.label}
+        title={closing.data?.title || joinCta.label}
         body={closing.data?.body || undefined}
-        cta={CTA.joinHackathon}
+        cta={joinCta}
       />
     </>
   );

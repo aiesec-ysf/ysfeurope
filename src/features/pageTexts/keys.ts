@@ -140,6 +140,73 @@ export const PAGE_TEXT_BLOCKS = {
     label: 'Registration success message',
     fields: ['title', 'body'],
   },
+  'register.info': {
+    page: 'Register',
+    label: 'Who can join (next to the form)',
+    fields: ['eyebrow', 'title', 'body'],
+  },
+  'privacy.page': {
+    page: 'Privacy policy',
+    label: 'The policy (headings with ## , lists with - )',
+    fields: ['title', 'body'],
+  },
+  'cookies.page': {
+    page: 'Cookie policy',
+    label: 'The policy, above the list of what is stored (headings with ## , lists with - )',
+    fields: ['title', 'body'],
+  },
+  // Search results and link previews: title (empty = the site name alone), description
+  // (body) and preview image, per page.
+  'seo.home': {
+    page: 'Search and link previews',
+    label: 'Home',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.speakers': {
+    page: 'Search and link previews',
+    label: 'Speakers',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.agenda': {
+    page: 'Search and link previews',
+    label: 'Agenda',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.partners': {
+    page: 'Search and link previews',
+    label: 'Partners',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.hackathon': {
+    page: 'Search and link previews',
+    label: 'Hackathon',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.partner_with_us': {
+    page: 'Search and link previews',
+    label: 'Partner with us',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.register': {
+    page: 'Search and link previews',
+    label: 'Register',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.privacy': {
+    page: 'Search and link previews',
+    label: 'Privacy policy',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.cookies': {
+    page: 'Search and link previews',
+    label: 'Cookie policy',
+    fields: ['title', 'body', 'image'],
+  },
+  'seo.not_found': {
+    page: 'Search and link previews',
+    label: 'Page not found',
+    fields: ['title', 'body', 'image'],
+  },
 } as const satisfies Record<string, { page: string; label: string; fields: readonly Field[] }>;
 
 export type PageTextKey = keyof typeof PAGE_TEXT_BLOCKS;

@@ -54,3 +54,13 @@ export function formatTime(time: string | null): string {
 export function formatTimeRange(start: string, end: string | null): string {
   return end ? `${formatTime(start)}–${formatTime(end)}` : formatTime(start);
 }
+
+/** "2027-04-23": the calendar day of an instant in a time zone. */
+export function isoDayInZone(isoDate: string, timeZone: string): string {
+  return new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    timeZone,
+  }).format(new Date(isoDate));
+}

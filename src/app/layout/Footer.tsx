@@ -5,18 +5,13 @@ import { Container } from '@/components/Container';
 import { FacebookIcon, InstagramIcon, LinkedinIcon } from '@/components/icons';
 import { Logo } from '@/components/Logo';
 import { Highlighted } from '@/components/RichText';
-import { SITE_NAME } from '@/content/seo';
-import { CTA, NAV_LINKS, UI } from '@/content/ui';
+import { openCookieSettings } from '@/features/consent/consent';
+import { useNavLinks, useSiteName, useT } from '@/features/content/useT';
 import { useEventSettings } from '@/features/settings/useEventSettings';
-import type { Organiser } from '@/lib/types';
+import { isInternalLink } from '@/lib/links';
+import type { NavLinkItem, Organiser } from '@/lib/types';
 
 const YEAR = new Date().getFullYear();
-
-const TAKE_PART = [
-  CTA.register,
-  { label: UI.howHackathonWorks, to: '/hackathon' },
-  CTA.becomePartner,
-] as const;
 
 /** "A, B and C", with each organiser linked to its website when it has one. */
 function OrganiserList({ organisers }: { organisers: Organiser[] }) {
@@ -39,18 +34,48 @@ function OrganiserList({ organisers }: { organisers: Organiser[] }) {
   ));
 }
 
+const linkClass =
+  'inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-white sm:min-h-9';
+
+function FooterMenu({ title, links }: { title: string; links: NavLinkItem[] }) {
+  if (links.length === 0) return null;
+  return (
+    <nav aria-label={title}>
+      <h2 className="text-eyebrow text-primary-light uppercase">{title}</h2>
+      <ul className="mt-4 space-y-1">
+        {links.map((link) => (
+          <li key={link.id}>
+            {isInternalLink(link.href) ? (
+              <Link to={link.href} className={linkClass}>
+                {link.label}
+              </Link>
+            ) : (
+              <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                {link.label}
+              </a>
+            )}
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
 export function Footer() {
+  const t = useT();
+  const siteName = useSiteName();
+  const explore = useNavLinks('main');
+  const takePart = useNavLinks('footer');
   const { data: settings } = useEventSettings();
   const organisers = settings?.organisers ?? [];
+  // The site's own policy page, unless the admin points to one elsewhere.
+  const privacyHref = settings?.privacy_policy_url || '/privacy';
 
   const socials = [
     { label: 'Instagram', url: settings?.instagram_url, Icon: InstagramIcon },
     { label: 'LinkedIn', url: settings?.linkedin_url, Icon: LinkedinIcon },
     { label: 'Facebook', url: settings?.facebook_url, Icon: FacebookIcon },
   ].filter((social): social is typeof social & { url: string } => Boolean(social.url));
-
-  const linkClass =
-    'inline-flex min-h-11 items-center text-white/80 transition-colors hover:text-white sm:min-h-9';
 
   return (
     <footer className="bg-ink text-white on-dark">
@@ -67,42 +92,19 @@ export function Footer() {
           ) : null}
           {organisers.length > 0 ? (
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/75">
-              {organisers.length > 1 ? UI.footer.coOrganisedBy : UI.footer.organisedBy}{' '}
+              {organisers.length > 1 ? t('footer.co_organised_by') : t('footer.organised_by')}{' '}
               <OrganiserList organisers={organisers} />.
             </p>
           ) : null}
         </div>
 
-        <nav aria-label={UI.footer.explore}>
-          <h2 className="text-eyebrow text-primary-light uppercase">{UI.footer.explore}</h2>
-          <ul className="mt-4 space-y-1">
-            {NAV_LINKS.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-
-        <nav aria-label={UI.footer.takePart}>
-          <h2 className="text-eyebrow text-primary-light uppercase">{UI.footer.takePart}</h2>
-          <ul className="mt-4 space-y-1">
-            {TAKE_PART.map((link) => (
-              <li key={link.to}>
-                <Link to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <FooterMenu title={t('footer.explore')} links={explore} />
+        <FooterMenu title={t('footer.take_part')} links={takePart} />
 
         <div>
           {settings?.contact_email ? (
             <>
-              <h2 className="text-eyebrow text-primary-light uppercase">{UI.footer.contact}</h2>
+              <h2 className="text-eyebrow text-primary-light uppercase">{t('footer.contact')}</h2>
               <a
                 href={`mailto:${settings.contact_email}`}
                 className={`${linkClass} mt-3 gap-2 text-sm`}
@@ -119,7 +121,9 @@ export function Footer() {
           ) : null}
           {socials.length > 0 ? (
             <>
-              <h2 className="mt-8 text-eyebrow text-primary-light uppercase">{UI.footer.follow}</h2>
+              <h2 className="mt-8 text-eyebrow text-primary-light uppercase">
+                {t('footer.follow')}
+              </h2>
               <ul className="mt-3 flex gap-2">
                 {socials.map(({ label, url, Icon }) => (
                   <li key={label}>
@@ -141,10 +145,39 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="py-6 text-sm text-white/70">
+        <Container className="flex flex-col gap-2 py-6 text-sm text-white/70 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © {YEAR} {SITE_NAME}. {UI.footer.rights}
+            © {YEAR} {siteName}. {t('footer.rights')}
           </p>
+          <ul className="flex flex-wrap gap-x-6">
+            <li>
+              {isInternalLink(privacyHref) ? (
+                <Link to={privacyHref} className={linkClass}>
+                  {t('footer.privacy')}
+                </Link>
+              ) : (
+                <a
+                  href={privacyHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={linkClass}
+                >
+                  {t('footer.privacy')}
+                </a>
+              )}
+            </li>
+            <li>
+              <Link to="/cookies" className={linkClass}>
+                {t('footer.cookie_policy')}
+              </Link>
+            </li>
+            <li>
+              {/* Withdrawing consent is one click away on every page. */}
+              <button type="button" onClick={openCookieSettings} className={linkClass}>
+                {t('footer.cookie_settings')}
+              </button>
+            </li>
+          </ul>
         </Container>
       </div>
     </footer>

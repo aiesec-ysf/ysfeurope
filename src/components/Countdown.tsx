@@ -1,5 +1,5 @@
 import { useId, useSyncExternalStore } from 'react';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { cn } from '@/lib/cn';
 
 // A shared one-second clock. The server snapshot is null, so prerendered HTML and the first
@@ -22,6 +22,7 @@ interface CountdownProps {
  * the width they are given. Fixed-width digits: no layout shift while it ticks.
  */
 export function Countdown({ startsAt, endsAt, className }: CountdownProps) {
+  const t = useT();
   const labelId = useId();
   const now = useSyncExternalStore<number | null>(subscribe, getSnapshot, getServerSnapshot);
   if (!startsAt) return null;
@@ -39,7 +40,7 @@ export function Countdown({ startsAt, endsAt, className }: CountdownProps) {
         )}
       >
         <span aria-hidden="true" className="size-2 animate-pulse rounded-full bg-primary-light" />
-        {UI.happeningNow}
+        {t('countdown.happening_now')}
       </p>
     );
   }
@@ -47,24 +48,24 @@ export function Countdown({ startsAt, endsAt, className }: CountdownProps) {
   const remaining = now === null ? null : start - now;
   const units = [
     {
-      label: UI.countdownUnits.days,
+      label: t('countdown.days'),
       value: remaining === null ? null : Math.floor(remaining / 86400),
     },
     {
-      label: UI.countdownUnits.hours,
+      label: t('countdown.hours'),
       value: remaining === null ? null : Math.floor((remaining % 86400) / 3600),
     },
     {
-      label: UI.countdownUnits.minutes,
+      label: t('countdown.minutes'),
       value: remaining === null ? null : Math.floor((remaining % 3600) / 60),
     },
-    { label: UI.countdownUnits.seconds, value: remaining === null ? null : remaining % 60 },
+    { label: t('countdown.seconds'), value: remaining === null ? null : remaining % 60 },
   ];
 
   return (
     <div className={className}>
       <p id={labelId} className="text-eyebrow text-white/85 uppercase">
-        {UI.countdownLabel}
+        {t('countdown.label')}
       </p>
       <div role="timer" aria-labelledby={labelId} className="mt-3 grid grid-cols-4 gap-2">
         {units.map((unit) => (

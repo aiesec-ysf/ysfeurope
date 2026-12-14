@@ -17,6 +17,31 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_invites: {
+        Row: {
+          accepted_at: string | null
+          created_at: string
+          email: string
+          invited_by: string | null
+          role: Database["public"]["Enums"]["app_role"]
+        }
+        ComputedFields: never
+        Insert: {
+          accepted_at?: string | null
+          created_at?: string
+          email: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Update: {
+          accepted_at?: string | null
+          created_at?: string
+          email?: string
+          invited_by?: string | null
+          role?: Database["public"]["Enums"]["app_role"]
+        }
+        Relationships: []
+      }
       agenda_days: {
         Row: {
           created_at: string
@@ -27,6 +52,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_date: string
@@ -47,9 +73,114 @@ export type Database = {
         }
         Relationships: []
       }
+      content_history: {
+        Row: {
+          action: string
+          changed_at: string
+          changed_by: string | null
+          id: number
+          new_data: Json | null
+          old_data: Json | null
+          row_id: string
+          table_name: string
+        }
+        ComputedFields: never
+        Insert: {
+          action: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: never
+          new_data?: Json | null
+          old_data?: Json | null
+          row_id: string
+          table_name: string
+        }
+        Update: {
+          action?: string
+          changed_at?: string
+          changed_by?: string | null
+          id?: never
+          new_data?: Json | null
+          old_data?: Json | null
+          row_id?: string
+          table_name?: string
+        }
+        Relationships: []
+      }
+      content_version: {
+        Row: {
+          changed_at: string
+          id: number
+          registration_full: boolean
+          version: number
+        }
+        ComputedFields: never
+        Insert: {
+          changed_at?: string
+          id?: number
+          registration_full?: boolean
+          version?: number
+        }
+        Update: {
+          changed_at?: string
+          id?: number
+          registration_full?: boolean
+          version?: number
+        }
+        Relationships: []
+      }
+      cookie_items: {
+        Row: {
+          category: string
+          created_at: string
+          duration: string
+          id: string
+          is_published: boolean
+          name: string
+          provider: string
+          purpose: string
+          sort_order: number
+          storage: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          duration?: string
+          id?: string
+          is_published?: boolean
+          name: string
+          provider?: string
+          purpose?: string
+          sort_order?: number
+          storage?: string
+          updated_at?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          duration?: string
+          id?: string
+          is_published?: boolean
+          name?: string
+          provider?: string
+          purpose?: string
+          sort_order?: number
+          storage?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       event_settings: {
         Row: {
+          announcement_enabled: boolean
+          announcement_link: string
+          announcement_text: string
+          capacity: number | null
           city: string
+          consent_policy_version: number
+          consent_reprompt_months: number
           contact_email: string
           created_at: string
           ends_at: string | null
@@ -63,20 +194,33 @@ export type Database = {
           id: number
           instagram_url: string
           linkedin_url: string
-          organisers: Json
+          max_age: number
+          min_age: number
+          og_image: Json | null
+          organisers: NonNullable<Json>
           privacy_policy_url: string
           registration_closed_message: string
           registration_note: string
           registration_open: boolean
+          seo_description: string
+          site_name: string
           starts_at: string | null
           timezone: string
           updated_at: string
           venue_address: string
           venue_map_url: string
           venue_name: string
+          waitlist_enabled: boolean
         }
+        ComputedFields: never
         Insert: {
+          announcement_enabled?: boolean
+          announcement_link?: string
+          announcement_text?: string
+          capacity?: number | null
           city?: string
+          consent_policy_version?: number
+          consent_reprompt_months?: number
           contact_email?: string
           created_at?: string
           ends_at?: string | null
@@ -90,20 +234,32 @@ export type Database = {
           id?: number
           instagram_url?: string
           linkedin_url?: string
-          organisers?: Json
+          max_age?: number
+          min_age?: number
+          og_image?: Json | null
+          organisers?: NonNullable<Json>
           privacy_policy_url?: string
           registration_closed_message?: string
           registration_note?: string
           registration_open?: boolean
+          seo_description?: string
+          site_name?: string
           starts_at?: string | null
           timezone?: string
           updated_at?: string
           venue_address?: string
           venue_map_url?: string
           venue_name?: string
+          waitlist_enabled?: boolean
         }
         Update: {
+          announcement_enabled?: boolean
+          announcement_link?: string
+          announcement_text?: string
+          capacity?: number | null
           city?: string
+          consent_policy_version?: number
+          consent_reprompt_months?: number
           contact_email?: string
           created_at?: string
           ends_at?: string | null
@@ -117,17 +273,23 @@ export type Database = {
           id?: number
           instagram_url?: string
           linkedin_url?: string
-          organisers?: Json
+          max_age?: number
+          min_age?: number
+          og_image?: Json | null
+          organisers?: NonNullable<Json>
           privacy_policy_url?: string
           registration_closed_message?: string
           registration_note?: string
           registration_open?: boolean
+          seo_description?: string
+          site_name?: string
           starts_at?: string | null
           timezone?: string
           updated_at?: string
           venue_address?: string
           venue_map_url?: string
           venue_name?: string
+          waitlist_enabled?: boolean
         }
         Relationships: []
       }
@@ -142,6 +304,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           answer: string
           category?: string
@@ -169,16 +332,17 @@ export type Database = {
           caption: string
           created_at: string
           id: string
-          image: Json
+          image: NonNullable<Json>
           is_published: boolean
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           caption?: string
           created_at?: string
           id?: string
-          image: Json
+          image: NonNullable<Json>
           is_published?: boolean
           sort_order?: number
           updated_at?: string
@@ -187,7 +351,7 @@ export type Database = {
           caption?: string
           created_at?: string
           id?: string
-          image?: Json
+          image?: NonNullable<Json>
           is_published?: boolean
           sort_order?: number
           updated_at?: string
@@ -207,6 +371,7 @@ export type Database = {
           organisation: string
           team_name: string
         }
+        ComputedFields: never
         Insert: {
           city: string
           consent: boolean
@@ -246,6 +411,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -283,6 +449,7 @@ export type Database = {
           updated_at: string
           value: string
         }
+        ComputedFields: never
         Insert: {
           context?: string
           created_at?: string
@@ -305,10 +472,45 @@ export type Database = {
         }
         Relationships: []
       }
+      nav_links: {
+        Row: {
+          created_at: string
+          href: string
+          id: string
+          is_published: boolean
+          label: string
+          menu: string
+          sort_order: number
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          href: string
+          id?: string
+          is_published?: boolean
+          label: string
+          menu: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          href?: string
+          id?: string
+          is_published?: boolean
+          label?: string
+          menu?: string
+          sort_order?: number
+          updated_at?: string
+        }
+        Relationships: []
+      }
       page_texts: {
         Row: {
           body: string
           created_at: string
+          data: NonNullable<Json>
           eyebrow: string
           id: string
           image: Json | null
@@ -318,9 +520,11 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           body?: string
           created_at?: string
+          data?: NonNullable<Json>
           eyebrow?: string
           id?: string
           image?: Json | null
@@ -333,6 +537,7 @@ export type Database = {
         Update: {
           body?: string
           created_at?: string
+          data?: NonNullable<Json>
           eyebrow?: string
           id?: string
           image?: Json | null
@@ -346,7 +551,11 @@ export type Database = {
       }
       partner_inquiries: {
         Row: {
+          admin_notes: string
           company: string
+          consent: boolean
+          consent_policy_version: number | null
+          consent_timestamp: string | null
           contact_name: string
           created_at: string
           email: string
@@ -355,9 +564,22 @@ export type Database = {
           message: string
           package_interest: string
           phone: string
+          read_at: string | null
+          referrer_domain: string
+          status: string
+          status_changed_at: string | null
+          updated_at: string
+          utm_campaign: string
+          utm_medium: string
+          utm_source: string
         }
+        ComputedFields: never
         Insert: {
+          admin_notes?: string
           company: string
+          consent: boolean
+          consent_policy_version?: number | null
+          consent_timestamp?: string | null
           contact_name: string
           created_at?: string
           email: string
@@ -366,9 +588,21 @@ export type Database = {
           message: string
           package_interest?: string
           phone?: string
+          read_at?: string | null
+          referrer_domain?: string
+          status?: string
+          status_changed_at?: string | null
+          updated_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
         }
         Update: {
+          admin_notes?: string
           company?: string
+          consent?: boolean
+          consent_policy_version?: number | null
+          consent_timestamp?: string | null
           contact_name?: string
           created_at?: string
           email?: string
@@ -377,6 +611,14 @@ export type Database = {
           message?: string
           package_interest?: string
           phone?: string
+          read_at?: string | null
+          referrer_domain?: string
+          status?: string
+          status_changed_at?: string | null
+          updated_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
         }
         Relationships: []
       }
@@ -395,6 +637,7 @@ export type Database = {
           updated_at: string
           website_url: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -438,6 +681,7 @@ export type Database = {
           summary: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           benefits?: string[]
           created_at?: string
@@ -473,6 +717,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"] | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email?: string
@@ -493,34 +738,92 @@ export type Database = {
       }
       registrations: {
         Row: {
+          accessibility_needs: string
+          admin_notes: string
+          checked_in_at: string | null
           city: string
           consent: boolean
+          consent_policy_version: number | null
+          consent_timestamp: string | null
+          country: string
           created_at: string
+          date_of_birth: string
+          dietary_needs: string
           email: string
           full_name: string
+          heard_from: string
           honeypot: string | null
           id: string
+          occupation: string
           organisation: string
+          participation: string
+          referrer_domain: string
+          status: string
+          status_changed_at: string | null
+          team_name: string
+          updated_at: string
+          utm_campaign: string
+          utm_medium: string
+          utm_source: string
         }
+        ComputedFields: never
         Insert: {
+          accessibility_needs?: string
+          admin_notes?: string
+          checked_in_at?: string | null
           city: string
           consent: boolean
+          consent_policy_version?: number | null
+          consent_timestamp?: string | null
+          country: string
           created_at?: string
+          date_of_birth: string
+          dietary_needs?: string
           email: string
           full_name: string
+          heard_from?: string
           honeypot?: string | null
           id?: string
+          occupation: string
           organisation: string
+          participation: string
+          referrer_domain?: string
+          status?: string
+          status_changed_at?: string | null
+          team_name?: string
+          updated_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
         }
         Update: {
+          accessibility_needs?: string
+          admin_notes?: string
+          checked_in_at?: string | null
           city?: string
           consent?: boolean
+          consent_policy_version?: number | null
+          consent_timestamp?: string | null
+          country?: string
           created_at?: string
+          date_of_birth?: string
+          dietary_needs?: string
           email?: string
           full_name?: string
+          heard_from?: string
           honeypot?: string | null
           id?: string
+          occupation?: string
           organisation?: string
+          participation?: string
+          referrer_domain?: string
+          status?: string
+          status_changed_at?: string | null
+          team_name?: string
+          updated_at?: string
+          utm_campaign?: string
+          utm_medium?: string
+          utm_source?: string
         }
         Relationships: []
       }
@@ -530,6 +833,7 @@ export type Database = {
           sort_order: number
           speaker_id: string
         }
+        ComputedFields: never
         Insert: {
           session_id: string
           sort_order?: number
@@ -573,6 +877,7 @@ export type Database = {
           track_id: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           day_id: string
@@ -620,6 +925,34 @@ export type Database = {
           },
         ]
       }
+      site_strings: {
+        Row: {
+          created_at: string
+          id: string
+          key: string
+          locale: string
+          updated_at: string
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          key: string
+          locale?: string
+          updated_at?: string
+          value?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          key?: string
+          locale?: string
+          updated_at?: string
+          value?: string
+        }
+        Relationships: []
+      }
       speakers: {
         Row: {
           bio: string
@@ -638,6 +971,7 @@ export type Database = {
           updated_at: string
           website_url: string
         }
+        ComputedFields: never
         Insert: {
           bio?: string
           created_at?: string
@@ -687,6 +1021,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           author_name: string
           author_role?: string
@@ -723,6 +1058,7 @@ export type Database = {
           sort_order: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           description?: string
@@ -748,10 +1084,44 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_analytics: {
+        Args: { from_day: string; to_day: string }
+        Returns: Json
+      }
+      admin_analytics_headline: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      admin_analytics_live: { Args: Record<PropertyKey, never>; Returns: Json }
+      admin_analytics_page: {
+        Args: { from_day: string; page_path: string; to_day: string }
+        Returns: Json
+      }
+      admin_delete_person: { Args: { person_email: string }; Returns: Json }
+      admin_person_data: { Args: { person_email: string }; Returns: Json }
+      admin_registration_stats: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
+      }
+      admin_team: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          email: string
+          id: string
+          name: string
+          role: Database["public"]["Enums"]["app_role"]
+        }[]
+      }
+      registration_state: { Args: Record<PropertyKey, never>; Returns: Json }
       reorder_items: {
         Args: { ordered_ids: string[]; target_table: string }
         Returns: undefined
       }
+      revert_content_change: { Args: { change_id: number }; Returns: undefined }
+      site_content: { Args: Record<PropertyKey, never>; Returns: Json }
+      track_consent: { Args: { payload: Json }; Returns: undefined }
+      track_event: { Args: { payload: Json }; Returns: undefined }
+      track_salt: { Args: Record<PropertyKey, never>; Returns: Json }
     }
     Enums: {
       app_role: "admin" | "editor"

@@ -3,7 +3,7 @@ import { Link } from 'react-router';
 import { Img } from '@/components/Img';
 import { ProfileLink } from '@/components/ProfileLink';
 import { SkeletonText } from '@/components/Skeleton';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { cn } from '@/lib/cn';
 import { firstParagraph } from '@/lib/text';
 import type { Speaker } from '@/lib/types';
@@ -104,6 +104,7 @@ export function SpeakerCard({
   onSelect,
   sizes = '(min-width: 1280px) 276px, (min-width: 768px) 22vw, 46vw',
 }: SpeakerCardProps) {
+  const t = useT();
   const stretched =
     'text-left after:absolute after:inset-0 after:rounded-card after:content-[""] focus-visible:outline-none';
   const interactive = Boolean(to || onSelect);
@@ -142,7 +143,7 @@ export function SpeakerCard({
                   teaser && 'mt-3',
                 )}
               >
-                {UI.speakers.viewProfile}
+                {t('speakers.view_profile')}
                 <ArrowRight className="size-3.5" />
               </p>
             </div>
@@ -170,7 +171,7 @@ export function SpeakerCard({
             <ProfileLink
               kind="linkedin"
               href={speaker.linkedin_url}
-              label={UI.speakers.onLinkedin(speaker.name)}
+              label={t('speakers.on_linkedin', { name: speaker.name })}
               className="relative z-10 sm:mt-px"
             />
           ) : null}

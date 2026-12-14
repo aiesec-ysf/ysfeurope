@@ -14,3 +14,10 @@ export const env = {
 } as const;
 
 export const isSupabaseConfigured = env.supabaseUrl !== '' && env.supabaseAnonKey !== '';
+
+/**
+ * Address of one of the project's Edge Functions. They run in eu-west-1 (Ireland), next to the
+ * database: faster, and visitor data is processed in the EU wherever the visitor is.
+ */
+export const functionUrl = (name: string) =>
+  `${env.supabaseUrl}/functions/v1/${name}?forceFunctionRegion=eu-west-1`;

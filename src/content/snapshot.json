@@ -1,0 +1,2317 @@
+{
+  "nav": [
+    {
+      "id": "2800c740-3010-44d1-b481-e131ced43c8a",
+      "href": "/register",
+      "menu": "footer",
+      "label": "Register now"
+    },
+    {
+      "id": "e90bc058-c12b-4cb3-ac64-0ac2f6eeea2c",
+      "href": "/hackathon",
+      "menu": "footer",
+      "label": "How the hackathon works"
+    },
+    {
+      "id": "e06514ce-4ad2-4cf9-8b2c-b5ef70db8964",
+      "href": "/partner-with-us",
+      "menu": "footer",
+      "label": "Become a partner"
+    },
+    {
+      "id": "693884dc-b0bf-4322-865d-a7ae3991eace",
+      "href": "/",
+      "menu": "main",
+      "label": "Home"
+    },
+    {
+      "id": "97b07cf6-bcf5-46cd-b51e-0f1ac72ffe89",
+      "href": "/speakers",
+      "menu": "main",
+      "label": "Speakers"
+    },
+    {
+      "id": "5354690c-e6f6-4c0e-a25e-4c2ead619b86",
+      "href": "/agenda",
+      "menu": "main",
+      "label": "Agenda"
+    },
+    {
+      "id": "1506e6af-2005-4bc2-8a99-bc773275ade1",
+      "href": "/hackathon",
+      "menu": "main",
+      "label": "Hackathon"
+    },
+    {
+      "id": "025c09da-ed63-4da4-9f94-44576cbeca77",
+      "href": "/partners",
+      "menu": "main",
+      "label": "Partners"
+    }
+  ],
+  "faqs": [
+    {
+      "id": "720ebd54-cdde-4ebc-8bf6-9030544d9b8f",
+      "answer": "Students and young professionals aged 18 to 30. You do not need to be a member of AIESEC.",
+      "category": "general",
+      "question": "Who can attend the forum?"
+    },
+    {
+      "id": "25ad8a4c-cf3e-43fe-a318-19d623f12dc6",
+      "answer": "Two themes: intergenerational fairness in policy making, and youth employment. Every keynote, workshop and hackathon challenge is built around them.",
+      "category": "general",
+      "question": "What is the forum about?"
+    },
+    {
+      "id": "3b56dbde-81ea-4075-a303-c5e057e910d0",
+      "answer": "Yes. The hackathon is the heart of the forum and every participant is part of a team of five. The talks and workshops prepare you for it.",
+      "category": "general",
+      "question": "Do I have to take part in the hackathon?"
+    },
+    {
+      "id": "e6debcdb-8cee-4437-b9ba-c1f28de9e6b5",
+      "answer": "Yes. Sign up as a full team of five, as a smaller group or on your own. At the kick-off we complete every group and match solo participants into teams of five.",
+      "category": "general",
+      "question": "Can I sign up with friends?"
+    },
+    {
+      "id": "4672ceed-ad36-4d2d-802f-d402407017e3",
+      "answer": "Attending is free, including the hackathon, meals and drinks. Registration is required because places are limited.",
+      "category": "general",
+      "question": "How much does it cost?"
+    },
+    {
+      "id": "21022c11-c2d8-4512-9698-77d8b47c6ba4",
+      "answer": "All sessions are in English.",
+      "category": "general",
+      "question": "What language is the forum in?"
+    },
+    {
+      "id": "e991e48f-4a62-4740-a806-16792a2fcda0",
+      "answer": "Yes, the venue is step-free and has accessible toilets. Contact us if you need any other support and we will make it work.",
+      "category": "general",
+      "question": "Is the venue accessible?"
+    },
+    {
+      "id": "24bb80f9-1020-46a0-bc4a-d1ba1209096c",
+      "answer": "No. Policy proposals, campaigns, services and prototypes are all welcome. Strong teams mix research, design, storytelling and tech.",
+      "category": "hackathon",
+      "question": "Do I need to know how to code?"
+    },
+    {
+      "id": "68aea5dd-098b-4217-acb2-bce29e39eab3",
+      "answer": "Cash prizes, internships with partner organisations, goodies from our partners and mentoring to take your solution further.",
+      "category": "hackathon",
+      "question": "What can we win?"
+    },
+    {
+      "id": "2f052713-77c6-403c-b2fd-ef9039ea0fdf",
+      "answer": "Your laptop, a charger and your curiosity. We provide food, drinks and a place to rest.",
+      "category": "hackathon",
+      "question": "What should I bring?"
+    },
+    {
+      "id": "88d9d346-cc55-4af8-9f22-8af19d705274",
+      "answer": "As early as possible: packages are confirmed in order and some benefits, such as speaking slots, are limited.",
+      "category": "partners",
+      "question": "When should we confirm a partnership?"
+    }
+  ],
+  "texts": {
+    "home.cta": {
+      "body": "Registration is free and includes the hackathon. Sign up alone, with friends or as a full team of five.",
+      "data": {},
+      "image": null,
+      "title": "Ready to make your voice heard?",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.faq": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Questions, answered",
+      "eyebrow": "FAQ",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "seo.home": {
+      "body": "Two days on intergenerational fairness in policy making and youth employment, with a hackathon every participant takes part in. Free for young people aged 18 to 30.",
+      "data": {},
+      "image": null,
+      "title": "",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "agenda.cta": {
+      "body": "Registration is free and includes the hackathon. Places are limited, so register early.",
+      "data": {},
+      "image": null,
+      "title": "Save your spot",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.about": {
+      "body": "YouthSpeak Forum Europe brings 200+ young people together with policymakers, employers and civil society for two days around two themes: **intergenerational fairness in policy making** and **youth employment**.\n\nThe forum is co-organised by AIESEC in Belgium, AIESEC in the Netherlands and AIESEC in Germany. It is part of YouthSpeak, AIESEC's global initiative that gives young people a voice on the issues shaping their future.",
+      "data": {},
+      "image": {
+        "alt": "Young people talking and laughing during a break at the forum",
+        "path": "seed/gallery-04",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Where generations meet to shape fairer policy",
+      "eyebrow": "About the forum",
+      "updated_at": "2026-11-30T14:26:27.06426+00:00"
+    },
+    "seo.agenda": {
+      "body": "The programme of YouthSpeak Forum Europe: sessions for everyone, parallel tracks and the hackathon, day by day.",
+      "data": {},
+      "image": null,
+      "title": "Agenda",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "agenda.hero": {
+      "body": "We start and end every day together and split into parallel tracks in between. Every participant also takes part in the hackathon.",
+      "data": {},
+      "image": {
+        "alt": "Full auditorium during a keynote",
+        "path": "seed/gallery-01",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Two days, two themes, parallel tracks",
+      "eyebrow": "Agenda",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.themes": {
+      "body": "Every keynote, track and hackathon challenge is built around one of these themes.",
+      "data": {},
+      "image": null,
+      "title": "Everything at the forum starts from two questions",
+      "eyebrow": "Two themes",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "seo.cookies": {
+      "body": "What YouthSpeak Forum Europe stores in your browser, why, and how to change your choice.",
+      "data": {},
+      "image": null,
+      "title": "Cookie policy",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T18:34:08.776865+00:00"
+    },
+    "seo.privacy": {
+      "body": "How YouthSpeak Forum Europe collects, uses and protects your personal data.",
+      "data": {},
+      "image": null,
+      "title": "Privacy policy",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T17:38:39.108898+00:00"
+    },
+    "cookies.page": {
+      "body": "This page explains what this website stores in your browser, and why. **Draft: review it together with the privacy policy before the site goes live.**\n\n## No cookies, a few necessary items\n\nThe site sets no cookies. It keeps a few small items in your browser’s storage that it needs to work: your cookie choice, a copy of the page content so pages open faster, and, for the organising team only, the admin sign-in. These are always on.\n\n## Visitor statistics, only with your consent\n\nIf you accept analytics, we count visits with our own statistics tool, never with Google Analytics or an advertising service. We see which pages are visited and for how long, which website or campaign brought visitors here, their country (from the device’s time zone), and the type of device, browser and screen.\n\n- **Your IP address is never stored.** Our server combines it with your browser’s name into a code that changes every day, and keeps only that code. A visit cannot be traced back to you or linked to another day.\n- A random number in your browser groups the pages of one visit. It disappears when you close the tab.\n- When you send a form, we count that a form was sent, never who sent it.\n- The details are kept for 90 days, then only as daily totals.\n\n## External media\n\nVideos, maps or posts from other websites can set their own cookies. The site has none at the moment. If we add some, they will only load after you allow them.\n\n## Your choice\n\nYou choose in the cookie banner, and you can change your mind at any time with the button below or with **Cookie settings** at the bottom of every page. If your browser sends Global Privacy Control or Do Not Track, analytics stay off.\n\nWe keep a record of each choice for two years, to show that we respect it: a random number, the choice, the policy version and the time. No IP address.\n\nFor everything else about your personal data, read our [privacy policy](/privacy).",
+      "data": {},
+      "image": null,
+      "title": "Cookie policy",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T18:34:08.776865+00:00"
+    },
+    "home.figures": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Two days that add up",
+      "eyebrow": "The forum in numbers",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.gallery": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Moments from previous forums",
+      "eyebrow": "Gallery",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partners.cta": {
+      "body": "Put your organisation in front of the next generation of talent. We will find the format that fits your goals.",
+      "data": {},
+      "image": null,
+      "title": "Become a partner",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "privacy.page": {
+      "body": "This policy explains what personal data YouthSpeak Forum Europe collects, why, and what your rights are. **Draft: the details in square brackets must be completed and the text reviewed before the forms go live.**\n\n## Who is responsible\n\nYouthSpeak Forum Europe 2027 is organised by AIESEC in Belgium, AIESEC in the Netherlands and AIESEC in Germany. The data controller is **[legal name of the organisation]**, [address], [registration number]. For anything about your data, write to [privacy contact email].\n\n## What we collect\n\n- **When you register:** your name, email address, date of birth, country and city, university or organisation, what you do, how you join the hackathon (alone, as a group or as a team) and your team name. If you choose to, also your dietary requirements, your accessibility needs and how you heard about the forum.\n- **When you send a partnership inquiry:** your company, your name, email address and phone number (if you give it), the package you are interested in and your message.\n- **In both forms:** the moment you agreed to this policy, and which version of it applied.\n- **When you visit the site:** see *Statistics and cookies* below.\n\n## Why we use it\n\n- To organise your participation: confirm your place, form the hackathon teams, prepare catering and access, and send you practical information before the forum.\n- To answer partnership inquiries and prepare partnerships.\n- To protect the forms against spam and abuse.\n- To understand, in totals, how the site is used, so we can improve it.\n\nWe do not sell your data and we do not use it for advertising.\n\n## Legal basis\n\nWe use your registration or inquiry because you ask to take part or to be contacted (Article 6(1)(b) GDPR), and with your consent (Article 6(1)(a)). Dietary and accessibility information can reveal health or religious information: we only use it with your explicit consent (Article 9(2)(a)), and only for catering and accessibility. Protecting the forms against abuse is our legitimate interest (Article 6(1)(f)). Visitor statistics are only collected with your consent, which you give or refuse in the cookie banner (Article 6(1)(a)); we keep a record of that choice to show that we respect it (Article 7(1)).\n\n## Who receives it\n\n- The organising teams of AIESEC in Belgium, AIESEC in the Netherlands and AIESEC in Germany, only as far as they need it to organise the forum.\n- Service providers who process data for us: Supabase (database, file storage and the server functions that receive statistics, all in Ireland, EU) and [hosting provider] (website hosting, [country]).\n- We never share your personal data with partners or speakers without asking you first.\n\n## How long we keep it\n\nWe keep registrations until **[6 months]** after the forum and partnership inquiries for **[2 years]**, then delete them, or sooner if you ask. Website statistics are kept in detail for 90 days, then only as daily totals that identify nobody. Records of cookie choices are kept for two years.\n\n## Statistics and cookies\n\nThe site sets no cookies. It keeps a few strictly necessary items in your browser, such as your cookie choice and a copy of the page content so pages open faster.\n\nVisitor statistics are only collected if you accept analytics in the cookie banner, and stop as soon as you withdraw. They count which pages are seen and for how long, which website or campaign brought you here, your country (from your device’s time zone) and the type of device, browser and screen. Our server turns your IP address and browser name into a code that changes every day and keeps only that code, never the address. A random number in your browser groups the pages of one visit and is deleted when you close the tab. When you send a form, we count that a form was sent, not who sent it. If your browser sends Global Privacy Control or Do Not Track, statistics stay off.\n\nLike most online services, our providers keep technical logs of requests, which include IP addresses, for a few days for security and troubleshooting.\n\nYou can change your choice at any time with Cookie settings at the bottom of every page. The [cookie policy](/cookies) lists every item the site stores.\n\n## Your rights\n\nYou can ask to see, correct or delete your data, to limit or object to its use, or to receive it in a portable format. You can withdraw your consent at any time; this does not affect what happened before. Write to [privacy contact email]: we answer within one month.\n\nIf you think we handle your data wrongly, you can complain to the Belgian Data Protection Authority ([www.dataprotectionauthority.be](https://www.dataprotectionauthority.be)) or to the authority of the country where you live.\n\n## Changes\n\nWe update this policy when our practices change. The date at the top shows when it last changed.",
+      "data": {},
+      "image": null,
+      "title": "Privacy policy",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T18:34:08.776865+00:00"
+    },
+    "seo.partners": {
+      "body": "The companies and organisations that make YouthSpeak Forum Europe possible.",
+      "data": {},
+      "image": null,
+      "title": "Partners",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "seo.register": {
+      "body": "Register for free for YouthSpeak Forum Europe, hackathon included. Sign up alone, as a group or as a full team of five.",
+      "data": {},
+      "image": null,
+      "title": "Register",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "seo.speakers": {
+      "body": "Meet the policymakers, researchers, employers and young changemakers speaking at YouthSpeak Forum Europe.",
+      "data": {},
+      "image": null,
+      "title": "Speakers",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "speakers.cta": {
+      "body": "Ask your questions in person and meet the speakers as mentors during the hackathon.",
+      "data": {},
+      "image": null,
+      "title": "Hear them live",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.cta": {
+      "body": "Registering for the forum includes the hackathon. Sign up alone, with friends or as a full team of five.",
+      "data": {},
+      "image": null,
+      "title": "Join the hackathon",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.faq": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Hackathon questions",
+      "eyebrow": "FAQ",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.partners": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "",
+      "eyebrow": "Supported by",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.speakers": {
+      "body": "Policymakers, researchers, employers and young changemakers share what they know about fair policy and fair jobs.",
+      "data": {},
+      "image": null,
+      "title": "Learn from people shaping policy and work",
+      "eyebrow": "Speakers",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partners.hero": {
+      "body": "Companies and organisations that invest in young people, and in fairer policy and work.",
+      "data": {},
+      "image": {
+        "alt": "Participants talking with partner representatives during a break",
+        "path": "seed/gallery-09",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Made possible by our partners",
+      "eyebrow": "Partners",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "register.hero": {
+      "body": "Registration is free and includes the hackathon. Sign up alone, as a group or as a full team of five.",
+      "data": {},
+      "image": {
+        "alt": "Full auditorium during a keynote",
+        "path": "seed/gallery-01",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Save your spot",
+      "eyebrow": "Register",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "register.info": {
+      "body": "- Students and young professionals aged 18 to 30\n- Free, including food and drinks\n- Every participant takes part in the hackathon\n- Sign up alone, as a group of two to four, or as a full team of five\n- No coding experience needed",
+      "data": {},
+      "image": null,
+      "title": "Who can join",
+      "eyebrow": "Good to know",
+      "updated_at": "2026-12-04T17:38:39.108898+00:00"
+    },
+    "seo.hackathon": {
+      "body": "Every participant joins a team of five to tackle a real challenge on fair policy or youth employment. Win cash prizes, internships, goodies and mentoring.",
+      "data": {},
+      "image": null,
+      "title": "The Hackathon",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "seo.not_found": {
+      "body": "This page does not exist.",
+      "data": {},
+      "image": null,
+      "title": "Page not found",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "speakers.hero": {
+      "body": "Policymakers, researchers, employers and young changemakers who will challenge how you think about fair policy and fair work.",
+      "data": {},
+      "image": {
+        "alt": "Speakers in conversation on stage",
+        "path": "seed/gallery-03",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Meet the people on stage",
+      "eyebrow": "Speakers",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.hero": {
+      "body": "Every participant joins a team of five, tackles a real challenge on fair policy or youth employment and pitches the solution to a jury of policymakers and employers.",
+      "data": {},
+      "image": {
+        "alt": "Hackathon team working together on laptops",
+        "path": "seed/gallery-05",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Two days. Real challenges. Your ideas.",
+      "eyebrow": "The hackathon",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.jury": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Who decides",
+      "eyebrow": "Jury",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.hackathon": {
+      "body": "The hackathon is the heart of the forum. Every participant joins a team of five and tackles a real challenge on fair policy or youth employment, with mentors from our partners at their side.",
+      "data": {},
+      "image": {
+        "alt": "Hackathon team working together on laptops",
+        "path": "seed/gallery-05",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Everyone takes part in the hackathon",
+      "eyebrow": "The hackathon",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.rules": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "Keep it fair, keep it fun",
+      "eyebrow": "Rules",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.steps": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "From sign-up to final pitch",
+      "eyebrow": "How it works",
+      "updated_at": "2026-12-02T12:11:02.376177+00:00"
+    },
+    "hackathon.prizes": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "What you can win",
+      "eyebrow": "Prizes",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "register.success": {
+      "body": "Thank you for registering. We will email you practical information and your team details before the forum. See you there!",
+      "data": {},
+      "image": null,
+      "title": "You are registered!",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.concept": {
+      "body": "A hackathon is a short, intense sprint in which small teams turn an idea into a real solution. At YouthSpeak Forum Europe it is the heart of the event: **every participant takes part**.\n\nYou join a team of five and take on a challenge set by one of our partners, under one of the forum's two themes: intergenerational fairness in policy making or youth employment. The talks and workshops feed your ideas, and mentors help you shape them.\n\nYour solution can be a policy proposal, a campaign, a service or a prototype. **No coding needed**: the strongest teams mix research, design, storytelling and tech.",
+      "data": {},
+      "image": {
+        "alt": "Students working together with sticky notes",
+        "path": "seed/gallery-02",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "What is the hackathon?",
+      "eyebrow": "The concept",
+      "updated_at": "2026-12-02T12:11:02.376177+00:00"
+    },
+    "partners.why_join": {
+      "body": "Our partners meet 200+ motivated young people from across Europe in a setting built for real conversations, not brochures.\n\n- Share your view on fair policy and youth employment on stage and in workshops\n- Set a hackathon challenge and get fresh ideas from 40 diverse teams\n- Offer internships and meet your future colleagues",
+      "data": {},
+      "image": {
+        "alt": "A speaker addressing a packed room",
+        "path": "seed/gallery-06",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Meet the talent of tomorrow, today",
+      "eyebrow": "Why partners join",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.partners": {
+      "body": "Our main partners set the hackathon challenges, mentor the teams and sit on the jury.",
+      "data": {},
+      "image": null,
+      "title": "The partners behind the challenges",
+      "eyebrow": "Main partners",
+      "updated_at": "2026-12-02T12:11:02.376177+00:00"
+    },
+    "hackathon.timeline": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "From sign-up to award",
+      "eyebrow": "Timeline",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.theme_fairness": {
+      "body": "Pensions, public debt, housing and climate: today's decisions shape tomorrow's chances. How do we make policy fair to every generation, and give young people a real say in it?",
+      "data": {},
+      "image": null,
+      "title": "Intergenerational fairness in policy making",
+      "eyebrow": "Theme 1",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "seo.partner_with_us": {
+      "body": "Meet 200+ motivated young people from across Europe. Explore our partnership packages and get in touch.",
+      "data": {},
+      "image": null,
+      "title": "Partner with us",
+      "eyebrow": "",
+      "updated_at": "2026-12-04T16:47:10.426162+00:00"
+    },
+    "partner_with_us.form": {
+      "body": "Tell us a little about your organisation and we will get back to you within two working days.",
+      "data": {},
+      "image": null,
+      "title": "Send a partnership inquiry",
+      "eyebrow": "Get in touch",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.hero": {
+      "body": "Connect your organisation with 200+ motivated young people and show them what you stand for.",
+      "data": {},
+      "image": {
+        "alt": "Students presenting their idea in front of a screen",
+        "path": "seed/gallery-07",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "Invest in the next generation",
+      "eyebrow": "Partner with us",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "hackathon.eligibility": {
+      "body": "- Every forum participant takes part in the hackathon\n- Sign up alone, as a group of two to four, or as a full team of five\n- We complete groups and match solo participants into teams of five\n- No coding experience needed\n- Free, including food and drinks",
+      "data": {},
+      "image": null,
+      "title": "Teams of five",
+      "eyebrow": "Who can join",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "home.theme_employment": {
+      "body": "First jobs, fair pay and the skills a changing labour market asks for. What does it take for every young person to get a fair start at work?",
+      "data": {},
+      "image": null,
+      "title": "Youth employment",
+      "eyebrow": "Theme 2",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.value": {
+      "body": "We build every partnership around your goals: employer branding, recruitment, innovation or social impact.\n\nPartners join the conversation on stage, run workshops, set hackathon challenges on fair policy or youth employment, and meet participants one-to-one.",
+      "data": {},
+      "image": {
+        "alt": "Volunteers and participants in a group photo",
+        "path": "seed/gallery-08",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "title": "More than a logo on a banner",
+      "eyebrow": "Why partner",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.success": {
+      "body": "Your inquiry has been sent. Our partnerships team will reply within two working days.",
+      "data": {},
+      "image": null,
+      "title": "Thank you, we will be in touch",
+      "eyebrow": "",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.audience": {
+      "body": "Ambitious students and young professionals from Belgium, the Netherlands, Germany and beyond, most of them looking for an internship or their first job.",
+      "data": {},
+      "image": null,
+      "title": "Who you will meet",
+      "eyebrow": "Our audience",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.packages": {
+      "body": "Every package can be tailored. Tell us what you want to achieve and we will make it work.",
+      "data": {},
+      "image": null,
+      "title": "Choose your partnership",
+      "eyebrow": "Packages",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    },
+    "partner_with_us.testimonials": {
+      "body": "",
+      "data": {},
+      "image": null,
+      "title": "What partners say",
+      "eyebrow": "Testimonials",
+      "updated_at": "2026-11-30T13:47:51.701882+00:00"
+    }
+  },
+  "agenda": [
+    {
+      "id": "8a66b227-fe2b-406a-9ea5-d7da65a2b715",
+      "label": "Day 1 · Learn & team up",
+      "day_date": "2027-04-23",
+      "sessions": [
+        {
+          "id": "c4ab9192-eceb-4502-8586-205df8057413",
+          "room": "Foyer",
+          "title": "Registration & breakfast",
+          "end_time": "09:30:00",
+          "track_id": null,
+          "start_time": "08:30:00",
+          "description": "Pick up your badge, have breakfast and meet the people around you.",
+          "speaker_ids": [],
+          "session_type": "break"
+        },
+        {
+          "id": "942899c1-56c2-4acd-97b4-d8b48abe7fa3",
+          "room": "Main stage",
+          "title": "Opening: a fair deal between generations",
+          "end_time": "10:00:00",
+          "track_id": null,
+          "start_time": "09:30:00",
+          "description": "The co-organisers open the forum and introduce the two themes and the hackathon.",
+          "speaker_ids": [],
+          "session_type": "keynote"
+        },
+        {
+          "id": "278a2920-74aa-455f-b4b3-90a8c814e391",
+          "room": "Main stage",
+          "title": "Keynote: Who pays for the future?",
+          "end_time": "10:45:00",
+          "track_id": null,
+          "start_time": "10:00:00",
+          "description": "How decisions on pensions, debt, housing and climate shift costs and chances between generations, and what fairer policy looks like.",
+          "speaker_ids": [
+            "52db9571-acd4-4060-94b9-6aeea0245776"
+          ],
+          "session_type": "keynote"
+        },
+        {
+          "id": "38d209ef-7b64-4eae-948a-51f7794542a1",
+          "room": "Foyer",
+          "title": "Coffee break",
+          "end_time": "11:15:00",
+          "track_id": null,
+          "start_time": "10:45:00",
+          "description": "",
+          "speaker_ids": [],
+          "session_type": "break"
+        },
+        {
+          "id": "98bfbf15-adcb-46c7-ab7c-91fa10ac9725",
+          "room": "Main stage",
+          "title": "Panel: Who speaks for the next generation?",
+          "end_time": "12:30:00",
+          "track_id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+          "start_time": "11:15:00",
+          "description": "Youth councils, future-generations commissioners and impact assessments: what works when young people want a real say in policy.",
+          "speaker_ids": [
+            "e32ca285-ff21-439e-ba32-74a9deb0effb",
+            "ca96b2cb-6536-4fdb-bd6a-f08a04669b9f",
+            "413f3428-2a25-47e0-927a-0cb709745962"
+          ],
+          "session_type": "panel"
+        },
+        {
+          "id": "550465eb-cea5-4678-bbf5-2d932cf79c7d",
+          "room": "Room A",
+          "title": "Panel: First jobs, fair jobs",
+          "end_time": "12:30:00",
+          "track_id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+          "start_time": "11:15:00",
+          "description": "Unpaid internships, short contracts and skills-first hiring: employers and young workers on what a fair start looks like.",
+          "speaker_ids": [
+            "a20b9eef-fa60-4aa7-ada0-7b1714e3827c",
+            "6be63697-6f29-4ae6-8e22-2413912492b2",
+            "bf9a941e-9316-4ad3-8607-05ec9a954718"
+          ],
+          "session_type": "panel"
+        },
+        {
+          "id": "2b9fca6c-766f-421c-9728-1f4b72e24f32",
+          "room": "Room B",
+          "title": "Workshop: From problem to proposal",
+          "end_time": "12:30:00",
+          "track_id": "bb983df7-b618-420f-a19c-d7fe1434887f",
+          "start_time": "11:15:00",
+          "description": "Turn a big problem into a concrete proposal you can test: the method your team will use in the hackathon.",
+          "speaker_ids": [
+            "e03f7be0-8f0d-4214-a0da-a51dfba44952"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "322966da-b160-4900-9c93-dd277cd25058",
+          "room": "Foyer",
+          "title": "Lunch",
+          "end_time": "13:30:00",
+          "track_id": null,
+          "start_time": "12:30:00",
+          "description": "",
+          "speaker_ids": [],
+          "session_type": "break"
+        },
+        {
+          "id": "7f4606ba-5c06-4c04-b543-0a82d404891c",
+          "room": "Main stage",
+          "title": "Hackathon kick-off & team matching",
+          "end_time": "14:15:00",
+          "track_id": null,
+          "start_time": "13:30:00",
+          "description": "The challenges are revealed and every participant joins a team of five. Signed up alone or in a smaller group? This is where you meet your team.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "6923a1b2-436b-4463-84bf-f9c04d590ac7",
+          "room": "Main stage",
+          "title": "Challenge briefing: fair policy",
+          "end_time": "15:30:00",
+          "track_id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+          "start_time": "14:15:00",
+          "description": "Context, data and questions with the experts behind the fair policy challenges.",
+          "speaker_ids": [
+            "ca96b2cb-6536-4fdb-bd6a-f08a04669b9f"
+          ],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "8921a2f0-3702-4285-b2cb-e372c5c8215c",
+          "room": "Room A",
+          "title": "Challenge briefing: youth employment",
+          "end_time": "15:30:00",
+          "track_id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+          "start_time": "14:15:00",
+          "description": "Context, data and questions with the employers and researchers behind the youth employment challenges.",
+          "speaker_ids": [
+            "bf9a941e-9316-4ad3-8607-05ec9a954718"
+          ],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "cc949ae7-f11d-4b3e-8340-0e500d68d553",
+          "room": "Room B",
+          "title": "Workshop: Research like a policymaker",
+          "end_time": "15:30:00",
+          "track_id": "bb983df7-b618-420f-a19c-d7fe1434887f",
+          "start_time": "14:15:00",
+          "description": "Find the evidence that matters, fast: sources, data and interviews for your challenge.",
+          "speaker_ids": [
+            "e32ca285-ff21-439e-ba32-74a9deb0effb"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "327d59ec-6f82-4ff3-9357-1dae7a79878e",
+          "room": "Hack zone",
+          "title": "Hackathon sprint 1",
+          "end_time": "18:00:00",
+          "track_id": null,
+          "start_time": "15:30:00",
+          "description": "Your team chooses its approach and starts building, with mentors from our partners on hand.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "11810fac-846a-4074-9b0a-d24215523480",
+          "room": "Room A",
+          "title": "Mentor clinic: policy experts",
+          "end_time": "19:00:00",
+          "track_id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+          "start_time": "18:00:00",
+          "description": "Book a slot with your team and test your idea with people who write and assess policy.",
+          "speaker_ids": [
+            "52db9571-acd4-4060-94b9-6aeea0245776",
+            "e32ca285-ff21-439e-ba32-74a9deb0effb"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "3ec79a11-311c-4e98-8ef3-e94633f8112e",
+          "room": "Room B",
+          "title": "Mentor clinic: employers & HR",
+          "end_time": "19:00:00",
+          "track_id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+          "start_time": "18:00:00",
+          "description": "Book a slot with your team and test your idea with recruiters and HR leaders.",
+          "speaker_ids": [
+            "a20b9eef-fa60-4aa7-ada0-7b1714e3827c",
+            "6be63697-6f29-4ae6-8e22-2413912492b2"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "fe8c6f06-3f44-4d61-9bbb-9be30b46f556",
+          "room": "Foyer",
+          "title": "Dinner & networking",
+          "end_time": "21:00:00",
+          "track_id": null,
+          "start_time": "19:00:00",
+          "description": "Dinner with speakers, mentors and partners.",
+          "speaker_ids": [],
+          "session_type": "networking"
+        }
+      ]
+    },
+    {
+      "id": "274b8a71-91aa-4969-b4b3-824dfc13f140",
+      "label": "Day 2 · Build & pitch",
+      "day_date": "2027-04-24",
+      "sessions": [
+        {
+          "id": "94977a1b-f1cb-4167-b4e2-97f7b4bb2743",
+          "room": "Foyer",
+          "title": "Breakfast & team stand-ups",
+          "end_time": "09:00:00",
+          "track_id": null,
+          "start_time": "08:30:00",
+          "description": "Breakfast, coffee and a quick check-in with your team.",
+          "speaker_ids": [],
+          "session_type": "networking"
+        },
+        {
+          "id": "400d8abc-d4a2-4551-a2f0-8c016ec7bd38",
+          "room": "Hack zone",
+          "title": "Hackathon sprint 2",
+          "end_time": "11:00:00",
+          "track_id": null,
+          "start_time": "09:00:00",
+          "description": "Build, test and improve your solution with feedback from mentors.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "660c03fd-079f-431d-881d-95c4fdd74da2",
+          "room": "Room A",
+          "title": "Workshop: Write a one-page policy brief",
+          "end_time": "12:00:00",
+          "track_id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+          "start_time": "11:00:00",
+          "description": "Structure, evidence and a clear ask: how to write a brief that decision-makers actually read.",
+          "speaker_ids": [
+            "ca96b2cb-6536-4fdb-bd6a-f08a04669b9f"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "761854de-b9e3-49c4-91c2-66fb27b8f18f",
+          "room": "Room B",
+          "title": "Workshop: Design a youth employment programme",
+          "end_time": "12:00:00",
+          "track_id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+          "start_time": "11:00:00",
+          "description": "What makes employment programmes work for young people, and how to show it in your solution.",
+          "speaker_ids": [
+            "413f3428-2a25-47e0-927a-0cb709745962"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "8051f68f-b579-4856-89d1-e0419c840548",
+          "room": "Main stage",
+          "title": "Workshop: Pitch in three minutes",
+          "end_time": "12:00:00",
+          "track_id": "bb983df7-b618-420f-a19c-d7fe1434887f",
+          "start_time": "11:00:00",
+          "description": "Storytelling, structure and delivery for a pitch the jury remembers.",
+          "speaker_ids": [
+            "e03f7be0-8f0d-4214-a0da-a51dfba44952"
+          ],
+          "session_type": "workshop"
+        },
+        {
+          "id": "dd14fafa-d7c0-45f9-9ab0-dae2b50ac1d0",
+          "room": "Foyer",
+          "title": "Lunch",
+          "end_time": "13:00:00",
+          "track_id": null,
+          "start_time": "12:00:00",
+          "description": "",
+          "speaker_ids": [],
+          "session_type": "break"
+        },
+        {
+          "id": "6735dab9-7e4e-4c13-8492-8e7a78136316",
+          "room": "Hack zone",
+          "title": "Final sprint & submission",
+          "end_time": "15:00:00",
+          "track_id": null,
+          "start_time": "13:00:00",
+          "description": "Last improvements, then every team submits its solution.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "3a2aebb1-f9a6-4bbc-9a3a-0a3253d96f30",
+          "room": "Main stage",
+          "title": "Semi-final pitches: fair policy",
+          "end_time": "16:30:00",
+          "track_id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+          "start_time": "15:00:00",
+          "description": "Teams working on fair policy challenges pitch to a jury, which picks the finalists.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "f74770b2-6fa2-42e8-85ba-87a824783421",
+          "room": "Room A",
+          "title": "Semi-final pitches: youth employment",
+          "end_time": "16:30:00",
+          "track_id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+          "start_time": "15:00:00",
+          "description": "Teams working on youth employment challenges pitch to a jury, which picks the finalists.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "d70ace07-acc9-4d25-97e4-b68c06988dd6",
+          "room": "Main stage",
+          "title": "Final pitches",
+          "end_time": "17:45:00",
+          "track_id": null,
+          "start_time": "16:45:00",
+          "description": "The finalist teams pitch to the jury, with policymakers and employers in the room.",
+          "speaker_ids": [],
+          "session_type": "hackathon"
+        },
+        {
+          "id": "34502c38-5325-498c-a4fb-108cd1522287",
+          "room": "Main stage",
+          "title": "Awards & closing",
+          "end_time": "18:30:00",
+          "track_id": null,
+          "start_time": "17:45:00",
+          "description": "The jury announces the winners: cash prizes, internships, goodies from partners and mentoring.",
+          "speaker_ids": [],
+          "session_type": "keynote"
+        },
+        {
+          "id": "410a7d5f-27bb-4c02-82f6-4c535455187f",
+          "room": "Foyer",
+          "title": "Closing reception",
+          "end_time": "20:00:00",
+          "track_id": null,
+          "start_time": "18:30:00",
+          "description": "Drinks, music and a last chance to connect.",
+          "speaker_ids": [],
+          "session_type": "networking"
+        }
+      ]
+    }
+  ],
+  "tracks": [
+    {
+      "id": "6719c1ef-3905-4952-8c1a-977b949d4430",
+      "name": "Fair policy",
+      "description": "Intergenerational fairness in policy making: pensions, public budgets, housing, climate and who gets a say."
+    },
+    {
+      "id": "10c38059-ae33-4672-9c8d-514ba8b6a3d0",
+      "name": "Youth employment",
+      "description": "First jobs, fair pay and the skills young people need in a changing labour market."
+    },
+    {
+      "id": "bb983df7-b618-420f-a19c-d7fe1434887f",
+      "name": "Skills lab",
+      "description": "Hands-on workshops that get your hackathon team ready, from research to pitch."
+    }
+  ],
+  "cookies": [
+    {
+      "id": "d578bec2-ddcc-4cd2-bad6-48f3a1156fe9",
+      "name": "ysf:analytics-session",
+      "purpose": "A random number that groups the pages you see in one visit, so we can count visits and time spent. Only set if you accept analytics.",
+      "storage": "session_storage",
+      "category": "analytics",
+      "duration": "Until you close the tab",
+      "provider": "This website"
+    },
+    {
+      "id": "d18026d9-0bd9-449e-b963-eed75ffd6d7d",
+      "name": "ysf:consent",
+      "purpose": "Remembers your cookie choices, so we do not ask again on every page.",
+      "storage": "local_storage",
+      "category": "necessary",
+      "duration": "Until you change your choice, or 6 months at most",
+      "provider": "This website"
+    },
+    {
+      "id": "ea74e53e-a1b6-4a8f-a1c3-4a5ad62113cb",
+      "name": "ysf:content",
+      "purpose": "A copy of the page content, so the site opens instantly on your next visit.",
+      "storage": "local_storage",
+      "category": "necessary",
+      "duration": "Until newer content replaces it",
+      "provider": "This website"
+    },
+    {
+      "id": "32f78c7c-975e-44d6-aaba-a459365f2ea1",
+      "name": "ysf:reloaded-for-new-version",
+      "purpose": "Reloads the page once if the site was updated while you had it open.",
+      "storage": "session_storage",
+      "category": "necessary",
+      "duration": "Until you close the tab",
+      "provider": "This website"
+    },
+    {
+      "id": "cd62da4c-8f8f-4382-84a3-ef9a44831df4",
+      "name": "sb-…-auth-token",
+      "purpose": "Keeps the organising team signed in to the admin panel. Never set for visitors.",
+      "storage": "local_storage",
+      "category": "necessary",
+      "duration": "Until sign-out",
+      "provider": "Supabase (our database host)"
+    },
+    {
+      "id": "d4c531fd-68bc-4bda-8ecf-76ba58078c00",
+      "name": "ysf:exclude-analytics",
+      "purpose": "Set when someone from the organising team signs in to the admin, so their own visits are left out of the statistics. Never set for visitors.",
+      "storage": "local_storage",
+      "category": "necessary",
+      "duration": "Until removed in the browser",
+      "provider": "This website"
+    },
+    {
+      "id": "4c50312d-d133-4d84-ae0e-e90d3873b441",
+      "name": "ysf:admin-prefs",
+      "purpose": "The admin panel’s theme and sidebar layout, for the organising team only.",
+      "storage": "local_storage",
+      "category": "necessary",
+      "duration": "Until removed in the browser",
+      "provider": "This website"
+    }
+  ],
+  "figures": [
+    {
+      "id": "148ee9d9-27d9-45f9-a862-56479f9aac70",
+      "label": "participants",
+      "value": "200+",
+      "context": "home"
+    },
+    {
+      "id": "e5ce4db5-b04b-4fda-a936-7006bbd563bf",
+      "label": "students and young professionals",
+      "value": "200+",
+      "context": "partners"
+    },
+    {
+      "id": "35e691d7-1762-43ba-8fd1-0ff88daa113d",
+      "label": "universities and colleges",
+      "value": "40+",
+      "context": "partners"
+    },
+    {
+      "id": "51d62a1d-52d6-4692-8e01-3e627feeaaee",
+      "label": "hackathon teams of five",
+      "value": "40",
+      "context": "home"
+    },
+    {
+      "id": "c361b216-1960-4f10-8565-c189a147fa19",
+      "label": "co-organising countries",
+      "value": "3",
+      "context": "home"
+    },
+    {
+      "id": "c42ba1fa-5959-4378-a3cb-81d353248a1f",
+      "label": "nationalities",
+      "value": "30",
+      "context": "partners"
+    },
+    {
+      "id": "98d770db-dbd9-4fac-bd79-5301185382a2",
+      "label": "speakers and mentors",
+      "value": "20+",
+      "context": "home"
+    },
+    {
+      "id": "080f4bb1-06fe-49f7-a6d1-47d4108e17c8",
+      "label": "looking for an internship or first job",
+      "value": "85%",
+      "context": "partners"
+    }
+  ],
+  "gallery": [
+    {
+      "id": "12fbc3d1-e67f-4d50-8230-2e7b3774880f",
+      "image": {
+        "alt": "Participants listening to a keynote in a full auditorium",
+        "path": "seed/gallery-01",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Opening keynote"
+    },
+    {
+      "id": "831693fa-525d-46f7-962f-1e3d9d4e53b3",
+      "image": {
+        "alt": "A group of students working together around a table with sticky notes",
+        "path": "seed/gallery-02",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Co-creation workshop"
+    },
+    {
+      "id": "69624ab7-7f47-4b30-906d-11debec320d1",
+      "image": {
+        "alt": "Panel of speakers in conversation on stage",
+        "path": "seed/gallery-03",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Panel on youth employment"
+    },
+    {
+      "id": "ab63a4de-e1cc-41c5-845a-f9cf89b6159c",
+      "image": {
+        "alt": "Young people networking and laughing during a break",
+        "path": "seed/gallery-04",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Networking lunch"
+    },
+    {
+      "id": "54cb71e8-9d43-4d2b-aa1c-cc817c1bd89e",
+      "image": {
+        "alt": "Hackathon participants working together on their laptops",
+        "path": "seed/gallery-05",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Hackathon sprint"
+    },
+    {
+      "id": "74c39afb-f4c0-4c70-aa19-8b14862367e4",
+      "image": {
+        "alt": "A speaker addressing a packed room",
+        "path": "seed/gallery-06",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Keynote Q&A"
+    },
+    {
+      "id": "baab6144-89f8-44b1-b0db-a896e8269aa9",
+      "image": {
+        "alt": "Students presenting their idea in front of a screen",
+        "path": "seed/gallery-07",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Final pitches"
+    },
+    {
+      "id": "a0a02954-adcc-49f3-93fe-2926e5d04965",
+      "image": {
+        "alt": "Group photo of volunteers and participants",
+        "path": "seed/gallery-08",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "The team behind the forum"
+    },
+    {
+      "id": "d6a89366-a889-4eae-b874-0550a31ec059",
+      "image": {
+        "alt": "Participants talking with partner representatives during a break",
+        "path": "seed/gallery-09",
+        "width": 1600,
+        "bucket": "gallery",
+        "height": 1067,
+        "widths": [
+          480,
+          960,
+          1600
+        ]
+      },
+      "caption": "Meeting the partners"
+    }
+  ],
+  "strings": {
+    "empty.faq": "Questions and answers will be added soon.",
+    "agenda.day": "Day",
+    "agenda.days": "Agenda days",
+    "form.choose": "Please choose one.",
+    "agenda.types": "Session type",
+    "common.close": "Close",
+    "common.retry": "Try again",
+    "empty.agenda": "The programme will be published soon.",
+    "form.sending": "Sending…",
+    "gallery.next": "Next photo",
+    "speakers.all": "All speakers",
+    "a11y.main_nav": "Main navigation",
+    "agenda.tracks": "Tracks",
+    "empty.gallery": "Photos will follow after the event.",
+    "footer.follow": "Follow us",
+    "footer.rights": "All rights reserved.",
+    "form.optional": "optional",
+    "form.required": "Please fill this in.",
+    "form.too_long": "Please keep this under {max} characters.",
+    "inquiry.email": "Work email",
+    "inquiry.phone": "Phone",
+    "register.city": "City",
+    "register.done": "You are registered",
+    "countdown.days": "Days",
+    "empty.partners": "Partners will be announced soon.",
+    "empty.speakers": "Speakers will be announced soon.",
+    "footer.contact": "Contact",
+    "footer.explore": "Explore",
+    "footer.privacy": "Privacy policy",
+    "form.too_short": "Please enter at least {min} characters.",
+    "not_found.back": "Back to the homepage",
+    "not_found.body": "The link may be broken, or the page may have moved.",
+    "register.email": "Email",
+    "agenda.everyone": "Everyone",
+    "agenda.no_match": "No sessions match these filters on this day.",
+    "agenda.parallel": "{count} sessions at the same time",
+    "agenda.show_all": "Show all sessions",
+    "countdown.hours": "Hours",
+    "countdown.label": "The forum starts in",
+    "form.fix_errors": "Please check the fields marked below.",
+    "header.register": "Register",
+    "inquiry.company": "Company or organisation",
+    "inquiry.consent": "I agree that my details are stored to answer this inquiry, as described in the {privacy_policy}.",
+    "inquiry.message": "Your message",
+    "inquiry.package": "Package of interest",
+    "not_found.title": "This page does not exist",
+    "packages.choose": "Choose {name}",
+    "partner.website": "Website of {name}",
+    "privacy.updated": "Last updated on {date}",
+    "register.submit": "Register",
+    "agenda.all_types": "All types",
+    "footer.take_part": "Take part",
+    "gallery.photo_of": "Photo {current} of {total}",
+    "gallery.previous": "Previous photo",
+    "header.open_menu": "Open menu",
+    "inquiry.email_us": "Prefer email? Write to us at",
+    "register.consent": "I have read the {privacy_policy} and agree that my details are used to organise my participation.",
+    "register.country": "Country of residence",
+    "register.dietary": "Dietary requirements",
+    "speakers.website": "Website of {name}",
+    "agenda.all_tracks": "All tracks",
+    "common.load_error": "We couldn't load this part of the page.",
+    "cookies.item.type": "Type",
+    "cookies.status.on": "Allowed",
+    "countdown.minutes": "Minutes",
+    "countdown.seconds": "Seconds",
+    "cta.register.href": "/register",
+    "form.privacy_link": "privacy policy",
+    "header.close_menu": "Close menu",
+    "not_found.eyebrow": "Error 404",
+    "partner.tier.gold": "Gold partner",
+    "partner.tier.main": "Main partner",
+    "register.age_hint": "Participants are {min} to {max} years old on {date}.",
+    "cookies.page.empty": "Nothing at the moment.",
+    "cookies.status.off": "Not allowed",
+    "cta.register.label": "Register now",
+    "cta.save_spot.href": "/register",
+    "form.email_invalid": "Please enter a valid email address, like name@example.org.",
+    "form.error_generic": "Something went wrong. Please try again, or email us.",
+    "form.error_network": "We couldn't reach our server. Check your connection and try again.",
+    "partner_tiers.gold": "Gold partners",
+    "partner_tiers.main": "Main partners",
+    "register.error_age": "Participants must be {min} to {max} years old on {date}.",
+    "register.full_name": "Full name",
+    "register.team_name": "Team name",
+    "session_type.break": "Break",
+    "session_type.panel": "Panel",
+    "cookies.banner.body": "May we count your visit? We use our own privacy-friendly analytics, no ads or trackers. {cookie_policy}",
+    "cookies.page.choice": "Your current settings",
+    "cookies.policy_link": "Cookie policy",
+    "cta.save_spot.label": "Save your spot",
+    "footer.organised_by": "Organised by",
+    "partner.on_linkedin": "{name} on LinkedIn",
+    "partner.tier.silver": "Silver partner",
+    "register.email_hint": "We send your confirmation and practical details here.",
+    "register.error_team": "Please enter your team name (at least 2 characters).",
+    "register.heard_from": "How did you hear about the forum?",
+    "register.occupation": "What do you do?",
+    "a11y.skip_to_content": "Skip to content",
+    "agenda.programme_for": "Programme for {day}",
+    "cookies.banner.title": "Cookies and privacy",
+    "cookies.item.purpose": "Purpose",
+    "cookies.page.updated": "Last updated on {date}",
+    "footer.cookie_policy": "Cookie policy",
+    "inquiry.contact_name": "Your name",
+    "inquiry.message_hint": "What would you like to achieve with the partnership? Any questions?",
+    "inquiry.package_none": "Not sure yet",
+    "partner.view_details": "View details",
+    "partner_tiers.silver": "Silver partners",
+    "partners.strip_label": "Partners",
+    "register.section_you": "About you",
+    "session_type.keynote": "Keynote",
+    "speakers.full_agenda": "See the full agenda",
+    "speakers.on_linkedin": "{name} on LinkedIn",
+    "speakers.speaking_at": "Speaking at",
+    "cookies.item.duration": "Duration",
+    "cookies.item.provider": "Provider",
+    "cookies.page.reprompt": "We ask again when this policy changes, and after {months} months.",
+    "cookies.settings.save": "Save choices",
+    "cookies.storage.other": "Other",
+    "cta.send_inquiry.href": "/partner-with-us#inquiry",
+    "form.consent_required": "Please agree to the privacy policy to continue.",
+    "home.see_all_speakers": "Meet all speakers",
+    "packages.most_popular": "Most popular",
+    "register.closed_title": "Registration is closed",
+    "register.dietary_hint": "Vegetarian, vegan, allergies… We only use this for the catering.",
+    "register.organisation": "University or organisation",
+    "register.section_work": "Studies or work",
+    "session_type.workshop": "Workshop",
+    "speakers.on_instagram": "{name} on Instagram",
+    "speakers.view_profile": "View full profile",
+    "cookies.settings.intro": "Choose what this site may store in your browser. You can change your mind at any time with Cookie settings at the bottom of every page.",
+    "cookies.settings.title": "Cookie settings",
+    "cookies.storage.cookie": "Cookie",
+    "cta.send_inquiry.label": "Send partnership inquiry",
+    "footer.co_organised_by": "Co-organised by",
+    "footer.cookie_settings": "Cookie settings",
+    "partner.tier.community": "Community partner",
+    "register.accessibility": "Accessibility needs",
+    "register.date_of_birth": "Date of birth",
+    "register.participation": "How do you join?",
+    "register.waitlist_body": "Thank you! We will email you as soon as a place opens up.",
+    "register.waitlist_note": "The forum is full. Register anyway to join the waitlist: we email you as soon as a place opens up.",
+    "session_type.hackathon": "Hackathon",
+    "cookies.settings.signal": "Your browser asks websites not to track you (Global Privacy Control or Do Not Track), so analytics stay off.",
+    "countdown.happening_now": "Happening now",
+    "cta.become_partner.href": "/partner-with-us",
+    "cta.join_hackathon.href": "/register",
+    "form.error_rate_limited": "Too many submissions from your network. Please try again in an hour.",
+    "partner_tiers.community": "Community partners",
+    "register.explore_agenda": "Explore the agenda",
+    "register.team_name_hint": "Everyone in your group registers separately, with exactly the same team name.",
+    "register.waitlist_title": "You are on the waitlist",
+    "session_type.networking": "Networking",
+    "cookies.banner.customize": "Customize",
+    "cta.become_partner.label": "Become a partner",
+    "cta.join_hackathon.label": "Join the hackathon",
+    "cta.partner_with_us.href": "/partner-with-us",
+    "hackathon.prizes_heading": "What you can win",
+    "home.how_hackathon_works": "How the hackathon works",
+    "register.submit_waitlist": "Join the waitlist",
+    "cookies.banner.accept_all": "Accept all",
+    "cookies.banner.reject_all": "Reject all",
+    "cta.partner_with_us.label": "Partner with us",
+    "register.occupation.other": "Something else",
+    "cookies.page.open_settings": "Change cookie settings",
+    "cookies.settings.always_on": "Always on",
+    "cta.register_speakers.href": "/register",
+    "register.section_hackathon": "The hackathon",
+    "register.section_practical": "Practical details",
+    "cookies.settings.show_items": "What is stored ({count})",
+    "cta.register_speakers.label": "Register to hear them live",
+    "register.accessibility_hint": "Anything that helps you take part fully. We only use this to prepare the venue.",
+    "register.heard_from.options": "Social media|My university or school|AIESEC|A friend or colleague|A partner organisation|Somewhere else",
+    "register.occupation.student": "Student",
+    "register.participation.team": "With a full team of 5",
+    "register.country_placeholder": "Choose your country",
+    "register.participation.alone": "On my own",
+    "register.participation.group": "With a group of 2 to 4",
+    "cookies.storage.local_storage": "Local storage",
+    "cookies.category.external.name": "External media",
+    "register.occupation.job_seeker": "Looking for a job",
+    "cookies.category.analytics.name": "Analytics",
+    "cookies.category.necessary.name": "Strictly necessary",
+    "cookies.storage.session_storage": "Session storage",
+    "register.participation.team_hint": "Your team is complete.",
+    "register.participation.alone_hint": "We match you into a team of five at the kick-off.",
+    "register.participation.group_hint": "We complete your group to five.",
+    "cookies.category.external.description": "Videos, maps and posts from other websites. Showing them lets those companies set their own cookies and see your visit.",
+    "cookies.category.analytics.description": "Counts visits, pages and time spent with our own tool. Your IP address is never stored, and visits cannot be linked from one day to the next.",
+    "cookies.category.necessary.description": "What the site needs to work: your cookie choices, a copy of the content so pages open fast, and the organising team’s sign-in.",
+    "register.occupation.young_professional": "Young professional"
+  },
+  "version": 64,
+  "packages": [
+    {
+      "id": "f4c57c39-c157-427f-be52-7e79de6cd1a2",
+      "name": "Community",
+      "summary": "For NGOs, student associations and start-ups that want to support the forum.",
+      "benefits": [
+        "Logo on the website and partner wall",
+        "Mention in our social media campaign",
+        "2 forum passes for your team"
+      ],
+      "price_label": "On request",
+      "is_highlighted": false
+    },
+    {
+      "id": "bfebdca9-db44-49b3-836e-5c46211dc928",
+      "name": "Gold",
+      "summary": "Visibility on site and direct contact with motivated young talent.",
+      "benefits": [
+        "Everything in Community",
+        "Logo on stage screens",
+        "Booth in the networking area",
+        "45-minute workshop slot",
+        "5 forum passes",
+        "Access to the opt-in CV book"
+      ],
+      "price_label": "€2,500",
+      "is_highlighted": true
+    },
+    {
+      "id": "df5c4463-8cfd-4ebd-bf05-1a1a450bbdd0",
+      "name": "Main partner",
+      "summary": "The strongest presence, including your own hackathon challenge.",
+      "benefits": [
+        "Everything in Gold",
+        "Your own hackathon challenge",
+        "Keynote or panel seat",
+        "Seat on the hackathon jury",
+        "Premium booth location",
+        "10 forum passes"
+      ],
+      "price_label": "€6,000",
+      "is_highlighted": false
+    }
+  ],
+  "partners": [
+    {
+      "id": "9916324e-fafd-4304-abfa-0266482364fb",
+      "logo": {
+        "alt": "Verdant Grid Co. logo",
+        "path": "seed/verdant-grid",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Verdant Grid Co.",
+      "slug": "verdant-grid-co",
+      "tier": "main",
+      "description": "Verdant Grid Co. builds solar and wind networks for growing cities, and runs one of Europe's largest graduate programmes in clean energy.\n\nAs a main partner, Verdant Grid sets one of the hackathon challenges, sends engineers and policy experts to mentor the teams and has a seat on the jury.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "67b41d01-9ec7-4195-aa89-8bf4c54bf92d",
+      "logo": {
+        "alt": "Brightwater Bank logo",
+        "path": "seed/brightwater-bank",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Brightwater Bank",
+      "slug": "brightwater-bank",
+      "tier": "main",
+      "description": "Brightwater Bank is a cooperative bank built around the next generation, with free accounts for students and money lessons in schools across the Benelux.\n\nAs a main partner, Brightwater sets a hackathon challenge on fair pensions and public debt, mentors the teams on both days and sits on the jury.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "931fd411-b71f-4052-a5f4-319434a21719",
+      "logo": {
+        "alt": "Kestrel Analytics logo",
+        "path": "seed/kestrel-analytics",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Kestrel Analytics",
+      "slug": "kestrel-analytics",
+      "tier": "gold",
+      "description": "Kestrel Analytics helps public bodies use open data to see who their policies reach, and who they miss.\n\nKestrel's data scientists run a workshop on evidence for policy making and help hackathon teams back their ideas with numbers.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "0253030b-bc6d-4d00-85de-93417f964a0c",
+      "logo": {
+        "alt": "Meridian Health Group logo",
+        "path": "seed/meridian-health",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Meridian Health Group",
+      "slug": "meridian-health-group",
+      "tier": "gold",
+      "description": "Meridian Health Group runs clinics and digital health services in six European countries, with a strong focus on young people's mental health.\n\nAt the forum, Meridian hosts a panel on well-being in a first job and meets participants in the networking area.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "423fbbce-2c4d-4689-9dc0-dcafa4338d63",
+      "logo": {
+        "alt": "Lumen & Lark logo",
+        "path": "seed/lumen-lark",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Lumen & Lark",
+      "slug": "lumen-lark",
+      "tier": "gold",
+      "description": "Lumen & Lark is a creative agency that designs campaigns for good causes, from voter registration to climate action.\n\nIts designers run the storytelling workshop and help hackathon teams turn their solution into a clear, convincing pitch.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "49a28bb5-b586-4cdc-b4e1-0f27f45af107",
+      "logo": {
+        "alt": "Fieldnote Studio logo",
+        "path": "seed/fieldnote-studio",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Fieldnote Studio",
+      "slug": "fieldnote-studio",
+      "tier": "silver",
+      "description": "Fieldnote Studio is a research and design studio that listens to young people before anything gets built.\n\nFieldnote's mentors show hackathon teams how to test their ideas with the people they are meant for.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "41066b08-cab2-4a67-80b5-03b710b2cf8b",
+      "logo": {
+        "alt": "Atlas Civic Lab logo",
+        "path": "seed/atlas-civic-lab",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Atlas Civic Lab",
+      "slug": "atlas-civic-lab",
+      "tier": "silver",
+      "description": "Atlas Civic Lab is a think tank on democratic participation and how young people get a say in policy making.\n\nIts researchers share their work on intergenerational fairness and help teams shape their ideas into policy proposals.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "43b51a5e-679f-44f7-bd4b-f933d809d022",
+      "logo": {
+        "alt": "Copperleaf Consulting logo",
+        "path": "seed/copperleaf",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Copperleaf Consulting",
+      "slug": "copperleaf-consulting",
+      "tier": "silver",
+      "description": "Copperleaf Consulting advises cities and companies on the future of work and the skills a changing labour market asks for.\n\nCopperleaf's consultants mentor the teams working on youth employment and give feedback on their pitches.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "a522d947-bb0f-4129-9c68-d47978252556",
+      "logo": {
+        "alt": "Halcyon Mobility logo",
+        "path": "seed/halcyon-mobility",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Halcyon Mobility",
+      "slug": "halcyon-mobility",
+      "tier": "silver",
+      "description": "Halcyon Mobility runs shared bikes and electric scooters in twelve European cities and hires young people in tech and operations.\n\nAt the forum, Halcyon talks with participants about first jobs in sustainable mobility.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "47c557ed-4e88-4ef7-aaa5-7f3fe498a4f7",
+      "logo": {
+        "alt": "Open Harbour Foundation logo",
+        "path": "seed/open-harbour",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Open Harbour Foundation",
+      "slug": "open-harbour-foundation",
+      "tier": "community",
+      "description": "Open Harbour Foundation supports young refugees and newcomers on their way into education and work.\n\nThe foundation helps the forum reach young people who are often left out of policy debates, and shares its experience with the hackathon teams.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "deafeb47-d02b-47a1-a9c2-4ee60756373d",
+      "logo": {
+        "alt": "Student Union Network logo",
+        "path": "seed/student-union-network",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Student Union Network",
+      "slug": "student-union-network",
+      "tier": "community",
+      "description": "Student Union Network connects student unions from across Europe to speak up for students' rights.\n\nThe network spreads the word about the forum on campuses and brings student representatives to the debates.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    },
+    {
+      "id": "9b50043d-69f7-4f34-bb6b-965031aeae7c",
+      "logo": {
+        "alt": "Greenline Collective logo",
+        "path": "seed/greenline",
+        "width": 600,
+        "bucket": "partners",
+        "height": 200,
+        "widths": [
+          300,
+          600
+        ]
+      },
+      "name": "Greenline Collective",
+      "slug": "greenline-collective",
+      "tier": "community",
+      "description": "Greenline Collective is a youth-led network of climate activists working for a fair transition in their own cities.\n\nGreenline's members take part in the hackathon and share how young people can campaign for change.",
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/"
+    }
+  ],
+  "settings": {
+    "city": "Brussels",
+    "ends_at": "2027-04-24T18:00:00+00:00",
+    "max_age": 30,
+    "min_age": 18,
+    "capacity": null,
+    "og_image": null,
+    "timezone": "Europe/Brussels",
+    "hero_text": "A two-day forum and **hackathon** on intergenerational fairness in policy making and youth employment, where 200+ young people build solutions with policymakers and employers.",
+    "site_name": "YouthSpeak Forum Europe",
+    "starts_at": "2027-04-23T06:30:00+00:00",
+    "event_name": "YouthSpeak Forum Europe 2027",
+    "hero_image": {
+      "alt": "An audience of young people listening to a speaker on stage",
+      "path": "hero/landscape",
+      "focal": {
+        "x": 0.5,
+        "y": 0.5
+      },
+      "width": 1600,
+      "bucket": "site",
+      "height": 1000,
+      "widths": [
+        960,
+        1600
+      ],
+      "portrait": {
+        "path": "hero/portrait",
+        "width": 900,
+        "height": 1600,
+        "widths": [
+          600,
+          900
+        ]
+      }
+    },
+    "organisers": [
+      {
+        "url": "https://aiesec.be",
+        "name": "AIESEC in Belgium"
+      },
+      {
+        "url": "https://aiesec.nl",
+        "name": "AIESEC in the Netherlands"
+      },
+      {
+        "url": "https://aiesec.de",
+        "name": "AIESEC in Germany"
+      }
+    ],
+    "venue_name": "Venue to be announced",
+    "facebook_url": "https://www.facebook.com/",
+    "hero_eyebrow": "AIESEC in Belgium, the Netherlands & Germany present",
+    "linkedin_url": "https://www.linkedin.com/",
+    "contact_email": "hello@youthspeakforum.example",
+    "instagram_url": "https://www.instagram.com/",
+    "venue_address": "Brussels, Belgium",
+    "venue_map_url": "",
+    "hackathon_open": true,
+    "seo_description": "Two days on intergenerational fairness in policy making and youth employment, with a hackathon every participant takes part in. Free for young people aged 18 to 30.",
+    "waitlist_enabled": true,
+    "announcement_link": "",
+    "announcement_text": "",
+    "registration_note": "Free to participate · Registration mandatory · Limited places",
+    "registration_open": true,
+    "privacy_policy_url": "",
+    "announcement_enabled": false,
+    "consent_policy_version": 1,
+    "consent_reprompt_months": 6,
+    "hackathon_closed_message": "The hackathon is full. You can still register for the forum.",
+    "registration_closed_message": "Registrations for this edition are closed. Follow us on social media to hear about the next one."
+  },
+  "speakers": [
+    {
+      "id": "52db9571-acd4-4060-94b9-6aeea0245776",
+      "bio": "Amara leads a think tank that measures how today's policies affect tomorrow's generations. She advises parliaments on future-generations impact assessments and started her career as an AIESEC volunteer in Lagos.",
+      "name": "Amara Okafor",
+      "role": "Director",
+      "slug": "amara-okafor",
+      "photo": {
+        "alt": "Portrait of Amara Okafor",
+        "path": "seed/amara-okafor",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Generations Policy Lab",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Generations Policy Lab logo",
+        "path": "seed/org-generations-policy-lab",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "6be63697-6f29-4ae6-8e22-2413912492b2",
+      "bio": "Lucas founded Brightpath Labs to help young people land their first job through skills, not diplomas. He mentors student founders and campaigns for paid, fair internships.",
+      "name": "Lucas Verbeke",
+      "role": "Founder & CEO",
+      "slug": "lucas-verbeke",
+      "photo": {
+        "alt": "Portrait of Lucas Verbeke",
+        "path": "seed/lucas-verbeke",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "https://example.org/",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Brightpath Labs",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Brightpath Labs logo",
+        "path": "seed/org-brightpath-labs",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "e32ca285-ff21-439e-ba32-74a9deb0effb",
+      "bio": "Sofia advises European institutions on youth participation in policy making. Before joining Open Harbour, she coordinated a network of youth councils across twelve cities.",
+      "name": "Sofia Marchetti",
+      "role": "Youth Policy Advisor",
+      "slug": "sofia-marchetti",
+      "photo": {
+        "alt": "Portrait of Sofia Marchetti",
+        "path": "seed/sofia-marchetti",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Open Harbour Foundation",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Open Harbour Foundation logo",
+        "path": "seed/org-open-harbour",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "bf9a941e-9316-4ad3-8607-05ec9a954718",
+      "bio": "Yusuf studies why some young people get stuck between education and work. He turns labour-market data into clear answers and teaches a free evening course on data for students.",
+      "name": "Yusuf Demir",
+      "role": "Labour Market Economist",
+      "slug": "yusuf-demir",
+      "photo": {
+        "alt": "Portrait of Yusuf Demir",
+        "path": "seed/yusuf-demir",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Kestrel Analytics",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Kestrel Analytics logo",
+        "path": "seed/org-kestrel-analytics",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "a20b9eef-fa60-4aa7-ada0-7b1714e3827c",
+      "bio": "Elise has hired and developed thousands of early-career professionals. At Meridian she rebuilt the graduate programme around fair pay, mentoring and real responsibility from day one.",
+      "name": "Elise Janssens",
+      "role": "Director of People & Talent",
+      "slug": "elise-janssens",
+      "photo": {
+        "alt": "Portrait of Elise Janssens",
+        "path": "seed/elise-janssens",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Meridian Health Group",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Meridian Health Group logo",
+        "path": "seed/org-meridian-health",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "ca96b2cb-6536-4fdb-bd6a-f08a04669b9f",
+      "bio": "Mateo researches pensions, public debt and climate spending through the lens of fairness between generations. He loves explaining complex budgets in plain language.",
+      "name": "Mateo Álvarez",
+      "role": "Public Finance Researcher",
+      "slug": "mateo-alvarez",
+      "photo": {
+        "alt": "Portrait of Mateo Álvarez",
+        "path": "seed/mateo-alvarez",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Northfield Institute",
+      "instagram_url": "",
+      "organisation_logo": {
+        "alt": "Northfield Institute logo",
+        "path": "seed/org-northfield-institute",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "e03f7be0-8f0d-4214-a0da-a51dfba44952",
+      "bio": "Hana designs public services together with the people who use them. She runs co-creation workshops for governments and non-profits and believes every good policy starts with a good question.",
+      "name": "Hana Kobayashi",
+      "role": "Senior Service Designer",
+      "slug": "hana-kobayashi",
+      "photo": {
+        "alt": "Portrait of Hana Kobayashi",
+        "path": "seed/hana-kobayashi",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Lumen & Lark",
+      "instagram_url": "https://www.instagram.com/",
+      "organisation_logo": {
+        "alt": "Lumen & Lark logo",
+        "path": "seed/org-lumen-lark",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    },
+    {
+      "id": "413f3428-2a25-47e0-927a-0cb709745962",
+      "bio": "Noah co-founded Fieldnote Studio, a social enterprise that trains young people from underrepresented backgrounds and helps them into their first job in media.",
+      "name": "Noah Dubois",
+      "role": "Social Entrepreneur",
+      "slug": "noah-dubois",
+      "photo": {
+        "alt": "Portrait of Noah Dubois",
+        "path": "seed/noah-dubois",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "website_url": "",
+      "linkedin_url": "https://www.linkedin.com/",
+      "organisation": "Fieldnote Studio",
+      "instagram_url": "https://www.instagram.com/",
+      "organisation_logo": {
+        "alt": "Fieldnote Studio logo",
+        "path": "seed/org-fieldnote-studio",
+        "width": 128,
+        "bucket": "speakers",
+        "height": 128,
+        "widths": [
+          64,
+          128
+        ]
+      }
+    }
+  ],
+  "hackathon": [
+    {
+      "id": "fe65ca41-5eb3-4065-be25-5b2269c8a593",
+      "kind": "step",
+      "image": null,
+      "title": "Sign up your way",
+      "subtitle": "Until 28 March 2027",
+      "description": "Register for free: alone, as a group of two to four or as a full team of five. Registering for the forum is all it takes."
+    },
+    {
+      "id": "06c546ec-0b1b-476a-8a0f-b9e1e50a1a8a",
+      "kind": "timeline",
+      "image": null,
+      "title": "Registration opens",
+      "subtitle": "1 December 2026",
+      "description": "Sign up alone, as a group or as a full team of five."
+    },
+    {
+      "id": "b35ff1e3-1a90-4790-b65b-879301451023",
+      "kind": "jury",
+      "image": {
+        "alt": "Portrait of Inès Laurent",
+        "path": "seed/jury-ines-laurent",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "title": "Inès Laurent",
+      "subtitle": "Venture Partner, Copperleaf Ventures",
+      "description": ""
+    },
+    {
+      "id": "ca4a6af0-4d8b-4d13-b77b-664969294313",
+      "kind": "rule",
+      "image": null,
+      "title": "Teams of five",
+      "subtitle": "",
+      "description": "Sign up alone, as a smaller group or as a full team; we complete every team at the kick-off."
+    },
+    {
+      "id": "b9bea53a-6d31-410e-b57b-c67a1bb3fbb0",
+      "kind": "prize",
+      "image": null,
+      "title": "Cash prizes",
+      "subtitle": "For the winning teams",
+      "description": "Prize money for the best solution on each theme."
+    },
+    {
+      "id": "57ac928f-5ce8-468c-a064-2811f49f9f22",
+      "kind": "jury",
+      "image": {
+        "alt": "Portrait of David Mensah",
+        "path": "seed/jury-david-mensah",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "title": "David Mensah",
+      "subtitle": "CTO, Halcyon Mobility",
+      "description": ""
+    },
+    {
+      "id": "62d7f30e-a381-4b6a-ae4d-5a05d31a3a2a",
+      "kind": "timeline",
+      "image": null,
+      "title": "Registration closes",
+      "subtitle": "28 March 2027",
+      "description": "Or earlier, if all places are taken."
+    },
+    {
+      "id": "0011db66-be04-40d1-b315-2deef7d408e2",
+      "kind": "rule",
+      "image": null,
+      "title": "Pick a theme",
+      "subtitle": "",
+      "description": "Every challenge sits under one of the two themes: intergenerational fairness in policy making, or youth employment."
+    },
+    {
+      "id": "f3fe4e95-6dd0-4489-b765-ec02eafcc6ac",
+      "kind": "step",
+      "image": null,
+      "title": "Meet your team",
+      "subtitle": "23 April · Kick-off",
+      "description": "The challenges are revealed and we complete every group, so everyone starts in a team of five."
+    },
+    {
+      "id": "1d52908e-4db8-433c-b3c9-3fff08e2bf3e",
+      "kind": "prize",
+      "image": null,
+      "title": "Internships",
+      "subtitle": "With partner organisations",
+      "description": "Internship offers from partners in policy, business and civil society."
+    },
+    {
+      "id": "f8b10c2e-da88-4a02-8ddd-f8fcd68ff536",
+      "kind": "timeline",
+      "image": null,
+      "title": "Kick-off & team matching",
+      "subtitle": "23 April, 13:30",
+      "description": "The challenges are revealed and every participant joins a team of five."
+    },
+    {
+      "id": "93c190f3-7f9f-4148-8cf9-8694c106e64f",
+      "kind": "step",
+      "image": null,
+      "title": "Build your solution",
+      "subtitle": "23–24 April",
+      "description": "Pick a challenge on fair policy or youth employment and build your solution, with mentors from our partners at your side."
+    },
+    {
+      "id": "9f4638d4-744e-4379-b51b-5dc2d5dd1cbe",
+      "kind": "jury",
+      "image": {
+        "alt": "Portrait of Klara Novak",
+        "path": "seed/jury-klara-novak",
+        "width": 960,
+        "bucket": "speakers",
+        "height": 1200,
+        "widths": [
+          480,
+          960
+        ]
+      },
+      "title": "Klara Novak",
+      "subtitle": "Programme Lead, Atlas Civic Lab",
+      "description": ""
+    },
+    {
+      "id": "f9625856-7f65-43bf-9a46-7ecf6cbf9908",
+      "kind": "rule",
+      "image": null,
+      "title": "Build during the forum",
+      "subtitle": "",
+      "description": "Everything you present must be created during the forum. Ideas and research done beforehand are fine."
+    },
+    {
+      "id": "8ab031cf-9203-48dc-84f1-cd1d42873ef0",
+      "kind": "prize",
+      "image": null,
+      "title": "Goodies from partners",
+      "subtitle": "Gear and treats to take home",
+      "description": "Goodies from our partners for the teams that make it to the final."
+    },
+    {
+      "id": "d56deccb-3ec9-4fb0-a49f-5f25760555a0",
+      "kind": "rule",
+      "image": null,
+      "title": "Be kind",
+      "subtitle": "",
+      "description": "Our code of conduct applies to everyone: participants, mentors, jury and organisers."
+    },
+    {
+      "id": "518faa68-44c6-436a-8e37-835aff04c377",
+      "kind": "timeline",
+      "image": null,
+      "title": "Final pitches & awards",
+      "subtitle": "24 April, 16:45",
+      "description": "Finalist teams pitch to the jury; the winners are announced at the closing."
+    },
+    {
+      "id": "65d5b7aa-7c98-4a7b-8139-d703c5ee0cde",
+      "kind": "prize",
+      "image": null,
+      "title": "Mentoring",
+      "subtitle": "From partner experts",
+      "description": "Three months of mentoring to turn your solution into a pilot."
+    },
+    {
+      "id": "01bb8cc8-2e98-4185-922e-4945827709eb",
+      "kind": "step",
+      "image": null,
+      "title": "Pitch to the jury",
+      "subtitle": "24 April · Final",
+      "description": "Finalist teams pitch to a jury of policymakers and employers. The winners are announced at the closing."
+    }
+  ],
+  "registration": {
+    "full": false,
+    "open": true,
+    "waitlist": true
+  },
+  "testimonials": [
+    {
+      "id": "3a0ab83a-1181-4ec5-a9aa-013893e853b1",
+      "photo": null,
+      "quote": "We met more motivated young talent in two days than in a whole season of career fairs. Two of our current trainees came straight from the hackathon.",
+      "author_name": "Charlotte Peeters",
+      "author_role": "Talent Acquisition Lead",
+      "organisation": "Brightwater Bank"
+    },
+    {
+      "id": "84aa7ad2-817f-4bcf-a6eb-4c7a96a9d699",
+      "photo": null,
+      "quote": "Setting a hackathon challenge gave us fresh ideas we are still working on. The organising team was professional from the first call to the final pitch.",
+      "author_name": "Daniel Okonkwo",
+      "author_role": "Innovation Manager",
+      "organisation": "Verdant Grid Co."
+    },
+    {
+      "id": "8020c4bb-baed-4bbe-aa3b-4da2f63f99cb",
+      "photo": null,
+      "quote": "Our workshop was full within minutes. It was the best-prepared student event we have ever partnered with.",
+      "author_name": "Marie Lambert",
+      "author_role": "Employer Branding Manager",
+      "organisation": "Meridian Health Group"
+    }
+  ]
+}

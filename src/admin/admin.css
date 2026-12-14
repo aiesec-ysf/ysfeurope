@@ -1,0 +1,122 @@
+/*
+ * The admin panel's styles: a separate Tailwind build that loads with the admin's code, so the
+ * public site's stylesheet carries none of it. Preflight, fonts and the brand tokens come from
+ * the site's stylesheet, which every page loads.
+ *
+ * Colours follow the admin theme (light or dark) through the --a-* variables, used as utilities
+ * such as bg-a-surface, text-a-muted and border-a-border.
+ */
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+@import '../styles/tokens.css';
+
+@source './';
+
+@theme inline {
+  --color-a-bg: var(--a-bg);
+  --color-a-surface: var(--a-surface);
+  --color-a-raised: var(--a-raised);
+  --color-a-hover: var(--a-hover);
+  --color-a-border: var(--a-border);
+  --color-a-text: var(--a-text);
+  --color-a-muted: var(--a-muted);
+  --color-a-faint: var(--a-faint);
+  --color-a-accent: var(--a-accent);
+  --color-a-accent-hover: var(--a-accent-hover);
+  --color-a-accent-text: var(--a-accent-text);
+  --color-a-accent-soft: var(--a-accent-soft);
+  --color-a-success: var(--a-success);
+  --color-a-success-soft: var(--a-success-soft);
+  --color-a-warning: var(--a-warning);
+  --color-a-warning-soft: var(--a-warning-soft);
+  --color-a-danger: var(--a-danger);
+  --color-a-danger-soft: var(--a-danger-soft);
+  --shadow-a-card: var(--a-shadow-card);
+  --shadow-a-pop: var(--a-shadow-pop);
+}
+
+.admin {
+  --a-bg: #f6f5f9;
+  --a-surface: #ffffff;
+  --a-raised: #fbfafd;
+  --a-hover: #f2eff9;
+  --a-border: #e6e3ee;
+  --a-text: #12151c;
+  --a-muted: #5f6574;
+  --a-faint: #878c9b;
+  --a-accent: #7552cc;
+  --a-accent-hover: #5b3daa;
+  --a-accent-text: #5b3daa;
+  --a-accent-soft: #efeafb;
+  --a-success: #13744a;
+  --a-success-soft: #e4f4ec;
+  --a-warning: #8a5300;
+  --a-warning-soft: #fcf1de;
+  --a-danger: #b4322a;
+  --a-danger-soft: #fcebea;
+  --a-shadow-card: 0 1px 2px rgb(18 21 28 / 0.05);
+  --a-shadow-pop: 0 12px 32px -8px rgb(18 21 28 / 0.22), 0 2px 6px rgb(18 21 28 / 0.08);
+  color-scheme: light;
+  background-color: var(--a-bg);
+  color: var(--a-text);
+  font-size: 0.875rem;
+  line-height: 1.45;
+}
+
+.admin.theme-dark {
+  --a-bg: #0c0e13;
+  --a-surface: #13161d;
+  --a-raised: #171a22;
+  --a-hover: #1e222c;
+  --a-border: #272c37;
+  --a-text: #eceef3;
+  --a-muted: #a0a5b3;
+  --a-faint: #757b8a;
+  --a-accent: #8466d9;
+  --a-accent-hover: #9a80e4;
+  --a-accent-text: #bba8f2;
+  --a-accent-soft: #241d3b;
+  --a-success: #5ccb96;
+  --a-success-soft: #11271d;
+  --a-warning: #e8b053;
+  --a-warning-soft: #2b2113;
+  --a-danger: #f27a70;
+  --a-danger-soft: #2e1614;
+  --a-shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --a-shadow-pop: 0 16px 40px -8px rgb(0 0 0 / 0.6), 0 2px 6px rgb(0 0 0 / 0.4);
+  color-scheme: dark;
+}
+
+/* Subtle motion only, and none for people who prefer less. */
+@keyframes admin-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
+
+@keyframes admin-pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes admin-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* Skeleton blocks shimmer gently while data loads. */
+@utility admin-skeleton {
+  background-image: linear-gradient(
+    90deg,
+    var(--a-hover) 0%,
+    var(--a-raised) 50%,
+    var(--a-hover) 100%
+  );
+  background-size: 200% 100%;
+  @media (prefers-reduced-motion: no-preference) {
+    animation: admin-shimmer 1.4s linear infinite;
+  }
+}

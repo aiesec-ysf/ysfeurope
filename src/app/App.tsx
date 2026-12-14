@@ -10,6 +10,8 @@ const Partners = lazy(() => import('@/pages/Partners'));
 const Hackathon = lazy(() => import('@/pages/Hackathon'));
 const PartnerWithUs = lazy(() => import('@/pages/PartnerWithUs'));
 const Register = lazy(() => import('@/pages/Register'));
+const Privacy = lazy(() => import('@/pages/Privacy'));
+const Cookies = lazy(() => import('@/pages/Cookies'));
 const NotFound = lazy(() => import('@/pages/NotFound'));
 const AdminApp = lazy(() => import('@/admin/AdminApp'));
 
@@ -26,6 +28,8 @@ export function App() {
         <Route path="hackathon/apply" element={<Navigate to="/register" replace />} />
         <Route path="partner-with-us" element={<PartnerWithUs />} />
         <Route path="register" element={<Register />} />
+        <Route path="privacy" element={<Privacy />} />
+        <Route path="cookies" element={<Cookies />} />
         <Route path="*" element={<NotFound />} />
       </Route>
       <Route

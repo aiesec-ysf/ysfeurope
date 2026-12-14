@@ -5,7 +5,10 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "prebuild": "node scripts/snapshot-content.mjs",
     "build": "vite build",
+    "postbuild": "node scripts/prerender.mjs",
+    "serve:dist": "node scripts/serve-dist.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
     "typecheck": "tsc -b",
@@ -13,7 +16,11 @@
     "format:check": "prettier --check .",
     "seed:images": "node scripts/seed-images.mjs",
     "brand:assets": "node scripts/brand-assets.mjs",
-    "test:rls": "node scripts/test-rls.mjs"
+    "test:rls": "node scripts/test-rls.mjs",
+    "seed:content": "node scripts/seed-content.mjs",
+    "snapshot:content": "node scripts/snapshot-content.mjs",
+    "brand:og-image": "node scripts/og-image.mjs",
+    "analytics:timezones": "node scripts/timezone-countries.mjs"
   },
   "engines": {
     "node": ">=22.12"

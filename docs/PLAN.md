@@ -6,7 +6,8 @@ team name and motivation.
 
 Reference: [EVENT.md](EVENT.md) (the event itself), [ARCHITECTURE.md](ARCHITECTURE.md) (pages,
 folders, design), [DATABASE.md](DATABASE.md) (tables, access rules, migrations),
-[DEPLOYMENT.md](DEPLOYMENT.md) (GitHub Pages pipeline).
+[DEPLOYMENT.md](DEPLOYMENT.md) (GitHub Pages pipeline), [ADMIN-AUDIT.md](ADMIN-AUDIT.md) (admin
+panel: Phase 0 audit and content model).
 
 ## Environment
 
@@ -64,9 +65,8 @@ folders, design), [DATABASE.md](DATABASE.md) (tables, access rules, migrations),
     `aiesec-ysf/ysfeurope`, site at https://aiesec-ysf.github.io/ysfeurope/.
     `.github/workflows/pages.yml` deploys every push to `main` after lint, type check and build
     pass. The build gets `BASE_PATH=/ysfeurope/` and the Supabase URL and anon key from
-    repository secrets. Pages has no URL rewrites, so deep links are served by `404.html` (a copy
-    of the app): they work for visitors but answer with status 404 until Phase 6 prerenders a
-    real file per page.
+    repository secrets. Each page is its own HTML file (`scripts/prerender.mjs`, 2026-12-07), so
+    deep links answer 200; other addresses get `404.html`, the app, with status 404.
 17. **Partner with us in the header** (feedback 2026-12-02): no longer in the navigation; a button
     left of Register, styled the same but contrasting (white over the hero, ink on the white
     header). Both buttons are in the phone menu.
@@ -90,6 +90,24 @@ folders, design), [DATABASE.md](DATABASE.md) (tables, access rules, migrations),
     `partners.linkedin_url`). The main partners on the Hackathon page use the same cards and
     profile. The brief's "why partners join" text (`partners.why_join`) is not shown; it stays
     in the database.
+22. **Admin panel brief** (2026-12-04): a full admin for every piece of content, registrations,
+    partnership inquiries, first-party analytics with a cookie consent banner, instant updates
+    on open pages, and hosting on cPanel. It replaces Phase 5 below and runs in its own phases:
+    0 audit ([ADMIN-AUDIT.md](ADMIN-AUDIT.md), done) → 1 data model and security (done, see
+    [DATABASE.md](DATABASE.md)) → 2A public site integration (done: one-request content,
+    instant first render, live updates, Register, Partner with us and Privacy pages, see
+    [ARCHITECTURE.md](ARCHITECTURE.md)) → 2B analytics (done: cookie banner and settings,
+    Cookie policy page, first-party tracker after consent, `track` and `consent` Edge
+    Functions, the dashboard's database functions) → 3 admin panel (done: 3A sign-in, shell and
+    Dashboard; 3B content editing with a live preview; 3C registrations and inquiries; 3D
+    analytics, media, settings and activity log) → 4 cPanel deployment (ready: FTPS workflow, `.htaccess`, a file
+    per page, robots and sitemap, [SETUP.md](SETUP.md) and [TESTING.md](TESTING.md); it starts
+    once the hosting is set up).
+    Work happens on the `admin-panel` branch; database changes are additive, so the live site
+    keeps working. Decisions taken: the registration fields proposed in the audit, each group or
+    team member registers separately with the same team name, accounts by invitation only, no
+    anonymous counting of visitors who refuse analytics. Visitor countries come from the
+    browser's time zone (the platform gives Edge Functions no IP geolocation).
 
 ## Phases (★ = checkpoint for feedback)
 

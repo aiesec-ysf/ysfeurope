@@ -1,0 +1,34 @@
+# Runs on every pull request the checks a change must pass before it is merged: formatting,
+# lint, the type check and the build. Nothing is deployed and no secret is used: without the
+# Supabase settings the build keeps the content snapshot already in the repository, which is
+# enough to prove it builds. Deploys stay with pages.yml and deploy-cpanel.yml, on main.
+name: Checks
+
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request replaces the run in progress.
+concurrency:
+  group: checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+      - run: npm run format:check
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm run build

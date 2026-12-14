@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import type { Partner } from '@/lib/types';
 import { Container } from './Container';
 import { Img } from './Img';
@@ -17,6 +17,7 @@ interface LogoStripProps {
  * people who prefer reduced motion get a still, wrapped row instead.
  */
 export function LogoStrip({ label, partners, isLoading }: LogoStripProps) {
+  const t = useT();
   const withLogos = partners.filter((partner) => partner.logo);
   if (!isLoading && withLogos.length === 0) return null;
 
@@ -52,7 +53,10 @@ export function LogoStrip({ label, partners, isLoading }: LogoStripProps) {
     });
 
   return (
-    <section aria-label={label || UI.partners} className="border-b border-line bg-white">
+    <section
+      aria-label={label || t('partners.strip_label')}
+      className="border-b border-line bg-white"
+    >
       <Container className="flex flex-col gap-5 py-8 lg:flex-row lg:items-center lg:gap-10 lg:py-10">
         {label ? <p className="shrink-0 text-eyebrow text-muted uppercase">{label}</p> : null}
         {isLoading ? (

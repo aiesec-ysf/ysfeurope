@@ -50,12 +50,9 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run typecheck
+      # Also writes one HTML file per page (Pages serves /speakers from speakers.html) and
+      # 404.html, the app for every other address (scripts/prerender.mjs).
       - run: npm run build
-
-      # Pages has no URL rewrites: an unknown path gets 404.html. As a copy of the app, it
-      # lets the router show the right page when someone opens or refreshes /speakers.
-      - name: Serve the app for deep links
-        run: cp dist/index.html dist/404.html
 
       - uses: actions/upload-pages-artifact@v3
         with:

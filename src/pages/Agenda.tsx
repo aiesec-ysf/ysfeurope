@@ -9,12 +9,13 @@ import { Section } from '@/components/Section';
 import { Seo } from '@/components/Seo';
 import { Skeleton } from '@/components/Skeleton';
 import { TabList, TabPanel } from '@/components/Tabs';
-import { CTA, UI } from '@/content/ui';
+import { useCta, useT } from '@/features/content/useT';
 import { AgendaTimeline } from '@/features/agenda/AgendaTimeline';
 import { trackAccent, tracksIn } from '@/features/agenda/slots';
 import { useAgenda } from '@/features/agenda/useAgenda';
 import { usePageText } from '@/features/pageTexts/usePageText';
 import { cn } from '@/lib/cn';
+import { linkProps } from '@/lib/links';
 import { formatDay } from '@/lib/format';
 import { SESSION_TYPES, type SessionType } from '@/lib/types';
 
@@ -91,6 +92,8 @@ function FilterChips({
  * Sessions for everyone always stay visible when filtering by track.
  */
 export default function Agenda() {
+  const t = useT();
+  const saveSpotCta = useCta('save_spot');
   const hero = usePageText('agenda.hero');
   const closing = usePageText('agenda.cta');
   const agenda = useAgenda();
@@ -127,11 +130,11 @@ export default function Agenda() {
 
   const saveSpot = (
     <Button
-      to={CTA.saveSpot.to}
+      {...linkProps(saveSpotCta.href)}
       size="lg"
       icon={<ArrowRight aria-hidden="true" className="size-4" />}
     >
-      {CTA.saveSpot.label}
+      {saveSpotCta.label}
     </Button>
   );
 
@@ -153,16 +156,16 @@ export default function Agenda() {
             </div>
           </div>
         ) : !activeDay ? (
-          <EmptyState>{UI.empty.agenda}</EmptyState>
+          <EmptyState>{t('empty.agenda')}</EmptyState>
         ) : (
           // grid-cols-1 (min 0) on phones: the swipeable rows must not widen the column.
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,4fr)_minmax(0,8fr)] lg:gap-14">
             {/* The day and the filters stay in view while scrolling through a long day. */}
             <div className="space-y-8 lg:sticky lg:top-[calc(var(--spacing-header)+2rem)] lg:self-start">
               <div>
-                <p className="text-eyebrow text-primary uppercase">{UI.agenda.day}</p>
+                <p className="text-eyebrow text-primary uppercase">{t('agenda.day')}</p>
                 <TabList
-                  label={UI.agendaDays}
+                  label={t('agenda.days')}
                   idPrefix="agenda"
                   value={activeDay.id}
                   onChange={setDayId}
@@ -172,7 +175,8 @@ export default function Agenda() {
                     label: (
                       <>
                         <span className="block">{day.label || formatDay(day.day_date)}</span>
-                        <span className="block text-xs font-medium opacity-80">
+                        {/* 90%, not less: white on the selected tab's purple stays above 4.5:1. */}
+                        <span className="block text-xs font-medium opacity-90">
                           {formatDay(day.day_date)}
                         </span>
                       </>
@@ -182,8 +186,8 @@ export default function Agenda() {
               </div>
               {dayTracks.length > 0 ? (
                 <FilterChips
-                  label={UI.agenda.tracks}
-                  allLabel={UI.agenda.allTracks}
+                  label={t('agenda.tracks')}
+                  allLabel={t('agenda.all_tracks')}
                   options={dayTracks.map((track) => ({
                     id: track.id,
                     label: track.name,
@@ -195,11 +199,11 @@ export default function Agenda() {
               ) : null}
               {dayTypes.length > 1 ? (
                 <FilterChips
-                  label={UI.agenda.types}
-                  allLabel={UI.agenda.allTypes}
+                  label={t('agenda.types')}
+                  allLabel={t('agenda.all_types')}
                   options={dayTypes.map((sessionType) => ({
                     id: sessionType,
-                    label: UI.sessionTypes[sessionType],
+                    label: t(`session_type.${sessionType}`),
                   }))}
                   value={activeType}
                   onChange={setType}
@@ -208,18 +212,20 @@ export default function Agenda() {
             </div>
 
             <TabPanel id={activeDay.id} idPrefix="agenda">
-              <h2 className="sr-only">{UI.agenda.programmeFor(formatDay(activeDay.day_date))}</h2>
+              <h2 className="sr-only">
+                {t('agenda.programme_for', { day: formatDay(activeDay.day_date) })}
+              </h2>
               {visible.length > 0 ? (
                 <AgendaTimeline sessions={visible} tracks={tracks} legend={false} />
               ) : (
                 <EmptyState>
-                  <p>{UI.agenda.noMatch}</p>
+                  <p>{t('agenda.no_match')}</p>
                   <button
                     type="button"
                     onClick={showAll}
                     className="mt-4 inline-flex min-h-11 items-center font-semibold text-primary underline-offset-4 hover:text-primary-dark hover:underline"
                   >
-                    {UI.agenda.showAll}
+                    {t('agenda.show_all')}
                   </button>
                 </EmptyState>
               )}
@@ -229,9 +235,9 @@ export default function Agenda() {
       </Section>
 
       <CTABanner
-        title={closing.data?.title || CTA.saveSpot.label}
+        title={closing.data?.title || saveSpotCta.label}
         body={closing.data?.body || undefined}
-        cta={CTA.saveSpot}
+        cta={saveSpotCta}
       />
     </>
   );

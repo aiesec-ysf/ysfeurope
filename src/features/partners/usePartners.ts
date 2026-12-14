@@ -1,23 +1,21 @@
-import { queryOptions, useQuery } from '@tanstack/react-query';
-import { fetchRows } from '@/lib/query';
-import { assertSupabaseConfigured, supabase } from '@/lib/supabase';
-import type { Partner } from '@/lib/types';
+import { useContent } from '@/features/content/useContent';
+import type { SiteContent } from '@/lib/types';
 
-export const partnersQuery = queryOptions({
-  queryKey: ['public', 'partners'],
-  queryFn: () => {
-    assertSupabaseConfigured();
-    return fetchRows<Partner>(
-      supabase
-        .from('partners')
-        .select('id, slug, name, tier, website_url, linkedin_url, logo, description')
-        .eq('is_published', true)
-        .order('sort_order')
-        .order('created_at'),
-    );
-  },
-});
+const selectPartners = (content: SiteContent) => content.partners;
+const selectPackages = (content: SiteContent) => content.packages;
+const selectTestimonials = (content: SiteContent) => content.testimonials;
 
+/** Published partners in display order. */
 export function usePartners() {
-  return useQuery(partnersQuery);
+  return useContent(selectPartners);
+}
+
+/** Partnership packages, for the Partner with us page. */
+export function usePackages() {
+  return useContent(selectPackages);
+}
+
+/** Partner testimonials, for the Partner with us page. */
+export function useTestimonials() {
+  return useContent(selectTestimonials);
 }

@@ -7,7 +7,7 @@ import { PageHero } from '@/components/PageHero';
 import { Reveal } from '@/components/Reveal';
 import { Section } from '@/components/Section';
 import { Seo } from '@/components/Seo';
-import { CTA, UI } from '@/content/ui';
+import { useCta, useT } from '@/features/content/useT';
 import { useAgenda } from '@/features/agenda/useAgenda';
 import { usePageText } from '@/features/pageTexts/usePageText';
 import { SpeakerCard, SpeakerCardSkeleton } from '@/features/speakers/SpeakerCard';
@@ -15,6 +15,7 @@ import { sessionsOf } from '@/features/speakers/sessionsOf';
 import { SpeakerProfile } from '@/features/speakers/SpeakerProfile';
 import { useSpeakers } from '@/features/speakers/useSpeakers';
 import { useProfileParam } from '@/lib/useProfileParam';
+import { linkProps } from '@/lib/links';
 
 const grid = 'grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3 lg:grid-cols-4';
 const photoSizes =
@@ -25,6 +26,8 @@ const photoSizes =
  * `/speakers?speaker=<slug>`, which other pages link to and which the back button closes.
  */
 export default function Speakers() {
+  const t = useT();
+  const registerCta = useCta('register_speakers');
   const hero = usePageText('speakers.hero');
   const closing = usePageText('speakers.cta');
   const speakers = useSpeakers();
@@ -42,17 +45,17 @@ export default function Speakers() {
         fallbackTitle="Speakers"
         cta={
           <Button
-            to={CTA.registerSpeakers.to}
+            {...linkProps(registerCta.href)}
             size="lg"
             icon={<ArrowRight aria-hidden="true" className="size-4" />}
           >
-            {CTA.registerSpeakers.label}
+            {registerCta.label}
           </Button>
         }
       />
 
       <Section decor="bubbles">
-        <h2 className="sr-only">{UI.speakers.all}</h2>
+        <h2 className="sr-only">{t('speakers.all')}</h2>
         {speakers.isError ? (
           <InlineError onRetry={() => void speakers.refetch()} />
         ) : speakers.isPending ? (
@@ -62,7 +65,7 @@ export default function Speakers() {
             ))}
           </div>
         ) : speakers.data.length === 0 ? (
-          <EmptyState>{UI.empty.speakers}</EmptyState>
+          <EmptyState>{t('empty.speakers')}</EmptyState>
         ) : (
           <ul className={grid}>
             {speakers.data.map((speaker, index) => (
@@ -87,9 +90,9 @@ export default function Speakers() {
       />
 
       <CTABanner
-        title={closing.data?.title || CTA.registerSpeakers.label}
+        title={closing.data?.title || registerCta.label}
         body={closing.data?.body || undefined}
-        cta={CTA.registerSpeakers}
+        cta={registerCta}
       />
     </>
   );

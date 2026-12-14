@@ -6,7 +6,7 @@ import { Img } from '@/components/Img';
 import { Modal } from '@/components/Modal';
 import { ProfileLink } from '@/components/ProfileLink';
 import { RichText } from '@/components/RichText';
-import { UI } from '@/content/ui';
+import { useT } from '@/features/content/useT';
 import { formatDay, formatTimeRange } from '@/lib/format';
 import type { Speaker } from '@/lib/types';
 import type { SpeakerSession } from './sessionsOf';
@@ -25,6 +25,7 @@ interface SpeakerProfileProps {
  * next to the name, so the bio starts above the fold.
  */
 export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfileProps) {
+  const t = useT();
   const titleId = useId();
 
   return (
@@ -56,7 +57,7 @@ export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfilePro
                   <ProfileLink
                     kind="linkedin"
                     href={speaker.linkedin_url}
-                    label={UI.speakers.onLinkedin(speaker.name)}
+                    label={t('speakers.on_linkedin', { name: speaker.name })}
                     size="md"
                   />
                 ) : null}
@@ -64,7 +65,7 @@ export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfilePro
                   <ProfileLink
                     kind="instagram"
                     href={speaker.instagram_url}
-                    label={UI.speakers.onInstagram(speaker.name)}
+                    label={t('speakers.on_instagram', { name: speaker.name })}
                     size="md"
                   />
                 ) : null}
@@ -72,7 +73,7 @@ export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfilePro
                   <ProfileLink
                     kind="website"
                     href={speaker.website_url}
-                    label={UI.speakers.website(speaker.name)}
+                    label={t('speakers.website', { name: speaker.name })}
                     size="md"
                   />
                 ) : null}
@@ -87,13 +88,13 @@ export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfilePro
 
             {sessions.length > 0 ? (
               <div className="mt-8 border-t border-line pt-6">
-                <h3 className="text-eyebrow text-primary uppercase">{UI.speakers.speakingAt}</h3>
+                <h3 className="text-eyebrow text-primary uppercase">{t('speakers.speaking_at')}</h3>
                 <ul className="mt-4 space-y-3">
                   {sessions.map(({ session, day, track }) => (
                     <li key={session.id} className="rounded-card bg-surface-alt px-4 py-3.5">
                       <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                         <Badge tone={session.session_type}>
-                          {UI.sessionTypes[session.session_type]}
+                          {t(`session_type.${session.session_type}`)}
                         </Badge>
                         {track ? (
                           <span className="text-xs font-semibold text-muted">{track.name}</span>
@@ -118,7 +119,7 @@ export function SpeakerProfile({ speaker, sessions, onClose }: SpeakerProfilePro
                   className="mt-2"
                   icon={<ArrowRight aria-hidden="true" className="size-4" />}
                 >
-                  {UI.speakers.fullAgenda}
+                  {t('speakers.full_agenda')}
                 </Button>
               </div>
             ) : null}
