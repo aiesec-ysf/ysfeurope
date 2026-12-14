@@ -72,6 +72,8 @@ import { FieldInput } from './fields';
 import { HistoryDialog } from './HistoryDialog';
 import { PreviewPane } from './PreviewPane';
 import type { CollectionDef, Row } from './types';
+import { imagesIn, removeUnusedImages } from './storage';
+import { UploadsContext, useUploadCleanup } from './uploads';
 import { focusFirstError, sameValues, slugify, validate } from './validate';
 
 const label = (def: CollectionDef, row: Row) =>
@@ -333,6 +335,7 @@ function ItemEditor({
   const [openedAt, setOpenedAt] = useState(() => Date.now());
   const slugTouched = useRef(Boolean(row));
   const remote = useStore(contentChanges);
+  const uploads = useUploadCleanup();
   const dirty = !sameValues(def.fields, draft, base ?? initial);
 
   useUnsaved(`${def.table}:${base?.id || 'new'}`, dirty);
@@ -375,6 +378,8 @@ function ItemEditor({
       setOpenedAt(Date.now());
       setState('saved');
       putInCache(queryClient, def.table, saved);
+      // Images this save replaced or removed, and uploads it did not keep, are deleted.
+      uploads.settle(imagesIn(base), imagesIn(saved));
       if (!base) onCreated(saved.id);
     } catch (error) {
       if (error instanceof ConflictError) {
@@ -496,25 +501,27 @@ function ItemEditor({
         </div>
       ) : null}
 
-      <div className="grid gap-x-4 gap-y-5 p-4 sm:grid-cols-2 sm:p-5">
-        <div className="sm:col-span-2">
-          <Switch
-            checked={draft.is_published === true}
-            onChange={(value) => change('is_published', value)}
-            label="Show on the site"
-            description="Hidden items stay here and can be shown again at any time."
-          />
+      <UploadsContext.Provider value={uploads.remember}>
+        <div className="grid gap-x-4 gap-y-5 p-4 sm:grid-cols-2 sm:p-5">
+          <div className="sm:col-span-2">
+            <Switch
+              checked={draft.is_published === true}
+              onChange={(value) => change('is_published', value)}
+              label="Show on the site"
+              description="Hidden items stay here and can be shown again at any time."
+            />
+          </div>
+          {def.fields.map((field) => (
+            <FieldInput
+              key={field.name}
+              field={field}
+              value={draft[field.name]}
+              onChange={(value) => change(field.name, value)}
+              error={errors[field.name]}
+            />
+          ))}
         </div>
-        {def.fields.map((field) => (
-          <FieldInput
-            key={field.name}
-            field={field}
-            value={draft[field.name]}
-            onChange={(value) => change(field.name, value)}
-            error={errors[field.name]}
-          />
-        ))}
-      </div>
+      </UploadsContext.Provider>
 
       <HistoryDialog
         open={history}
@@ -683,16 +690,23 @@ export function Collection({
         .then((undo) => {
           replaceRows((list) => list.filter((item) => item.id !== row.id));
           if (editing === row.id) setEditing(null, true);
+          let undone = false;
           toast.success(`Deleted “${label(def, row)}”`, {
+            // Once Undo is no longer offered, its images go too (unless something else shows them).
+            onClose: () => {
+              if (!undone) void removeUnusedImages(imagesIn(row));
+            },
             action: {
               label: 'Undo',
-              onClick: () =>
+              onClick: () => {
+                undone = true;
                 void undo()
                   .then(() => toast.success('Restored', { description: label(def, row) }))
                   .catch((error: unknown) =>
                     toast.error('Could not restore it', { description: describeSaveError(error) }),
                   )
-                  .finally(refresh),
+                  .finally(refresh);
+              },
             },
           });
         })

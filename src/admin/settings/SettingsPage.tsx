@@ -7,6 +7,8 @@ import { useStaff } from '../auth/context';
 import { ConflictError, db, saveRow } from '../content/api';
 import { FieldInput } from '../content/fields';
 import type { CollectionDef, FieldDef, Row } from '../content/types';
+import { imagesIn } from '../content/storage';
+import { UploadsContext, useUploadCleanup } from '../content/uploads';
 import { focusFirstError, isEmail, validate } from '../content/validate';
 import { describeError, describeSaveError } from '../lib/errors';
 import { download } from '../lib/export';
@@ -211,6 +213,7 @@ function EventSettings() {
   );
   const dirty = changed.length > 0;
   useUnsaved('settings', dirty);
+  const uploads = useUploadCleanup();
 
   const save = async (force = false) => {
     if (!value || !origin || !dirty || state === 'saving') return;
@@ -224,6 +227,8 @@ function EventSettings() {
     setState('saving');
     try {
       await saveRow({ ...DEF, fields: changed }, value, origin, { force });
+      // A replaced or removed link-preview image is deleted (unless a page still uses it).
+      uploads.settle(imagesIn(origin), imagesIn(value));
       setChanges({});
       setOrigin(null);
       setState('saved');
@@ -278,66 +283,68 @@ function EventSettings() {
     );
 
   return (
-    <div className="space-y-4">
-      <div className="border-a-border bg-a-bg/90 sticky top-14 z-10 -mx-1 flex items-center justify-end gap-3 border-b px-1 py-2 backdrop-blur">
-        {!isAdmin ? (
-          <p className="text-a-muted mr-auto text-[0.8125rem]">
-            Only admins can change these settings.
-          </p>
-        ) : null}
-        <SaveStatus state={dirty ? 'dirty' : state} />
-        <Button
-          variant="primary"
-          icon={<Save aria-hidden="true" />}
-          disabled={!dirty || state === 'saving' || !isAdmin}
-          onClick={() => void save()}
-        >
-          {state === 'saving' ? 'Saving…' : 'Save settings'}
-        </Button>
-      </div>
-      {SECTIONS.map((section) => (
-        <Card key={section.title} className="p-5">
-          <h2 className="font-semibold">{section.title}</h2>
-          {section.description ? (
-            <p className="text-a-muted text-[0.8125rem]">{section.description}</p>
+    <UploadsContext.Provider value={uploads.remember}>
+      <div className="space-y-4">
+        <div className="border-a-border bg-a-bg/90 sticky top-14 z-10 -mx-1 flex items-center justify-end gap-3 border-b px-1 py-2 backdrop-blur">
+          {!isAdmin ? (
+            <p className="text-a-muted mr-auto text-[0.8125rem]">
+              Only admins can change these settings.
+            </p>
           ) : null}
-          <div className="mt-4 grid gap-x-4 gap-y-5 sm:grid-cols-2">
-            {section.fields.map((field) => (
-              <FieldInput
-                key={field.name}
-                field={field}
-                value={value[field.name]}
-                zone={String(value.timezone ?? 'Europe/Brussels')}
-                disabled={!isAdmin}
-                error={errors[field.name]}
-                onChange={(next) => {
-                  setOrigin((current) => current ?? base ?? null);
-                  setChanges((current) => ({ ...current, [field.name]: next }));
-                  setErrors(({ [field.name]: _gone, ...rest }) => rest);
-                  setState((s) => (s === 'saved' || s === 'error' ? 'idle' : s));
-                }}
-              />
-            ))}
-            {section.title === 'Cookie consent' ? (
-              <div className="sm:col-span-2">
-                <p className="mb-2">
-                  Cookie policy version <strong>{String(base?.consent_policy_version)}</strong>.
-                  Choices made under an older version are asked again.
-                </p>
-                <Button disabled={!isAdmin || dirty} onClick={() => void bump()}>
-                  Bump the policy version
-                </Button>
-                {dirty ? (
-                  <span className="text-a-faint ml-2 text-[0.8125rem]">
-                    Save your changes first.
-                  </span>
-                ) : null}
-              </div>
+          <SaveStatus state={dirty ? 'dirty' : state} />
+          <Button
+            variant="primary"
+            icon={<Save aria-hidden="true" />}
+            disabled={!dirty || state === 'saving' || !isAdmin}
+            onClick={() => void save()}
+          >
+            {state === 'saving' ? 'Saving…' : 'Save settings'}
+          </Button>
+        </div>
+        {SECTIONS.map((section) => (
+          <Card key={section.title} className="p-5">
+            <h2 className="font-semibold">{section.title}</h2>
+            {section.description ? (
+              <p className="text-a-muted text-[0.8125rem]">{section.description}</p>
             ) : null}
-          </div>
-        </Card>
-      ))}
-    </div>
+            <div className="mt-4 grid gap-x-4 gap-y-5 sm:grid-cols-2">
+              {section.fields.map((field) => (
+                <FieldInput
+                  key={field.name}
+                  field={field}
+                  value={value[field.name]}
+                  zone={String(value.timezone ?? 'Europe/Brussels')}
+                  disabled={!isAdmin}
+                  error={errors[field.name]}
+                  onChange={(next) => {
+                    setOrigin((current) => current ?? base ?? null);
+                    setChanges((current) => ({ ...current, [field.name]: next }));
+                    setErrors(({ [field.name]: _gone, ...rest }) => rest);
+                    setState((s) => (s === 'saved' || s === 'error' ? 'idle' : s));
+                  }}
+                />
+              ))}
+              {section.title === 'Cookie consent' ? (
+                <div className="sm:col-span-2">
+                  <p className="mb-2">
+                    Cookie policy version <strong>{String(base?.consent_policy_version)}</strong>.
+                    Choices made under an older version are asked again.
+                  </p>
+                  <Button disabled={!isAdmin || dirty} onClick={() => void bump()}>
+                    Bump the policy version
+                  </Button>
+                  {dirty ? (
+                    <span className="text-a-faint ml-2 text-[0.8125rem]">
+                      Save your changes first.
+                    </span>
+                  ) : null}
+                </div>
+              ) : null}
+            </div>
+          </Card>
+        ))}
+      </div>
+    </UploadsContext.Provider>
   );
 }
 
